@@ -51,9 +51,11 @@ Fields awaiting real information live in `src/content/site.ts`:
 - `portfolio[]`: set `title`, `location` and `photo.src` only for verified projects.
 - `LocalBusiness` schema turns on automatically once `contact.address` and `contact.phone` are set.
 
-The logo is a temporary typographic wordmark (`src/components/ui/Logo.tsx`). Replace it with the official SVG logo.
+The official logo has been vectorised from MORAFY's artwork. It's in `src/components/ui/logoPaths.ts`, with ready-to-use SVGs (burgundy and ivory, full lockup, mark and wordmark) in `public/brand/`. Ask your designer for the original vector file to replace the traced version if exact precision matters.
 
 ## Photography required
+
+Reference links (Unsplash/Pexels) for every slot are in **[PHOTO-REFERENCES.md](./PHOTO-REFERENCES.md)**.
 
 Every image slot renders a labelled placeholder until you set `src` (put files in `/public/images/…` and reference them as `/images/…`). Use authentic MORAFY photography, not stock.
 

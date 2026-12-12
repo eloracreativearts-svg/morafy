@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og'
+import { markPath, markViewBox } from '@/components/ui/logoPaths'
 
 export const alt = 'MORAFY — Signage, Visual Branding, Printing & Fabrication, Jodhpur'
 export const size = { width: 1200, height: 630 }
@@ -21,7 +22,9 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
-          <div style={{ width: 44, height: 44, border: '2px solid #D8C2A0', display: 'flex' }} />
+          <svg width="78" height="48" viewBox={markViewBox}>
+            <path fill="#D8C2A0" fillRule="evenodd" d={markPath} />
+          </svg>
           <div style={{ fontSize: 34, letterSpacing: 10 }}>MORAFY</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', fontSize: 84, lineHeight: 1, letterSpacing: -1 }}>

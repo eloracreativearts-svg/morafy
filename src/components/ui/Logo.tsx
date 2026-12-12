@@ -1,16 +1,16 @@
+import { markPath, markViewBox, wordPath, wordViewBox } from './logoPaths'
 import styles from './Logo.module.css'
 
-/**
- * Typographic MORAFY wordmark. Replace with the official logo artwork (SVG) when supplied.
- */
-export function Logo({ className }: { className?: string }) {
+/** Official MORAFY logo (mark + wordmark). Colours follow `currentColor` / CSS variables. */
+export function Logo({ className, size = 'md' }: { className?: string; size?: 'md' | 'lg' }) {
   return (
-    <span className={`${styles.logo} ${className ?? ''}`}>
-      <svg className={styles.mark} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-        <rect x="0.75" y="0.75" width="30.5" height="30.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M7 24V8l9 10 9-10v16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="miter" />
+    <span className={`${styles.logo} ${styles[size]} ${className ?? ''}`}>
+      <svg className={styles.mark} viewBox={markViewBox} aria-hidden="true" focusable="false">
+        <path fill="currentColor" fillRule="evenodd" d={markPath} />
       </svg>
-      <span className={styles.word}>MORAFY</span>
+      <svg className={styles.word} viewBox={wordViewBox} role="img" aria-label="MORAFY">
+        <path fill="currentColor" fillRule="evenodd" d={wordPath} />
+      </svg>
     </span>
   )
 }

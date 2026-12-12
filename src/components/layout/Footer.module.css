@@ -69,16 +69,13 @@
 }
 
 .bigWord {
+  display: block;
+  width: 100%;
+  height: auto;
   margin-top: var(--space-8);
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-size: clamp(4rem, 19vw, 19rem);
-  line-height: 0.8;
-  letter-spacing: 0.06em;
-  text-align: center;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(216, 194, 160, 0.28);
-  user-select: none;
+  fill: none;
+  stroke: rgba(216, 194, 160, 0.3);
+  stroke-width: 1;
 }
 
 .bottom {

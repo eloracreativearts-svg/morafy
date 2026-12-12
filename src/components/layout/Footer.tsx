@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { company, contact, nav, services, socials } from '@/content/site'
 import { Logo } from '@/components/ui/Logo'
+import { wordPath, wordViewBox } from '@/components/ui/logoPaths'
 import { Pending } from '@/components/ui/Pending'
 import styles from './Footer.module.css'
 
@@ -12,7 +13,7 @@ export function Footer() {
         <div className={styles.top}>
           <div className={styles.brandCol}>
             <Link href="/" aria-label={`${company.shortName} — home`} className={styles.logoLink}>
-              <Logo />
+              <Logo size="lg" />
             </Link>
             <p className={`body-muted ${styles.intro}`}>
               A signage, visual branding, printing and fabrication company based in {company.location.display} —
@@ -80,9 +81,9 @@ export function Footer() {
           </div>
         </div>
 
-        <p className={styles.bigWord} aria-hidden="true">
-          MORAFY
-        </p>
+        <svg className={styles.bigWord} viewBox={wordViewBox} aria-hidden="true" focusable="false">
+          <path d={wordPath} fillRule="evenodd" vectorEffect="non-scaling-stroke" />
+        </svg>
 
         <div className={styles.bottom}>
           <p>
