@@ -20,7 +20,7 @@ export function PageHero({ eyebrow, lines, lede, index, children, photo }: Props
     <section className={`theme-burgundy ${styles.hero}`}>
       {photo && (
         <div className={styles.bg}>
-          <Photo slot={photo.slot} brief={photo.brief} src={photo.src} tone="wine" zoom={false} sizes="100vw" priority label="Background photography required" captionAt="top-right" />
+          <Photo slot={photo.slot} brief={photo.brief} src={photo.src} tone="wine" zoom={false} cut={false} sizes="100vw" priority label="Background photography required" captionAt="top-right" />
           <div className={styles.bgShade} aria-hidden="true" />
         </div>
       )}

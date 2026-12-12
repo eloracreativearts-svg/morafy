@@ -1,3 +1,10 @@
+/* Animatable size of the laser-cut corner on photo frames. */
+@property --cut {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
 /* ==========================================================================
    MORAFY — Design tokens & foundations
    ========================================================================== */
@@ -507,5 +514,60 @@ button {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Laser-cut frame: the top-left and bottom-right corners are chamfered,
+   like CNC-routed ACP or acrylic, with a fine champagne hairline etched
+   just inside each cut. The cut deepens slightly on hover.
+------------------------------------------------------------------- */
+.laser-cut {
+  --cut-base: clamp(14px, 1.6vw + 6px, 34px);
+  --cut: var(--cut-base);
+  --edge: rgba(216, 194, 160, 0.9);
+  clip-path: polygon(
+    var(--cut) 0,
+    100% 0,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    0 100%,
+    0 var(--cut)
+  );
+  transition: --cut 0.9s var(--ease-out);
+}
+
+.laser-cut::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      135deg,
+      transparent calc(var(--cut) * 0.7071 + 7px),
+      var(--edge) calc(var(--cut) * 0.7071 + 7px),
+      var(--edge) calc(var(--cut) * 0.7071 + 8px),
+      transparent calc(var(--cut) * 0.7071 + 8px)
+    ),
+    linear-gradient(
+      -45deg,
+      transparent calc(var(--cut) * 0.7071 + 7px),
+      var(--edge) calc(var(--cut) * 0.7071 + 7px),
+      var(--edge) calc(var(--cut) * 0.7071 + 8px),
+      transparent calc(var(--cut) * 0.7071 + 8px)
+    );
+}
+
+.photo-hover:hover .laser-cut,
+.photo-hover:focus-within .laser-cut,
+.photo-hover.laser-cut:hover {
+  --cut: calc(var(--cut-base) * 1.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .laser-cut {
+    transition: none;
   }
 }

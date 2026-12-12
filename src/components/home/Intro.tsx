@@ -23,8 +23,9 @@ export function Intro() {
 
         <div className={styles.body}>
           <div className={styles.figure}>
-            <Parallax offset={50} className={styles.parallax}>
+            <Parallax offset={50} className={styles.parallax} cut>
               <Photo
+                cut={false}
                 slot="intro"
                 brief="Wide view of the MORAFY production floor — printers, fabrication benches and team at work."
                 tone="wine"

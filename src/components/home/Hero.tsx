@@ -39,6 +39,7 @@ export function Hero() {
           transition={{ duration: 1.8, ease: EASE, delay: 0.1 }}
         >
           <Photo
+            cut={false}
             slot="hero"
             brief="Dramatic architectural signage installation by MORAFY: an illuminated commercial façade at dusk. Wide cinematic landscape, subject to the right, darker on the left behind the heading."
             tone="burgundy"

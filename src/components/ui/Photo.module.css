@@ -166,3 +166,17 @@
   top: calc(var(--nav-h) + 0.75rem);
   bottom: auto;
 }
+
+/* Keep labels and crop marks clear of laser-cut corners (see .laser-cut in globals.css). */
+:global(.laser-cut) .refTag {
+  right: calc(var(--cut) + 0.5rem);
+  bottom: calc(0.75rem + var(--parallax-overhang, 0px));
+  max-width: calc(100% - var(--cut) - 1.25rem);
+  /* Photo credits must stay complete, so wrap instead of truncating */
+  white-space: normal;
+  line-height: 1.5;
+}
+:global(.laser-cut) .tl,
+:global(.laser-cut) .br {
+  display: none;
+}

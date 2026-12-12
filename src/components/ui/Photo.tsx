@@ -24,6 +24,8 @@ type PhotoProps = {
   captionAt?: 'bottom' | 'top-right'
   /** Slot key used to look up a reference image when demo mode is on (see src/content/demoImages.json). */
   slot?: string
+  /** Laser-cut frame: chamfered corners with a champagne hairline. Turn off for full-bleed backgrounds. */
+  cut?: boolean
 }
 
 /**
@@ -43,13 +45,14 @@ export function Photo({
   label = 'Photography required',
   captionAt = 'bottom',
   slot,
+  cut = true,
 }: PhotoProps) {
   // Demo mode: fill empty slots with clearly tagged reference photography for client presentations.
   const ref = !src && DEMO && slot ? demo[slot] : undefined
   const demoSrc = ref?.src
   const style = ratio ? { aspectRatio: ratio } : { position: 'absolute' as const, inset: 0 }
   return (
-    <div className={`${styles.frame} ${styles[tone]} ${zoom ? styles.zoom : ''} ${captionAt === 'top-right' ? styles.captionTop : ''} ${className ?? ''}`} style={style}>
+    <div className={`${styles.frame} ${styles[tone]} ${zoom ? styles.zoom : ''} ${captionAt === 'top-right' ? styles.captionTop : ''} ${cut ? 'laser-cut' : ''} ${className ?? ''}`} style={style}>
       {src ? (
         <Image src={src} alt={alt ?? brief} fill sizes={sizes} priority={priority} className={styles.img} />
       ) : demoSrc ? (

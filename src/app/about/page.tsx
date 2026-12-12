@@ -69,8 +69,8 @@ export default function AboutPage() {
             </p>
           </Reveal>
           <div className={`${s.split} ${s.top}`} style={{ marginTop: 'var(--space-8)' }}>
-            <Parallax offset={40} className={s.mediaWide}>
-              <Photo slot="about-story" brief="Detail of a craftsperson finishing a signage element — hands, tools, material texture." tone="charcoal" />
+            <Parallax offset={40} className={s.mediaWide} cut>
+              <Photo cut={false} slot="about-story" brief="Detail of a craftsperson finishing a signage element — hands, tools, material texture." tone="charcoal" />
             </Parallax>
             <Reveal className={`prose ${s.stack}`}>
               {about.story.slice(1).map((p) => (

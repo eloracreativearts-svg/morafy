@@ -61,8 +61,8 @@ export default function ServicesPage() {
               </div>
             </div>
 
-            <Parallax offset={50} className={styles.heroImg}>
-              <Photo slot={`svc-${s.slug}`} brief={s.photo.brief} src={s.photo.src} tone={idx % 2 ? 'wine' : 'burgundy'} sizes="100vw" />
+            <Parallax offset={50} className={styles.heroImg} cut>
+              <Photo cut={false} slot={`svc-${s.slug}`} brief={s.photo.brief} src={s.photo.src} tone={idx % 2 ? 'wine' : 'burgundy'} sizes="100vw" />
             </Parallax>
 
             <div className={styles.grid}>
