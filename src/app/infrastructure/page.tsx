@@ -83,12 +83,12 @@ export default function InfrastructurePage() {
               </header>
 
               <div className={styles.machines}>
-                {list.map((m, i) => {
+                {list.map((m) => {
                   counter += 1
                   return (
-                    <article key={m.name} id={slug(m.name)} className={`${styles.machine} ${i % 2 ? styles.flip : ''} photo-hover`}>
+                    <article key={m.name} id={slug(m.name)} className={`${styles.machine} photo-hover`}>
                       <Reveal className={styles.machineImg}>
-                        <Photo slot={`machine-${slug(m.name)}`} brief={m.photo.brief} src={m.photo.src} tone={gi % 2 ? 'burgundy' : 'wine'} ratio="4 / 3" sizes="(min-width: 1024px) 55vw, 100vw" />
+                        <Photo slot={`machine-${slug(m.name)}`} brief={m.photo.brief} src={m.photo.src} tone={gi % 2 ? 'burgundy' : 'wine'} ratio="4 / 3" sizes={`(min-width: 1024px) ${list.length === 1 ? 55 : list.length === 4 ? 48 : 33}vw, 100vw`} />
                       </Reveal>
                       <Reveal className={styles.machineText} delay={0.1}>
                         <span className={styles.machineNum}>{String(counter).padStart(2, '0')}</span>
