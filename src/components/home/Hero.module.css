@@ -3,7 +3,7 @@
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: flex-end;
   padding-top: calc(var(--nav-h) + var(--space-8));
   padding-bottom: var(--space-9);
   overflow: hidden;
@@ -22,7 +22,7 @@
   margin-inline: auto;
   padding-inline: var(--gutter);
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
 }
 
 .grid span {
@@ -35,11 +35,9 @@
 }
 
 .media {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 0;
-  margin: 0 var(--gutter) var(--space-7);
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
 }
 
 .mediaInner {
@@ -47,10 +45,19 @@
   inset: 0;
 }
 
+/* Let the photo credit tag sit above the burgundy shade so it stays readable */
+.mediaInner > :first-child {
+  isolation: auto;
+}
+
+/* Same overlay as PageHero .bgShade, plus soft fades behind the navbar and the buttons */
 .mediaShade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(200deg, transparent 35%, rgba(74, 16, 37, 0.65) 100%);
+  background:
+    linear-gradient(180deg, rgba(42, 11, 23, 0.85) 0, rgba(42, 11, 23, 0.7) var(--nav-h), transparent calc(var(--nav-h) * 2.5)),
+    linear-gradient(0deg, rgba(42, 11, 23, 0.6) 0%, transparent 45%),
+    linear-gradient(90deg, rgba(74, 16, 37, 0.9) 0%, rgba(74, 16, 37, 0.78) 100%);
   pointer-events: none;
 }
 
@@ -157,21 +164,11 @@
   .grid {
     grid-template-columns: repeat(4, 1fr) 0;
   }
-  .hero {
-    justify-content: flex-end;
-  }
-  .media {
-    position: absolute;
-    margin: 0;
-    aspect-ratio: auto;
-    top: calc(var(--nav-h) + var(--space-5));
-    right: var(--gutter);
-    width: 46%;
-    height: 44%;
-  }
-  .lower {
-    grid-template-columns: 1fr auto;
-    align-items: end;
+  .mediaShade {
+    background:
+      linear-gradient(180deg, rgba(42, 11, 23, 0.85) 0, rgba(42, 11, 23, 0.7) var(--nav-h), transparent calc(var(--nav-h) * 2.5)),
+      linear-gradient(0deg, rgba(42, 11, 23, 0.6) 0%, transparent 45%),
+      linear-gradient(90deg, rgba(74, 16, 37, 0.95) 0%, rgba(74, 16, 37, 0.84) 42%, rgba(42, 11, 23, 0.35) 78%);
   }
   .scroll {
     display: flex;
@@ -183,33 +180,7 @@
     justify-content: center;
     padding-bottom: var(--space-8);
   }
-  .media {
-    top: 0;
-    bottom: 0;
-    height: auto;
-    width: 41%;
-    right: calc(var(--gutter) + 2%);
-    top: calc(var(--nav-h) + var(--space-6));
-    bottom: var(--space-8);
-  }
-  .content {
-    margin-top: var(--space-7);
-  }
-  /* Keep the headline clear of the photo frame */
-  .title {
-    font-size: min(var(--fs-hero), 6.2vw);
-  }
-  .indent {
-    padding-left: 0.35em;
-  }
-  /* Blend the photo's left edge into the burgundy beside the headline */
-  .mediaShade {
-    background:
-      linear-gradient(90deg, rgba(74, 16, 37, 0.88) 0%, transparent 26%),
-      linear-gradient(200deg, transparent 35%, rgba(74, 16, 37, 0.65) 100%);
-  }
   .lower {
-    grid-template-columns: 1fr;
     max-width: 52%;
   }
   .vertical {
@@ -222,16 +193,5 @@
     letter-spacing: var(--tracking-wider);
     text-transform: uppercase;
     color: var(--c-ivory-muted);
-  }
-}
-
-@media (min-width: 1440px) {
-  .media {
-    /* Size the photo to the container, not the viewport, so it stays clear of the text */
-    width: calc(var(--container) * 0.41);
-    right: calc((100vw - var(--container)) / 2 + var(--gutter) + var(--container) * 0.02);
-  }
-  .title {
-    font-size: min(var(--fs-hero), 6.2vw, 7.5rem);
   }
 }

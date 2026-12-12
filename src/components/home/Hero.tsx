@@ -31,30 +31,25 @@ export function Hero() {
         ))}
       </div>
 
-      <motion.div
-        className={styles.media}
-        style={{ y: imgY }}
-        initial={{ clipPath: 'inset(100% 0 0 0)' }}
-        animate={{ clipPath: 'inset(0% 0 0 0)' }}
-        transition={{ duration: 1.5, ease: EASE, delay: 0.2 }}
-      >
+      <motion.div className={styles.media} style={{ y: imgY }}>
         <motion.div
           className={styles.mediaInner}
-          initial={{ scale: 1.18 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 2.2, ease: EASE, delay: 0.2 }}
+          initial={{ opacity: 0, scale: 1.08 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.8, ease: EASE, delay: 0.1 }}
         >
           <Photo
             slot="hero"
-            brief="Dramatic architectural signage installation by MORAFY: an illuminated commercial façade at dusk. Wide cinematic landscape, keep the subject central for the crop."
+            brief="Dramatic architectural signage installation by MORAFY: an illuminated commercial façade at dusk. Wide cinematic landscape, subject to the right, darker on the left behind the heading."
             tone="burgundy"
             priority
-            sizes="(min-width: 1024px) 45vw, 100vw"
+            sizes="100vw"
             zoom={false}
             label="Hero photography / film required"
+            captionAt="top-right"
           />
+          <div className={styles.mediaShade} aria-hidden="true" />
         </motion.div>
-        <div className={styles.mediaShade} aria-hidden="true" />
       </motion.div>
 
       <motion.div className={`container ${styles.content}`} style={{ y: textY }}>
