@@ -15,6 +15,8 @@ type PhotoProps = {
   /** Zoom subtly when an ancestor with `.photo-hover` is hovered. */
   zoom?: boolean
   label?: string
+  /** Where the placeholder caption sits — use 'top-right' when text overlays the image. */
+  captionAt?: 'bottom' | 'top-right'
 }
 
 /**
@@ -32,10 +34,11 @@ export function Photo({
   className,
   zoom = true,
   label = 'Photography required',
+  captionAt = 'bottom',
 }: PhotoProps) {
   const style = ratio ? { aspectRatio: ratio } : { position: 'absolute' as const, inset: 0 }
   return (
-    <div className={`${styles.frame} ${styles[tone]} ${zoom ? styles.zoom : ''} ${className ?? ''}`} style={style}>
+    <div className={`${styles.frame} ${styles[tone]} ${zoom ? styles.zoom : ''} ${captionAt === 'top-right' ? styles.captionTop : ''} ${className ?? ''}`} style={style}>
       {src ? (
         <Image src={src} alt={alt ?? brief} fill sizes={sizes} priority={priority} className={styles.img} />
       ) : (

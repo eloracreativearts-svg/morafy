@@ -1,52 +1,99 @@
-# Photography references
+# MORAFY: photography art direction and references
 
-Reference links for every image slot on the site. They show the **look and composition** to aim for when photographing MORAFY's own work.
+Every image slot on the website, with the art direction it should follow and reference searches for mood and framing.
 
-**Important:** these are search links to royalty-free libraries (Unsplash, Pexels), for mood and framing only. Don't publish stock photos as MORAFY projects, machinery or team. The final images must be MORAFY's own photography. If you ever use a stock image as temporary decoration (never in Our Work or Infrastructure), check its licence and don't caption it as MORAFY's work.
+> **Reference images are for art direction only.** They must never be shown or described as MORAFY's completed projects, machinery or team. Use genuine MORAFY photographs wherever they exist. That is essential for **Infrastructure** (actual machines), **Our Work** (completed projects) and **About** (real team and workshop).
 
-To add a real photo: save it to `public/images/` and set `src: '/images/<file>.jpg'` on the matching entry in `src/content/site.ts` (or in the component noted).
+## Photography categories
 
-| Page | Slot | Shot needed | Unsplash | Pexels |
-| --- | --- | --- | --- | --- |
-| Home | Hero (portrait, 4:5) | Cinematic photo / short video loop of illuminated channel letters or a completed façade installation, shot at dusk | [Unsplash](https://unsplash.com/s/photos/illuminated-channel-letter-sign-night) | [Pexels](https://www.pexels.com/search/illuminated%20channel%20letter%20sign%20night/) |
-| Home | Company intro | Wide view of the production floor — printers, fabrication benches, team at work | [Unsplash](https://unsplash.com/s/photos/sign-shop-workshop) | [Pexels](https://www.pexels.com/search/sign%20shop%20workshop/) |
-| Home | Manufacturing 01 | Large-format print emerging from a printer, close and atmospheric | [Unsplash](https://unsplash.com/s/photos/large-format-printer) | [Pexels](https://www.pexels.com/search/large%20format%20printer/) |
-| Home | Manufacturing 02 | CNC router spindle cutting a sheet | [Unsplash](https://unsplash.com/s/photos/cnc-router-cutting) | [Pexels](https://www.pexels.com/search/cnc%20router%20cutting/) |
-| Home | Manufacturing 03 | Laser cutting acrylic, glowing beam detail | [Unsplash](https://unsplash.com/s/photos/laser-cutting-acrylic) | [Pexels](https://www.pexels.com/search/laser%20cutting%20acrylic/) |
-| Home | Manufacturing 04 | Hands assembling acrylic letters on a workbench | [Unsplash](https://unsplash.com/s/photos/acrylic-letters-signage) | [Pexels](https://www.pexels.com/search/acrylic%20letters%20signage/) |
-| Home | Manufacturing 05 | Signage elements in production, wide workshop shot | [Unsplash](https://unsplash.com/s/photos/signage-fabrication-workshop) | [Pexels](https://www.pexels.com/search/signage%20fabrication%20workshop/) |
-| Home | Manufacturing 06 | Portrait of a craftsperson at work, natural light | [Unsplash](https://unsplash.com/s/photos/craftsman-workshop-portrait) | [Pexels](https://www.pexels.com/search/craftsman%20workshop%20portrait/) |
-| Services · Signage | Hero | Illuminated channel-letter or LED façade signage on a storefront at dusk | [Unsplash](https://unsplash.com/s/photos/storefront-led-sign-night) | [Pexels](https://www.pexels.com/search/storefront%20led%20sign%20night/) |
-| Services · Signage | Detail 1 | Close-up of acrylic letters / logo | [Unsplash](https://unsplash.com/s/photos/acrylic-logo-sign) | [Pexels](https://www.pexels.com/search/acrylic%20logo%20sign/) |
-| Services · Signage | Detail 2 | ACP cladding on a building façade | [Unsplash](https://unsplash.com/s/photos/aluminium-composite-panel-facade) | [Pexels](https://www.pexels.com/search/aluminium%20composite%20panel%20facade/) |
-| Services · Retail | Hero | Retail interior with in-store branding, vinyl graphics and displays | [Unsplash](https://unsplash.com/s/photos/retail-store-interior-branding) | [Pexels](https://www.pexels.com/search/retail%20store%20interior%20branding/) |
-| Services · Retail | Detail 1 | One-way vision film on storefront glass | [Unsplash](https://unsplash.com/s/photos/window-graphics-storefront) | [Pexels](https://www.pexels.com/search/window%20graphics%20storefront/) |
-| Services · Retail | Detail 2 | Customized promotional display | [Unsplash](https://unsplash.com/s/photos/promotional-display-stand) | [Pexels](https://www.pexels.com/search/promotional%20display%20stand/) |
-| Services · Printing | Hero | Large-format printer in operation, low angle, moody light | [Unsplash](https://unsplash.com/s/photos/wide-format-printing-machine) | [Pexels](https://www.pexels.com/search/wide%20format%20printing%20machine/) |
-| Services · Printing | Detail 1 | Flex hoarding installed on site | [Unsplash](https://unsplash.com/s/photos/billboard-hoarding) | [Pexels](https://www.pexels.com/search/billboard%20hoarding/) |
-| Services · Printing | Detail 2 | Backlit print glowing in a light box | [Unsplash](https://unsplash.com/s/photos/backlit-light-box-sign) | [Pexels](https://www.pexels.com/search/backlit%20light%20box%20sign/) |
-| Services · Fabrication | Hero | Welder fabricating a steel signage structure, sparks | [Unsplash](https://unsplash.com/s/photos/welding-sparks-steel-structure) | [Pexels](https://www.pexels.com/search/welding%20sparks%20steel%20structure/) |
-| Services · Fabrication | Detail 1 | ACP sheet being grooved on a machine | [Unsplash](https://unsplash.com/s/photos/panel-cutting-machine) | [Pexels](https://www.pexels.com/search/panel%20cutting%20machine/) |
-| Services · Fabrication | Detail 2 | Fabricated acrylic component | [Unsplash](https://unsplash.com/s/photos/acrylic-fabrication) | [Pexels](https://www.pexels.com/search/acrylic%20fabrication/) |
-| Infrastructure | HP Latex 365 Printer | The printer on the production floor | [Unsplash](https://unsplash.com/s/photos/HP-Latex-printer) | [Pexels](https://www.pexels.com/search/HP%20Latex%20printer/) |
-| Infrastructure | Epson S60670 | The printer with a print in progress | [Unsplash](https://unsplash.com/s/photos/Epson-SureColor-large-format-printer) | [Pexels](https://www.pexels.com/search/Epson%20SureColor%20large%20format%20printer/) |
-| Infrastructure | Spectra Starfire 10 ft | Wide view showing scale | [Unsplash](https://unsplash.com/s/photos/solvent-printer-flex-printing-machine) | [Pexels](https://www.pexels.com/search/solvent%20printer%20flex%20printing%20machine/) |
-| Infrastructure | CNC Router | Overhead or close detail of the spindle | [Unsplash](https://unsplash.com/s/photos/cnc-router) | [Pexels](https://www.pexels.com/search/cnc%20router/) |
-| Infrastructure | Laser Machine | Cutting acrylic, beam visible | [Unsplash](https://unsplash.com/s/photos/laser-cutter-machine) | [Pexels](https://www.pexels.com/search/laser%20cutter%20machine/) |
-| Infrastructure | Plotter Vinyl Cutter 4 ft | Vinyl lettering being weeded | [Unsplash](https://unsplash.com/s/photos/vinyl-cutter-plotter) | [Pexels](https://www.pexels.com/search/vinyl%20cutter%20plotter/) |
-| Infrastructure | ACP Cutting & Grooving Machine | Machine with a panel in place | [Unsplash](https://unsplash.com/s/photos/acp-grooving-machine) | [Pexels](https://www.pexels.com/search/acp%20grooving%20machine/) |
-| Infrastructure | Electric Welding Machine | Welding a signage frame, sparks in low light | [Unsplash](https://unsplash.com/s/photos/electric-arc-welding) | [Pexels](https://www.pexels.com/search/electric%20arc%20welding/) |
-| Infrastructure | Gas Welding Machine | Gas welding in the workshop | [Unsplash](https://unsplash.com/s/photos/gas-welding-torch) | [Pexels](https://www.pexels.com/search/gas%20welding%20torch/) |
-| Infrastructure | Iron Pipe Cutter | Pipe cutter in use, sections stacked | [Unsplash](https://unsplash.com/s/photos/metal-pipe-cutting-machine) | [Pexels](https://www.pexels.com/search/metal%20pipe%20cutting%20machine/) |
-| Infrastructure | Lamination & Sunboard Pasting | Print feeding through the laminator | [Unsplash](https://unsplash.com/s/photos/lamination-machine-print) | [Pexels](https://www.pexels.com/search/lamination%20machine%20print/) |
-| About | Company introduction | Facility exterior or team in the workshop | [Unsplash](https://unsplash.com/s/photos/factory-team-workshop) | [Pexels](https://www.pexels.com/search/factory%20team%20workshop/) |
-| About | Our story | Craftsperson finishing a signage element — hands, tools, texture | [Unsplash](https://unsplash.com/s/photos/hands-craftsman-tools-detail) | [Pexels](https://www.pexels.com/search/hands%20craftsman%20tools%20detail/) |
-| About | Quality & craftsmanship | Close-up of finished signage edges and illumination | [Unsplash](https://unsplash.com/s/photos/illuminated-sign-close-up) | [Pexels](https://www.pexels.com/search/illuminated%20sign%20close%20up/) |
-| Our Work | Architectural Signage | Façade signage — full building elevation | [Unsplash](https://unsplash.com/s/photos/building-facade-signage) | [Pexels](https://www.pexels.com/search/building%20facade%20signage/) |
-| Our Work | Illuminated Signage | Illuminated sign at night, street context | [Unsplash](https://unsplash.com/s/photos/neon-sign-street-night) | [Pexels](https://www.pexels.com/search/neon%20sign%20street%20night/) |
-| Our Work | Retail Branding | Store wall graphics and displays | [Unsplash](https://unsplash.com/s/photos/store-wall-graphics) | [Pexels](https://www.pexels.com/search/store%20wall%20graphics/) |
-| Our Work | Large-Format Printing | Large flex hoarding installed at height | [Unsplash](https://unsplash.com/s/photos/large-billboard-installation) | [Pexels](https://www.pexels.com/search/large%20billboard%20installation/) |
-| Our Work | Fabrication | Signage structure before cladding | [Unsplash](https://unsplash.com/s/photos/steel-frame-structure-fabrication) | [Pexels](https://www.pexels.com/search/steel%20frame%20structure%20fabrication/) |
-| Our Work | Corporate Branding | Reception logo wall in acrylic or metal letters | [Unsplash](https://unsplash.com/s/photos/office-reception-logo-wall) | [Pexels](https://www.pexels.com/search/office%20reception%20logo%20wall/) |
-| Our Work | Illuminated Signage (detail) | LED channel letters glowing | [Unsplash](https://unsplash.com/s/photos/led-letters-glowing) | [Pexels](https://www.pexels.com/search/led%20letters%20glowing/) |
-| Our Work | Architectural Signage (wide) | ACP cladding with integrated signage | [Unsplash](https://unsplash.com/s/photos/modern-facade-signage-cladding) | [Pexels](https://www.pexels.com/search/modern%20facade%20signage%20cladding/) |
+1. Architectural & illuminated façades
+2. 3D channel & acrylic letters
+3. Luxury retail interiors
+4. ACP cladding installations
+5. CNC & laser machinery
+6. Large-format printing
+7. Acrylic, metal & signage fabrication
+8. Installation & craftsmanship
+9. Material & lighting details (macro)
+
+## Visual direction
+
+- Cinematic commercial photography with professional architectural composition.
+- Premium lighting with realistic shadows. Strong contrast, sophisticated framing.
+- Deep burgundy, charcoal and warm neutral environments where appropriate.
+- **Wide landscape** for hero sections, **portrait** for editorial sections, **macro** for material details.
+- Genuine manufacturing environments only.
+- **Consistent grading:** shoot and edit the whole set with the same white balance and contrast. The site also applies one subtle, uniform grade to every photo (see `--photo-grade` in `src/components/ui/Photo.module.css`).
+
+## Image placement
+
+- **Homepage hero:** dramatic architectural signage installation.
+- **About:** real MORAFY manufacturing and team photography.
+- **Services:** individual photographs for each service category.
+- **Infrastructure:** actual machinery and production photographs.
+- **Portfolio (Our Work):** completed MORAFY signage and branding projects.
+- **Contact:** elegant architectural background.
+
+## Avoid
+
+- Office meetings and generic business people.
+- Random skyscrapers or unrelated architecture.
+- Artificial-looking or AI-generated manufacturing images.
+- Mixed grading, or mixed stock styles within one page.
+
+## Technical
+
+- Export JPG or WebP at **2400px or more on the long edge** (hero 3000px). Next.js resizes and optimises automatically.
+- Save files to `public/images/` and set `src: '/images/<file>.jpg'` on the matching entry in `src/content/site.ts`, or on the `<Photo>` in the file listed below.
+
+## Slot list and references
+
+Reference links open royalty-free search results (Unsplash, Pexels) to guide mood and composition. They are not images to publish as MORAFY's work.
+
+| Page | Slot | Cat. | Format | Shot needed | References |
+| --- | --- | --- | --- | --- | --- |
+| Home | Hero | 1 | Landscape (wide) | Dramatic architectural signage installation: illuminated commercial façade at dusk. Keep the subject central, as desktop crops it to a tall frame. | [Unsplash](https://unsplash.com/s/photos/illuminated-building-facade-signage-night) · [Pexels](https://www.pexels.com/search/illuminated%20building%20facade%20signage%20night/) |
+| Home | Company intro | 7 | Portrait | Genuine MORAFY production floor: printers, fabrication benches, team at work | [Unsplash](https://unsplash.com/s/photos/sign-fabrication-workshop) · [Pexels](https://www.pexels.com/search/sign%20fabrication%20workshop/) |
+| Home | Manufacturing 01 | 6 | Landscape (wide) | Large-format print emerging from a MORAFY printer | [Unsplash](https://unsplash.com/s/photos/large-format-printer-printing) · [Pexels](https://www.pexels.com/search/large%20format%20printer%20printing/) |
+| Home | Manufacturing 02 | 5 | Landscape (wide) | CNC router spindle cutting a sheet | [Unsplash](https://unsplash.com/s/photos/cnc-router-machine) · [Pexels](https://www.pexels.com/search/cnc%20router%20machine/) |
+| Home | Manufacturing 03 | 5 | Landscape (wide) | Laser cutting acrylic, beam and glow | [Unsplash](https://unsplash.com/s/photos/laser-cutting-machine-acrylic) · [Pexels](https://www.pexels.com/search/laser%20cutting%20machine%20acrylic/) |
+| Home | Manufacturing 04 | 2 | Square | Hands assembling acrylic or channel letters on the bench | [Unsplash](https://unsplash.com/s/photos/channel-letters-fabrication) · [Pexels](https://www.pexels.com/search/channel%20letters%20fabrication/) |
+| Home | Manufacturing 05 | 7 | Portrait | Signage elements in production, workshop depth | [Unsplash](https://unsplash.com/s/photos/metal-fabrication-workshop) · [Pexels](https://www.pexels.com/search/metal%20fabrication%20workshop/) |
+| Home | Manufacturing 06 | 8 | Landscape (wide) | Craftsperson at work, natural light | [Unsplash](https://unsplash.com/s/photos/craftsman-hands-workshop) · [Pexels](https://www.pexels.com/search/craftsman%20hands%20workshop/) |
+| Services · Signage | Hero | 1 | Landscape (wide) | Illuminated channel-letter / LED façade on a MORAFY storefront at dusk | [Unsplash](https://unsplash.com/s/photos/storefront-illuminated-sign) · [Pexels](https://www.pexels.com/search/storefront%20illuminated%20sign/) |
+| Services · Signage | Detail 1 | 2 | Macro | Premium 3D channel letters or acrylic lettering: edges, returns, finish | [Unsplash](https://unsplash.com/s/photos/3d-channel-letters) · [Pexels](https://www.pexels.com/search/3d%20channel%20letters/) |
+| Services · Signage | Detail 2 | 4 | Portrait | ACP cladding on a façade, straight-on architectural view | [Unsplash](https://unsplash.com/s/photos/aluminum-composite-panel-facade) · [Pexels](https://www.pexels.com/search/aluminum%20composite%20panel%20facade/) |
+| Services · Retail | Hero | 3 | Landscape (wide) | Premium retail interior with in-store branding and displays | [Unsplash](https://unsplash.com/s/photos/luxury-retail-store-interior) · [Pexels](https://www.pexels.com/search/luxury%20retail%20store%20interior/) |
+| Services · Retail | Detail 1 | 3 | Landscape (wide) | One-way vision film on storefront glass | [Unsplash](https://unsplash.com/s/photos/storefront-window-graphics) · [Pexels](https://www.pexels.com/search/storefront%20window%20graphics/) |
+| Services · Retail | Detail 2 | 3 | Portrait | Customized promotional display | [Unsplash](https://unsplash.com/s/photos/retail-display-design) · [Pexels](https://www.pexels.com/search/retail%20display%20design/) |
+| Services · Printing | Hero | 6 | Landscape (wide) | Large-format printer running, low angle, moody light | [Unsplash](https://unsplash.com/s/photos/wide-format-printer) · [Pexels](https://www.pexels.com/search/wide%20format%20printer/) |
+| Services · Printing | Detail 1 | 6 | Landscape (wide) | Flex hoarding installed on site | [Unsplash](https://unsplash.com/s/photos/billboard-installation) · [Pexels](https://www.pexels.com/search/billboard%20installation/) |
+| Services · Printing | Detail 2 | 9 | Portrait | Backlit print glowing in a light box | [Unsplash](https://unsplash.com/s/photos/backlit-lightbox-sign) · [Pexels](https://www.pexels.com/search/backlit%20lightbox%20sign/) |
+| Services · Fabrication | Hero | 7 | Landscape (wide) | Welder fabricating a steel signage structure, sparks | [Unsplash](https://unsplash.com/s/photos/welding-sparks-workshop) · [Pexels](https://www.pexels.com/search/welding%20sparks%20workshop/) |
+| Services · Fabrication | Detail 1 | 4 | Landscape (wide) | ACP sheet being cut / grooved | [Unsplash](https://unsplash.com/s/photos/aluminium-panel-cutting) · [Pexels](https://www.pexels.com/search/aluminium%20panel%20cutting/) |
+| Services · Fabrication | Detail 2 | 7 | Portrait | Fabricated acrylic or metal component | [Unsplash](https://unsplash.com/s/photos/acrylic-fabrication) · [Pexels](https://www.pexels.com/search/acrylic%20fabrication/) |
+| Infrastructure | HP Latex 365 Printer | 6 | Landscape (wide) | Actual machine on the MORAFY floor | [Unsplash](https://unsplash.com/s/photos/hp-latex-printer) · [Pexels](https://www.pexels.com/search/hp%20latex%20printer/) |
+| Infrastructure | Epson S60670 | 6 | Landscape (wide) | Actual machine, print in progress | [Unsplash](https://unsplash.com/s/photos/epson-large-format-printer) · [Pexels](https://www.pexels.com/search/epson%20large%20format%20printer/) |
+| Infrastructure | Spectra Starfire 10 ft | 6 | Landscape (wide) | Actual machine, wide view showing scale | [Unsplash](https://unsplash.com/s/photos/solvent-printer-flex) · [Pexels](https://www.pexels.com/search/solvent%20printer%20flex/) |
+| Infrastructure | CNC Router | 5 | Landscape (wide) | Actual machine, spindle detail or overhead | [Unsplash](https://unsplash.com/s/photos/cnc-router) · [Pexels](https://www.pexels.com/search/cnc%20router/) |
+| Infrastructure | Laser Machine | 5 | Landscape (wide) | Actual machine cutting acrylic | [Unsplash](https://unsplash.com/s/photos/laser-cutter) · [Pexels](https://www.pexels.com/search/laser%20cutter/) |
+| Infrastructure | Plotter Vinyl Cutter 4 ft | 5 | Landscape (wide) | Actual machine, vinyl lettering being weeded | [Unsplash](https://unsplash.com/s/photos/vinyl-cutter-plotter) · [Pexels](https://www.pexels.com/search/vinyl%20cutter%20plotter/) |
+| Infrastructure | ACP Cutting & Grooving | 5 | Landscape (wide) | Actual machine with a panel in place | [Unsplash](https://unsplash.com/s/photos/panel-saw-machine) · [Pexels](https://www.pexels.com/search/panel%20saw%20machine/) |
+| Infrastructure | Electric Welding Machine | 7 | Landscape (wide) | Welding a signage frame, sparks in low light | [Unsplash](https://unsplash.com/s/photos/arc-welding-sparks) · [Pexels](https://www.pexels.com/search/arc%20welding%20sparks/) |
+| Infrastructure | Gas Welding Machine | 7 | Landscape (wide) | Gas welding in the workshop | [Unsplash](https://unsplash.com/s/photos/gas-welding-torch) · [Pexels](https://www.pexels.com/search/gas%20welding%20torch/) |
+| Infrastructure | Iron Pipe Cutter | 7 | Landscape (wide) | Pipe cutter in use, sections stacked behind | [Unsplash](https://unsplash.com/s/photos/pipe-cutting-machine) · [Pexels](https://www.pexels.com/search/pipe%20cutting%20machine/) |
+| Infrastructure | Lamination & Sunboard Pasting | 6 | Landscape (wide) | Print feeding through the laminator | [Unsplash](https://unsplash.com/s/photos/lamination-machine) · [Pexels](https://www.pexels.com/search/lamination%20machine/) |
+| About | Company introduction | 8 | Portrait | Real MORAFY team in the Jodhpur workshop | [Unsplash](https://unsplash.com/s/photos/team-workshop-factory) · [Pexels](https://www.pexels.com/search/team%20workshop%20factory/) |
+| About | Our story | 8 | Landscape (wide) | Craftsperson finishing a signage element: hands, tools, texture | [Unsplash](https://unsplash.com/s/photos/craftsman-hands-tools) · [Pexels](https://www.pexels.com/search/craftsman%20hands%20tools/) |
+| About | Quality & craftsmanship | 9 | Portrait | Macro of finished signage: edges, joins, illumination | [Unsplash](https://unsplash.com/s/photos/illuminated-letters-close-up) · [Pexels](https://www.pexels.com/search/illuminated%20letters%20close%20up/) |
+| Our Work | Architectural Signage | 1 | Portrait | Completed façade signage, full elevation | [Unsplash](https://unsplash.com/s/photos/building-signage-facade) · [Pexels](https://www.pexels.com/search/building%20signage%20facade/) |
+| Our Work | Illuminated Signage | 1 | Landscape (wide) | Illuminated sign at night, street context | [Unsplash](https://unsplash.com/s/photos/illuminated-sign-night-street) · [Pexels](https://www.pexels.com/search/illuminated%20sign%20night%20street/) |
+| Our Work | Retail Branding | 3 | Square | Store wall graphics and displays | [Unsplash](https://unsplash.com/s/photos/store-interior-branding) · [Pexels](https://www.pexels.com/search/store%20interior%20branding/) |
+| Our Work | Large-Format Printing | 6 | Square | Large flex hoarding installed at height | [Unsplash](https://unsplash.com/s/photos/large-billboard) · [Pexels](https://www.pexels.com/search/large%20billboard/) |
+| Our Work | Fabrication | 7 | Landscape (wide) | Signage structure before cladding | [Unsplash](https://unsplash.com/s/photos/steel-structure-fabrication) · [Pexels](https://www.pexels.com/search/steel%20structure%20fabrication/) |
+| Our Work | Corporate Branding | 2 | Portrait | Reception logo wall in acrylic or metal letters | [Unsplash](https://unsplash.com/s/photos/reception-logo-wall) · [Pexels](https://www.pexels.com/search/reception%20logo%20wall/) |
+| Our Work | Illuminated Signage (detail) | 9 | Square | Macro of LED channel letters glowing | [Unsplash](https://unsplash.com/s/photos/led-channel-letters) · [Pexels](https://www.pexels.com/search/led%20channel%20letters/) |
+| Our Work | Architectural Signage (wide) | 4 | Landscape (wide) | ACP cladding with integrated signage | [Unsplash](https://unsplash.com/s/photos/modern-facade-cladding-signage) · [Pexels](https://www.pexels.com/search/modern%20facade%20cladding%20signage/) |
+| Contact | Hero background | 1 | Landscape (wide) | Elegant architectural background: façade or signage at dusk, calm composition | [Unsplash](https://unsplash.com/s/photos/architecture-facade-dusk) · [Pexels](https://www.pexels.com/search/architecture%20facade%20dusk/) |
+
+**Where each slot lives in the code:** Home hero in `src/components/home/Hero.tsx`; Home intro in `Intro.tsx`; manufacturing mosaic in `Manufacturing.tsx`; About photos in `src/app/about/page.tsx`; Contact background in `src/app/contact/page.tsx`; Services, Infrastructure and Our Work in `src/content/site.ts`.

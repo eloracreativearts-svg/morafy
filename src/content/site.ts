@@ -152,9 +152,9 @@ export const services: ServiceCategory[] = [
       'ACP cutting and grooving for boards and cladding',
       'Structure fabrication and on-site installation',
     ],
-    photo: { brief: 'Illuminated channel-letter or LED façade signage on a completed storefront, shot at dusk.' },
+    photo: { brief: 'Illuminated channel-letter or LED façade signage on a completed MORAFY storefront at dusk. Wide landscape.' },
     detailPhotos: [
-      { brief: 'Close-up of acrylic letters / logo with clean edges and finish.' },
+      { brief: 'Macro: premium 3D channel letters or acrylic lettering, showing edges, returns and finish.' },
       { brief: 'ACP cladding on a building façade, straight-on architectural view.' },
     ],
   },
@@ -179,7 +179,7 @@ export const services: ServiceCategory[] = [
       'Vinyl lamination and sunboard pasting in-house',
       'Plotter vinyl cutting for graphics and lettering',
     ],
-    photo: { brief: 'Completed retail interior with in-store branding, vinyl graphics and displays — wide shot.' },
+    photo: { brief: 'Premium retail interior with MORAFY in-store branding, graphics and displays. Wide landscape.' },
     detailPhotos: [
       { brief: 'One-way vision film applied to a storefront glass.' },
       { brief: 'Detail of a customized promotional display.' },
@@ -372,7 +372,7 @@ export const portfolio: PortfolioItem[] = [
   { category: 'Large-Format Printing', title: null, location: null, layout: 'square', photo: { brief: 'Large flex hoarding installed at height.' } },
   { category: 'Fabrication', title: null, location: null, layout: 'wide', photo: { brief: 'Fabricated signage structure before cladding.' } },
   { category: 'Corporate Branding', title: null, location: null, layout: 'tall', photo: { brief: 'Corporate reception logo wall in acrylic or metal letters.' } },
-  { category: 'Illuminated Signage', title: null, location: null, layout: 'square', photo: { brief: 'Detail of LED channel letters glowing.' } },
+  { category: 'Illuminated Signage', title: null, location: null, layout: 'square', photo: { brief: 'Macro: illuminated LED channel letters, glow and material finish.' } },
   { category: 'Architectural Signage', title: null, location: null, layout: 'wide', photo: { brief: 'ACP cladding with integrated signage, wide architectural view.' } },
 ]
 

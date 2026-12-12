@@ -1,5 +1,6 @@
 import { SplitHeading } from '@/components/motion/SplitHeading'
 import { Reveal } from '@/components/motion/Reveal'
+import { Photo } from '@/components/ui/Photo'
 import type { ReactNode } from 'react'
 import styles from './PageHero.module.css'
 
@@ -9,12 +10,20 @@ type Props = {
   lede?: string
   index?: string
   children?: ReactNode
+  /** Optional full-bleed background photograph, shown beneath a burgundy overlay. */
+  photo?: { brief: string; src?: string }
 }
 
 /** Shared burgundy hero for inner pages. */
-export function PageHero({ eyebrow, lines, lede, index, children }: Props) {
+export function PageHero({ eyebrow, lines, lede, index, children, photo }: Props) {
   return (
     <section className={`theme-burgundy ${styles.hero}`}>
+      {photo && (
+        <div className={styles.bg}>
+          <Photo brief={photo.brief} src={photo.src} tone="wine" zoom={false} sizes="100vw" priority label="Background photography required" captionAt="top-right" />
+          <div className={styles.bgShade} aria-hidden="true" />
+        </div>
+      )}
       <div className={styles.lines} aria-hidden="true">
         <span />
         <span />

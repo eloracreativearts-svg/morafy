@@ -55,7 +55,7 @@ The official logo has been vectorised from MORAFY's artwork. It's in `src/compon
 
 ## Photography required
 
-Reference links (Unsplash/Pexels) for every slot are in **[PHOTO-REFERENCES.md](./PHOTO-REFERENCES.md)**.
+The photography art direction (categories, formats, grading, placement rules) and reference links for every slot are in **[PHOTO-REFERENCES.md](./PHOTO-REFERENCES.md)**.
 
 Every image slot renders a labelled placeholder until you set `src` (put files in `/public/images/…` and reference them as `/images/…`). Use authentic MORAFY photography, not stock.
 

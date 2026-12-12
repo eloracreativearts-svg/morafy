@@ -45,7 +45,7 @@ export function Hero() {
           transition={{ duration: 2.2, ease: EASE, delay: 0.2 }}
         >
           <Photo
-            brief="Hero: cinematic photograph or short video loop of illuminated channel letters or a completed façade installation by MORAFY, shot at dusk."
+            brief="Dramatic architectural signage installation by MORAFY: an illuminated commercial façade at dusk. Wide cinematic landscape, keep the subject central for the crop."
             tone="burgundy"
             priority
             sizes="(min-width: 1024px) 45vw, 100vw"

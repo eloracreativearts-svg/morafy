@@ -22,6 +22,7 @@ export default function ContactPage() {
         lines={['Let’s discuss', <em key="p">your project.</em>]}
         lede="Tell us what you’re planning — from a single sign to a multi-location branding rollout."
         index="(C)"
+        photo={{ brief: 'Elegant architectural background: a MORAFY façade or signage installation at dusk. Wide landscape, calm composition.' }}
       />
 
       <section className="section theme-ivory" aria-labelledby="enquiry-title">

@@ -47,7 +47,7 @@ export default function AboutPage() {
           </div>
           <Reveal className="photo-hover">
             <div className={s.media}>
-              <Photo brief="Exterior of the MORAFY facility in Jodhpur, or the team in the workshop." tone="wine" />
+              <Photo brief="Real MORAFY team in the Jodhpur workshop. Portrait, genuine environment." tone="wine" />
             </div>
           </Reveal>
         </div>
@@ -115,7 +115,7 @@ export default function AboutPage() {
         <div className={`container ${s.split} ${s.split57}`}>
           <Reveal className="photo-hover">
             <div className={s.media}>
-              <Photo brief="Close-up of finished signage showing edge quality, joins and illumination." tone="wine" />
+              <Photo brief="Macro: finished MORAFY signage showing material, edges, joins and illumination. Portrait." tone="wine" />
             </div>
           </Reveal>
           <div className={s.stack}>

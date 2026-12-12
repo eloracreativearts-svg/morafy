@@ -63,3 +63,21 @@
   color: var(--c-champagne);
   opacity: 0.8;
 }
+
+.bg {
+  position: absolute;
+  inset: 0;
+}
+
+.bgShade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(74, 16, 37, 0.94) 0%, rgba(74, 16, 37, 0.7) 55%, rgba(42, 11, 23, 0.35) 100%);
+  pointer-events: none;
+}
+
+.bg + .lines,
+.bg ~ .inner {
+  z-index: 1;
+}
