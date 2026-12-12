@@ -61,7 +61,7 @@ export default function ServicesPage() {
             </div>
 
             <Parallax offset={50} className={styles.heroImg}>
-              <Photo brief={s.photo.brief} src={s.photo.src} tone={idx % 2 ? 'wine' : 'burgundy'} sizes="100vw" />
+              <Photo slot={`svc-${s.slug}`} brief={s.photo.brief} src={s.photo.src} tone={idx % 2 ? 'wine' : 'burgundy'} sizes="100vw" />
             </Parallax>
 
             <div className={styles.grid}>
@@ -107,7 +107,7 @@ export default function ServicesPage() {
             <div className={styles.details}>
               {s.detailPhotos.map((p, i) => (
                 <Reveal key={p.brief} delay={i * 0.1} className={`${styles.detail} photo-hover`}>
-                  <Photo brief={p.brief} src={p.src} ratio={i ? '4 / 5' : '4 / 3'} tone={i ? 'charcoal' : 'wine'} sizes="(min-width: 768px) 50vw, 100vw" />
+                  <Photo slot={`svc-${s.slug}-${i + 1}`} brief={p.brief} src={p.src} ratio={i ? '4 / 5' : '4 / 3'} tone={i ? 'charcoal' : 'wine'} sizes="(min-width: 768px) 50vw, 100vw" />
                 </Reveal>
               ))}
             </div>

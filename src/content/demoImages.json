@@ -1,0 +1,131 @@
+{
+  "hero": {
+    "query": "illuminated building facade signage night"
+  },
+  "intro": {
+    "query": "sign fabrication workshop"
+  },
+  "mfg-1": {
+    "query": "large format printer printing"
+  },
+  "mfg-2": {
+    "query": "cnc router machine"
+  },
+  "mfg-3": {
+    "query": "laser cutting machine"
+  },
+  "mfg-4": {
+    "query": "channel letters fabrication"
+  },
+  "mfg-5": {
+    "query": "metal fabrication workshop"
+  },
+  "mfg-6": {
+    "query": "craftsman hands workshop"
+  },
+  "svc-signage-solutions": {
+    "query": "storefront illuminated sign night"
+  },
+  "svc-signage-solutions-1": {
+    "query": "3d channel letters close up"
+  },
+  "svc-signage-solutions-2": {
+    "query": "aluminum composite panel facade"
+  },
+  "svc-indoor-retail-branding": {
+    "query": "luxury retail store interior"
+  },
+  "svc-indoor-retail-branding-1": {
+    "query": "storefront window graphics"
+  },
+  "svc-indoor-retail-branding-2": {
+    "query": "retail display"
+  },
+  "svc-printing-solutions": {
+    "query": "wide format printer"
+  },
+  "svc-printing-solutions-1": {
+    "query": "billboard"
+  },
+  "svc-printing-solutions-2": {
+    "query": "backlit lightbox sign"
+  },
+  "svc-fabrication-customization": {
+    "query": "welding sparks workshop"
+  },
+  "svc-fabrication-customization-1": {
+    "query": "aluminium panel cutting"
+  },
+  "svc-fabrication-customization-2": {
+    "query": "acrylic fabrication"
+  },
+  "machine-hp-latex-365-printer": {
+    "query": "large format printer"
+  },
+  "machine-epson-s60670": {
+    "query": "wide format printer"
+  },
+  "machine-spectra-starfire-10-feet-solvent-printer": {
+    "query": "industrial printing machine"
+  },
+  "machine-cnc-router": {
+    "query": "cnc router"
+  },
+  "machine-laser-machine": {
+    "query": "laser cutter"
+  },
+  "machine-plotter-vinyl-cutter-4-feet": {
+    "query": "vinyl cutter plotter"
+  },
+  "machine-acp-cutting-grooving-machine": {
+    "query": "panel saw machine"
+  },
+  "machine-electric-welding-machine": {
+    "query": "arc welding sparks"
+  },
+  "machine-gas-welding-machine": {
+    "query": "gas welding torch"
+  },
+  "machine-iron-pipe-cutter": {
+    "query": "metal pipe cutting"
+  },
+  "machine-vinyl-lamination-sunboard-pasting-machine": {
+    "query": "lamination machine"
+  },
+  "about-company": {
+    "query": "workers factory workshop team"
+  },
+  "about-story": {
+    "query": "craftsman hands tools"
+  },
+  "about-quality": {
+    "query": "illuminated letters close up"
+  },
+  "work-1": {
+    "query": "building signage facade"
+  },
+  "work-2": {
+    "query": "illuminated sign night street"
+  },
+  "work-3": {
+    "query": "store interior branding"
+  },
+  "work-4": {
+    "query": "large billboard"
+  },
+  "work-5": {
+    "query": "steel structure fabrication"
+  },
+  "work-6": {
+    "query": "reception logo wall"
+  },
+  "work-7": {
+    "query": "led channel letters"
+  },
+  "work-8": {
+    "query": "modern facade cladding signage"
+  },
+  "contact-bg": {
+    "query": "architecture facade dusk"
+  }
+}

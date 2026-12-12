@@ -87,7 +87,7 @@ export default function InfrastructurePage() {
                   return (
                     <article key={m.name} id={slug(m.name)} className={`${styles.machine} ${i % 2 ? styles.flip : ''} photo-hover`}>
                       <Reveal className={styles.machineImg}>
-                        <Photo brief={m.photo.brief} src={m.photo.src} tone={gi % 2 ? 'burgundy' : 'wine'} ratio="4 / 3" sizes="(min-width: 1024px) 55vw, 100vw" />
+                        <Photo slot={`machine-${slug(m.name)}`} brief={m.photo.brief} src={m.photo.src} tone={gi % 2 ? 'burgundy' : 'wine'} ratio="4 / 3" sizes="(min-width: 1024px) 55vw, 100vw" />
                       </Reveal>
                       <Reveal className={styles.machineText} delay={0.1}>
                         <span className={styles.machineNum}>{String(counter).padStart(2, '0')}</span>

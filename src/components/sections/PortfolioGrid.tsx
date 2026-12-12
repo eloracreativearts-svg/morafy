@@ -55,6 +55,7 @@ export function PortfolioGrid({ filterable = false, limit }: { filterable?: bool
               <figure className={styles.figure}>
                 <div className={styles.img}>
                   <Photo
+                    slot={`work-${portfolio.indexOf(p) + 1}`}
                     brief={p.photo.brief}
                     src={p.photo.src}
                     tone={i % 3 === 0 ? 'burgundy' : i % 3 === 1 ? 'wine' : 'charcoal'}

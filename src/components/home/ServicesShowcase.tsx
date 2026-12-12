@@ -48,7 +48,7 @@ export function ServicesShowcase() {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 1, ease: EASE }}
                 >
-                  <Photo brief={current.photo.brief} src={current.photo.src} tone="burgundy" zoom={false} sizes="40vw" />
+                  <Photo slot={`svc-${current.slug}`} brief={current.photo.brief} src={current.photo.src} tone="burgundy" zoom={false} sizes="40vw" />
                 </motion.div>
               </AnimatePresence>
               <span className={styles.stageNum}>{current.number}</span>
@@ -64,7 +64,7 @@ export function ServicesShowcase() {
                 onFocus={() => setActive(i)}
               >
                 <div className={styles.mobileImg}>
-                  <Photo brief={s.photo.brief} src={s.photo.src} ratio="16 / 10" tone="burgundy" sizes="100vw" />
+                  <Photo slot={`svc-${s.slug}`} brief={s.photo.brief} src={s.photo.src} ratio="16 / 10" tone="burgundy" sizes="100vw" />
                 </div>
                 <div className={styles.itemHead}>
                   <span className={styles.num}>{s.number}</span>

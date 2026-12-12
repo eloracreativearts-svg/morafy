@@ -11,7 +11,7 @@ type Props = {
   index?: string
   children?: ReactNode
   /** Optional full-bleed background photograph, shown beneath a burgundy overlay. */
-  photo?: { brief: string; src?: string }
+  photo?: { brief: string; src?: string; slot?: string }
 }
 
 /** Shared burgundy hero for inner pages. */
@@ -20,7 +20,7 @@ export function PageHero({ eyebrow, lines, lede, index, children, photo }: Props
     <section className={`theme-burgundy ${styles.hero}`}>
       {photo && (
         <div className={styles.bg}>
-          <Photo brief={photo.brief} src={photo.src} tone="wine" zoom={false} sizes="100vw" priority label="Background photography required" captionAt="top-right" />
+          <Photo slot={photo.slot} brief={photo.brief} src={photo.src} tone="wine" zoom={false} sizes="100vw" priority label="Background photography required" captionAt="top-right" />
           <div className={styles.bgShade} aria-hidden="true" />
         </div>
       )}

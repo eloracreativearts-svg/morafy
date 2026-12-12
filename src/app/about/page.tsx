@@ -47,7 +47,7 @@ export default function AboutPage() {
           </div>
           <Reveal className="photo-hover">
             <div className={s.media}>
-              <Photo brief="Real MORAFY team in the Jodhpur workshop. Portrait, genuine environment." tone="wine" />
+              <Photo slot="about-company" brief="Real MORAFY team in the Jodhpur workshop. Portrait, genuine environment." tone="wine" />
             </div>
           </Reveal>
         </div>
@@ -69,7 +69,7 @@ export default function AboutPage() {
           </Reveal>
           <div className={`${s.split} ${s.top}`} style={{ marginTop: 'var(--space-8)' }}>
             <Parallax offset={40} className={s.mediaWide}>
-              <Photo brief="Detail of a craftsperson finishing a signage element — hands, tools, material texture." tone="charcoal" />
+              <Photo slot="about-story" brief="Detail of a craftsperson finishing a signage element — hands, tools, material texture." tone="charcoal" />
             </Parallax>
             <Reveal className={`prose ${s.stack}`}>
               {about.story.slice(1).map((p) => (
@@ -115,7 +115,7 @@ export default function AboutPage() {
         <div className={`container ${s.split} ${s.split57}`}>
           <Reveal className="photo-hover">
             <div className={s.media}>
-              <Photo brief="Macro: finished MORAFY signage showing material, edges, joins and illumination. Portrait." tone="wine" />
+              <Photo slot="about-quality" brief="Macro: finished MORAFY signage showing material, edges, joins and illumination. Portrait." tone="wine" />
             </div>
           </Reveal>
           <div className={s.stack}>

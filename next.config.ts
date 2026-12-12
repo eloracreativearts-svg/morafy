@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ['image/avif', 'image/webp'],
+    // Demo-mode reference photography (NEXT_PUBLIC_DEMO_IMAGES=true) is served from Unsplash.
+    remotePatterns: [{ protocol: 'https', hostname: 'images.unsplash.com' }],
   },
 }
 

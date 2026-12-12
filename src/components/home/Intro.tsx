@@ -25,6 +25,7 @@ export function Intro() {
           <div className={styles.figure}>
             <Parallax offset={50} className={styles.parallax}>
               <Photo
+                slot="intro"
                 brief="Wide view of the MORAFY production floor — printers, fabrication benches and team at work."
                 tone="wine"
                 sizes="(min-width: 1024px) 55vw, 100vw"

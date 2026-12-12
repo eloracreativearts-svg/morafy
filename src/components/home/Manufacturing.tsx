@@ -40,7 +40,7 @@ export function Manufacturing() {
             <Reveal key={s.cls} className={`${styles.tile} ${styles[s.cls]} photo-hover`} delay={(i % 3) * 0.08} amount={0.15}>
               <figure>
                 <div className={styles.imgWrap}>
-                  <Photo brief={s.brief} tone={i % 2 ? 'wine' : 'charcoal'} sizes="(min-width: 1024px) 33vw, 100vw" />
+                  <Photo slot={`mfg-${i + 1}`} brief={s.brief} tone={i % 2 ? 'wine' : 'charcoal'} sizes="(min-width: 1024px) 33vw, 100vw" />
                 </div>
                 <figcaption className={styles.caption}>
                   <span className="numeral">{String(i + 1).padStart(2, '0')}</span>
