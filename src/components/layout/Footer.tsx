@@ -1,0 +1,96 @@
+import Link from 'next/link'
+import { company, contact, nav, services, socials } from '@/content/site'
+import { Logo } from '@/components/ui/Logo'
+import { Pending } from '@/components/ui/Pending'
+import styles from './Footer.module.css'
+
+export function Footer() {
+  const year = new Date().getFullYear()
+  return (
+    <footer className={`theme-wine ${styles.footer}`}>
+      <div className="container">
+        <div className={styles.top}>
+          <div className={styles.brandCol}>
+            <Link href="/" aria-label={`${company.shortName} — home`} className={styles.logoLink}>
+              <Logo />
+            </Link>
+            <p className={`body-muted ${styles.intro}`}>
+              A signage, visual branding, printing and fabrication company based in {company.location.display} —
+              transforming brand ideas into impactful physical experiences.
+            </p>
+          </div>
+
+          <nav aria-label="Footer" className={styles.col}>
+            <h2 className={styles.colTitle}>Explore</h2>
+            <ul role="list">
+              {nav.map((n) => (
+                <li key={n.href}>
+                  <Link href={n.href} className={styles.fLink}>
+                    {n.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className={styles.col}>
+            <h2 className={styles.colTitle}>Services</h2>
+            <ul role="list">
+              {services.map((s) => (
+                <li key={s.slug}>
+                  <Link href={`/services#${s.slug}`} className={styles.fLink}>
+                    {s.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className={styles.col}>
+            <h2 className={styles.colTitle}>Contact</h2>
+            <address className={styles.address}>
+              <span>{company.location.display}</span>
+              {contact.address ? <span>{contact.address}</span> : null}
+              {contact.phone ? (
+                <a href={`tel:${contact.phone.replace(/\s+/g, '')}`} className={styles.fLink}>
+                  {contact.phone}
+                </a>
+              ) : (
+                <Pending>Phone — awaiting details</Pending>
+              )}
+              {contact.email ? (
+                <a href={`mailto:${contact.email}`} className={styles.fLink}>
+                  {contact.email}
+                </a>
+              ) : (
+                <Pending>Email — awaiting details</Pending>
+              )}
+            </address>
+            {socials.length > 0 && (
+              <ul role="list" className={styles.socials}>
+                {socials.map((s) => (
+                  <li key={s.href}>
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" className={styles.fLink}>
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+
+        <p className={styles.bigWord} aria-hidden="true">
+          MORAFY
+        </p>
+
+        <div className={styles.bottom}>
+          <p>
+            © {year} {company.name}. All rights reserved.
+          </p>
+          <p>{company.industry}</p>
+        </div>
+      </div>
+    </footer>
+  )
+}

@@ -1,0 +1,143 @@
+.accent em {
+  color: var(--c-accent);
+}
+
+.indexLayout {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.indexHead {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+}
+
+.index {
+  border-top: 1px solid var(--c-line-dark);
+}
+
+.indexLink {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  gap: var(--space-1) var(--space-4);
+  align-items: baseline;
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--c-line-dark);
+  transition:
+    padding var(--dur-med) var(--ease-out),
+    color var(--dur-fast);
+}
+
+.indexLink :global(.numeral) {
+  font-size: var(--fs-lg);
+}
+
+.indexLink:hover,
+.indexLink:focus-visible {
+  padding-left: var(--space-3);
+  color: var(--c-accent);
+}
+
+.indexName {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  line-height: 1.2;
+}
+
+.indexGroup {
+  grid-column: 2;
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+}
+
+.group {
+  overflow: hidden;
+}
+
+.groupHead {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--c-line-light);
+}
+
+.machines {
+  display: grid;
+  gap: var(--space-9);
+}
+
+.machine {
+  display: grid;
+  gap: var(--space-6);
+  scroll-margin-top: calc(var(--nav-h) + var(--space-5));
+}
+
+.machineImg {
+  position: relative;
+}
+
+.machineText {
+  display: grid;
+  gap: var(--space-4);
+  align-content: center;
+  max-width: 30rem;
+}
+
+.machineNum {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-variant-numeric: lining-nums;
+  font-weight: 300;
+  font-size: var(--fs-3xl);
+  line-height: 0.8;
+  color: var(--c-gold);
+}
+
+.machineName {
+  font-size: var(--fs-2xl);
+  line-height: 1.02;
+}
+
+.machineTag {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--c-champagne);
+}
+
+@media (min-width: 768px) {
+  .indexLink {
+    grid-template-columns: 3rem 1fr auto;
+  }
+  .indexGroup {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .indexLayout {
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-9);
+  }
+  .indexHead {
+    position: sticky;
+    top: calc(var(--nav-h) + var(--space-7));
+    align-self: start;
+  }
+  .machine {
+    grid-template-columns: 7fr 5fr;
+    gap: var(--space-9);
+    align-items: center;
+  }
+  .flip {
+    grid-template-columns: 5fr 7fr;
+  }
+  .flip .machineImg {
+    order: 2;
+  }
+}

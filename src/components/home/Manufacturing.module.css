@@ -1,0 +1,131 @@
+.head {
+  display: grid;
+  gap: var(--space-5);
+  margin-bottom: var(--space-8);
+}
+
+.title em {
+  color: var(--c-accent);
+}
+
+.mosaic {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.tile figure {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.imgWrap {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.caption {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.points {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-9);
+  padding-top: var(--space-7);
+  border-top: 1px solid var(--c-line-dark);
+}
+
+.point {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.point :global(.numeral) {
+  font-size: var(--fs-xl);
+}
+
+.pointTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.point p {
+  font-size: var(--fs-sm);
+}
+
+.more {
+  margin-top: var(--space-8);
+}
+
+@media (min-width: 640px) {
+  .mosaic {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .points {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .head {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+  }
+  .head > :first-child {
+    grid-column: 1 / -1;
+  }
+  .lede {
+    padding-bottom: var(--space-3);
+  }
+
+  .mosaic {
+    grid-template-columns: repeat(12, 1fr);
+    grid-auto-rows: clamp(9rem, 12vw, 13rem);
+    gap: var(--space-5);
+  }
+  .tile figure {
+    height: 100%;
+    grid-template-rows: 1fr auto;
+  }
+  .imgWrap {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+  .a {
+    grid-column: 1 / 8;
+    grid-row: 1 / 4;
+  }
+  .b {
+    grid-column: 8 / 13;
+    grid-row: 1 / 3;
+  }
+  .c {
+    grid-column: 8 / 13;
+    grid-row: 3 / 5;
+  }
+  .d {
+    grid-column: 1 / 5;
+    grid-row: 4 / 6;
+  }
+  .e {
+    grid-column: 5 / 8;
+    grid-row: 4 / 7;
+  }
+  .f {
+    grid-column: 8 / 13;
+    grid-row: 5 / 7;
+  }
+  .points {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}

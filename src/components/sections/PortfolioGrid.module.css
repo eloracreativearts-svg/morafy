@@ -1,0 +1,120 @@
+.filters {
+  display: flex;
+  gap: var(--space-2);
+  margin-bottom: var(--space-7);
+  overflow-x: auto;
+  padding-bottom: var(--space-2);
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.filter {
+  flex: none;
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--c-line-dark);
+  border-radius: 999px;
+  background: transparent;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  transition:
+    background-color var(--dur-fast),
+    color var(--dur-fast),
+    border-color var(--dur-fast);
+}
+
+.filter:hover {
+  border-color: var(--c-accent);
+  color: var(--c-accent);
+}
+
+.on,
+.on:hover {
+  background: var(--c-burgundy-royal);
+  border-color: var(--c-burgundy-royal);
+  color: var(--c-ivory);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-7) var(--space-5);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.figure {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.img {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.caption {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.cat {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-md);
+  color: var(--c-text-muted);
+}
+
+.loc {
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+}
+
+@media (min-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .wide .img {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--space-8) var(--space-6);
+    align-items: start;
+  }
+  .tall {
+    grid-column: span 5;
+  }
+  .tall .img {
+    aspect-ratio: 4 / 5;
+  }
+  .wide {
+    grid-column: span 7;
+  }
+  .wide .img {
+    aspect-ratio: 16 / 11;
+  }
+  .square {
+    grid-column: span 5;
+  }
+  .square .img {
+    aspect-ratio: 1;
+  }
+  .grid > :nth-child(4n + 2) {
+    margin-top: var(--space-9);
+  }
+}

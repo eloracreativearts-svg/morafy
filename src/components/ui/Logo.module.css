@@ -1,0 +1,27 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  line-height: 1;
+}
+
+.mark {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  color: var(--c-champagne);
+  transition: transform 0.9s var(--ease-out);
+}
+
+a:hover > .logo .mark,
+a:focus-visible > .logo .mark {
+  transform: rotate(90deg);
+}
+
+.word {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.5rem;
+  letter-spacing: 0.22em;
+  margin-right: -0.22em;
+}

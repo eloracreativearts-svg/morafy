@@ -1,0 +1,129 @@
+/* Shared editorial layouts for inner pages */
+
+.split {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+}
+
+.media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.mediaWide {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.accent em {
+  color: var(--c-accent);
+}
+
+.accentLight em {
+  color: var(--c-champagne);
+}
+
+.statement {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: var(--fs-2xl);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+
+.statement em {
+  font-style: italic;
+  color: var(--c-accent);
+}
+
+.lead {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  line-height: 1.4;
+}
+
+.numberedList {
+  border-top: 1px solid var(--c-line-dark);
+}
+
+.numberedList > li {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: var(--space-4);
+  align-items: baseline;
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--c-line-dark);
+}
+
+:global(.theme-wine) .numberedList,
+:global(.theme-wine) .numberedList > li,
+:global(.theme-burgundy) .numberedList,
+:global(.theme-burgundy) .numberedList > li {
+  border-color: var(--c-line-light);
+}
+
+.cards {
+  display: grid;
+  gap: 1px;
+  background: var(--c-line-light);
+  border: 1px solid var(--c-line-light);
+}
+
+.card {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  padding: var(--space-6);
+  background: var(--c-wine);
+  transition: background-color var(--dur-med) var(--ease-out);
+}
+
+.card:hover {
+  background: #331020;
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  line-height: 1.1;
+}
+
+@media (min-width: 768px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-9);
+    align-items: center;
+  }
+  .split57 {
+    grid-template-columns: 5fr 7fr;
+  }
+  .split75 {
+    grid-template-columns: 7fr 5fr;
+  }
+  .top {
+    align-items: start;
+  }
+  .sticky {
+    position: sticky;
+    top: calc(var(--nav-h) + var(--space-7));
+  }
+  .cards4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

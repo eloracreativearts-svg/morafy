@@ -1,0 +1,67 @@
+.section {
+  overflow: hidden;
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: var(--space-7);
+}
+
+.label {
+  margin-bottom: var(--space-5);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--c-champagne);
+}
+
+.quote {
+  position: relative;
+  font-size: var(--fs-xl);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.25;
+  max-width: 24ch;
+}
+
+.mark {
+  display: block;
+  height: 0.42em;
+  margin-left: -0.04em;
+  font-size: 3em;
+  line-height: 0.85;
+  color: var(--c-accent);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.list {
+  border-top: 1px solid var(--c-line-light);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 2.75rem 1fr;
+  gap: var(--space-4);
+  align-items: baseline;
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--c-line-light);
+  font-size: var(--fs-md);
+}
+
+.item :global(.numeral) {
+  font-size: var(--fs-lg);
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: 7fr 5fr;
+    gap: var(--space-9);
+  }
+  .quote {
+    font-size: var(--fs-2xl);
+    line-height: 1.12;
+  }
+}

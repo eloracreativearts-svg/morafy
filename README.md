@@ -1,0 +1,83 @@
+# MORAFY PRIVATE LIMITED — Website
+
+Premium marketing website for MORAFY (signage, visual branding, printing & fabrication — Jodhpur, Rajasthan).
+
+Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, **CSS Modules + design tokens**, and **Framer Motion**.
+
+## Getting started
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build && npm start
+```
+
+Copy `.env.example` to `.env.local` and fill in:
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Live domain. Used for canonical URLs, sitemap, robots and Open Graph. **Required before launch.** |
+| `CONTACT_WEBHOOK_URL` | Option A: enquiries are POSTed here as JSON (Zapier, Make, CRM, Slack…). |
+| `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` | Option B: enquiries are emailed via Resend. |
+
+Without a delivery option, the contact form logs enquiries to the console in development and shows a friendly "temporarily unavailable" error in production.
+
+## Structure
+
+```
+src/
+  app/                    Routes: / about services infrastructure our-work contact
+    api/contact/route.ts  Enquiry endpoint (validation, honeypot, rate limit, delivery)
+    sitemap.ts robots.ts opengraph-image.tsx icon.svg
+    globals.css           Design tokens (colour, type scale, spacing, easing) + primitives
+  components/
+    layout/               Navbar, Footer, PageHero, ContactCTA, PageTransition
+    home/                 Hero, Intro, ServicesShowcase, Manufacturing, WhyMorafy, PortfolioPreview
+    sections/             VisionMission, PortfolioGrid, shared editorial layouts
+    motion/               Reveal/Stagger, SplitHeading, Parallax, Magnetic, Cursor
+    ui/                   Photo (image + placeholder), Logo, Accordion, Pending
+  content/site.ts         ALL site copy and data — edit content here
+  lib/                    SEO helpers + JSON-LD, shared form validation
+```
+
+## Content rules
+
+All copy comes from the company introduction document. Nothing has been invented: no clients, statistics, awards, certifications, testimonials, specifications or contact details.
+
+Fields awaiting real information live in `src/content/site.ts`:
+
+- `contact.phone`, `contact.email`, `contact.address`, `contact.hours`: these show as dashed "awaiting details" markers until filled.
+- `socials`: add official profile URLs only.
+- `portfolio[]`: set `title`, `location` and `photo.src` only for verified projects.
+- `LocalBusiness` schema turns on automatically once `contact.address` and `contact.phone` are set.
+
+The logo is a temporary typographic wordmark (`src/components/ui/Logo.tsx`). Replace it with the official SVG logo.
+
+## Photography required
+
+Every image slot renders a labelled placeholder until you set `src` (put files in `/public/images/…` and reference them as `/images/…`). Use authentic MORAFY photography, not stock.
+
+**Home**
+1. Hero: cinematic photo or short video loop of illuminated channel letters or a completed façade installation, shot at dusk (portrait crop, about 4:5).
+2. Wide view of the production floor: printers, fabrication benches, team at work.
+3. Manufacturing mosaic: large-format print emerging from a printer; CNC router cutting; laser cutting acrylic; hands assembling acrylic letters; wide workshop shot of signage in production; portrait of a craftsperson.
+
+**Services** (one hero and two details per category)
+- Signage: illuminated channel-letter or LED façade at dusk; close-up of acrylic letters; ACP cladding façade.
+- Indoor & Retail: retail interior with in-store branding; one-way vision on glass; promotional display detail.
+- Printing: large-format printer running; flex hoarding installed; backlit print in a light box.
+- Fabrication: welder fabricating a steel signage structure; ACP grooving; fabricated acrylic component.
+
+**Infrastructure**: one photo of each of the 11 machines (see `machinery` in `site.ts`).
+
+**About**: facility exterior or team; craftsperson detail (hands, tools); close-up of finished signage edges and illumination.
+
+**Our Work**: completed project photos for architectural signage, illuminated signage, retail branding, large-format printing, fabrication and corporate branding. Recommended size is 2400px or more on the long edge.
+
+## Motion and accessibility
+
+- Every animation respects `prefers-reduced-motion` (Framer `MotionConfig reducedMotion="user"` plus a CSS fallback).
+- No scroll hijacking. Native scrolling is kept, and Lenis and GSAP are deliberately not used.
+- The cursor follower appears only on fine-pointer devices, and the native cursor is never hidden.
+- The page-transition curtain plays only on client-side navigation, never on first load.
+- Skip link, visible focus states, keyboard-operable dropdown and accordion, Escape closes the menus, accessible form errors with an error summary.

@@ -1,0 +1,113 @@
+.footer {
+  padding-top: var(--space-9);
+  padding-bottom: var(--space-6);
+  overflow: hidden;
+}
+
+.top {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.brandCol {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+}
+
+.logoLink {
+  justify-self: start;
+}
+
+.intro {
+  max-width: 24rem;
+  font-size: var(--fs-sm);
+}
+
+.col ul {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.colTitle {
+  margin-bottom: var(--space-4);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--c-champagne);
+}
+
+.fLink {
+  display: inline-block;
+  padding-block: 0.2rem;
+  font-size: var(--fs-sm);
+  color: var(--c-ivory-muted);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition:
+    color var(--dur-fast),
+    background-size var(--dur-med) var(--ease-out);
+}
+
+.fLink:hover,
+.fLink:focus-visible {
+  color: var(--c-ivory);
+  background-size: 100% 1px;
+}
+
+.address {
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  font-style: normal;
+  font-size: var(--fs-sm);
+  color: var(--c-ivory-muted);
+}
+
+.socials {
+  margin-top: var(--space-4);
+}
+
+.bigWord {
+  margin-top: var(--space-8);
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(4rem, 19vw, 19rem);
+  line-height: 0.8;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(216, 194, 160, 0.28);
+  user-select: none;
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--c-line-light);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  color: var(--c-ivory-muted);
+}
+
+@media (min-width: 768px) {
+  .top {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .brandCol {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .top {
+    grid-template-columns: 1.6fr 1fr 1.2fr 1.2fr;
+  }
+  .brandCol {
+    grid-column: auto;
+  }
+}

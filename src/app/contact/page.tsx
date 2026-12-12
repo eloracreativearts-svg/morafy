@@ -1,0 +1,91 @@
+import { Suspense } from 'react'
+import { PageHero } from '@/components/layout/PageHero'
+import { Reveal } from '@/components/motion/Reveal'
+import { Pending } from '@/components/ui/Pending'
+import { company, contact, socials } from '@/content/site'
+import { pageMetadata } from '@/lib/seo'
+import { ContactForm } from './ContactForm'
+import styles from './contact.module.css'
+
+export const metadata = pageMetadata({
+  title: 'Contact',
+  description:
+    'Start your signage, branding, printing or fabrication project with MORAFY PRIVATE LIMITED, Jodhpur, Rajasthan. Send us your project enquiry.',
+  path: '/contact',
+})
+
+export default function ContactPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Contact"
+        lines={['Let’s discuss', <em key="p">your project.</em>]}
+        lede="Tell us what you’re planning — from a single sign to a multi-location branding rollout."
+        index="(C)"
+      />
+
+      <section className="section theme-ivory" aria-labelledby="enquiry-title">
+        <div className={`container ${styles.layout}`}>
+          <aside className={styles.info}>
+            <Reveal>
+              <p className="eyebrow">Project enquiry</p>
+            </Reveal>
+            <Reveal delay={0.05}>
+              <h2 id="enquiry-title" className="display display-2">
+                Start <em style={{ color: 'var(--c-accent)' }}>here.</em>
+              </h2>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <dl className={styles.details}>
+                <div>
+                  <dt>Location</dt>
+                  <dd>{contact.address ?? company.location.display}</dd>
+                </div>
+                <div>
+                  <dt>Phone</dt>
+                  <dd>
+                    {contact.phone ? (
+                      <a href={`tel:${contact.phone.replace(/\s+/g, '')}`}>{contact.phone}</a>
+                    ) : (
+                      <Pending>Awaiting details</Pending>
+                    )}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    {contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : <Pending>Awaiting details</Pending>}
+                  </dd>
+                </div>
+                {contact.hours && (
+                  <div>
+                    <dt>Hours</dt>
+                    <dd>{contact.hours}</dd>
+                  </div>
+                )}
+                {socials.length > 0 && (
+                  <div>
+                    <dt>Follow</dt>
+                    <dd className={styles.socials}>
+                      {socials.map((s) => (
+                        <a key={s.href} href={s.href} target="_blank" rel="noopener noreferrer">
+                          {s.label}
+                        </a>
+                      ))}
+                    </dd>
+                  </div>
+                )}
+              </dl>
+            </Reveal>
+          </aside>
+
+          <Reveal delay={0.1} className={styles.formCol}>
+            <Suspense fallback={null}>
+              <ContactForm />
+            </Suspense>
+          </Reveal>
+        </div>
+      </section>
+    </>
+  )
+}

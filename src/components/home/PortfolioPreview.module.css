@@ -1,0 +1,28 @@
+.head {
+  display: grid;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.headText {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.headText em {
+  color: var(--c-accent);
+}
+
+.side {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  max-width: 24rem;
+}
+
+@media (min-width: 1024px) {
+  .head {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
