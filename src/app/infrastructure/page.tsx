@@ -29,6 +29,7 @@ export default function InfrastructurePage() {
         lines={['The machinery', <em key="b">behind the brand.</em>]}
         lede="Our production infrastructure is equipped with specialized machinery and equipment to support a wide range of signage, printing and fabrication requirements."
         index="(I)"
+        photo={{ slot: 'infrastructure-bg', brief: 'MORAFY’s production floor at work: welding, cutting or routing in progress. Wide landscape, subject to the right, darker on the left.' }}
       />
 
       <section className="section theme-ivory" aria-labelledby="index-title">

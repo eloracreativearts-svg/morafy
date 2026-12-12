@@ -67,14 +67,27 @@
 .bg {
   position: absolute;
   inset: 0;
+  isolation: isolate;
+}
+
+/* Let the photo credit tag sit above the burgundy shade so it stays readable */
+.bg > :first-child {
+  isolation: auto;
 }
 
 .bgShade {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(74, 16, 37, 0.94) 0%, rgba(74, 16, 37, 0.7) 55%, rgba(42, 11, 23, 0.35) 100%);
+    linear-gradient(90deg, rgba(74, 16, 37, 0.9) 0%, rgba(74, 16, 37, 0.78) 100%);
   pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .bgShade {
+    background:
+      linear-gradient(90deg, rgba(74, 16, 37, 0.95) 0%, rgba(74, 16, 37, 0.84) 42%, rgba(42, 11, 23, 0.35) 78%);
+  }
 }
 
 .bg + .lines,

@@ -26,6 +26,7 @@ export default function AboutPage() {
         lines={['A company', <em key="c">built on craft.</em>]}
         lede="Signage, visual branding, printing and fabrication — brought together under one roof in Jodhpur, Rajasthan."
         index="(A)"
+        photo={{ slot: 'about-bg', brief: 'Inside the MORAFY workshop: signs, tools and materials in place. Wide landscape, darker on the left behind the heading.' }}
       />
 
       {/* Company introduction */}

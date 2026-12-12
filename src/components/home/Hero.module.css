@@ -195,6 +195,19 @@
   .content {
     margin-top: var(--space-7);
   }
+  /* Keep the headline clear of the photo frame */
+  .title {
+    font-size: min(var(--fs-hero), 6.2vw);
+  }
+  .indent {
+    padding-left: 0.35em;
+  }
+  /* Blend the photo's left edge into the burgundy beside the headline */
+  .mediaShade {
+    background:
+      linear-gradient(90deg, rgba(74, 16, 37, 0.88) 0%, transparent 26%),
+      linear-gradient(200deg, transparent 35%, rgba(74, 16, 37, 0.65) 100%);
+  }
   .lower {
     grid-template-columns: 1fr;
     max-width: 52%;
@@ -214,6 +227,11 @@
 
 @media (min-width: 1440px) {
   .media {
-    right: calc((100vw - var(--container)) / 2 + var(--gutter) + 2%);
+    /* Size the photo to the container, not the viewport, so it stays clear of the text */
+    width: calc(var(--container) * 0.41);
+    right: calc((100vw - var(--container)) / 2 + var(--gutter) + var(--container) * 0.02);
+  }
+  .title {
+    font-size: min(var(--fs-hero), 6.2vw, 7.5rem);
   }
 }

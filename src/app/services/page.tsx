@@ -25,6 +25,7 @@ export default function ServicesPage() {
         lines={['Every surface,', <em key="o">a brand moment.</em>]}
         lede="We offer a comprehensive range of indoor and outdoor advertising, signage, printing and fabrication solutions to meet diverse business requirements."
         index="(S)"
+        photo={{ slot: 'services-bg', brief: 'Illuminated MORAFY signage on a commercial façade at dusk. Wide landscape, subject to the right, calm on the left behind the heading.' }}
       >
         <nav aria-label="Service categories" className={styles.jump}>
           <ul role="list">

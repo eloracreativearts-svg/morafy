@@ -46,3 +46,7 @@ These photos are for client demos only. They are **not** MORAFY's work, machiner
 | work-7 | DIY $10 Marquee Initial | emily @ go haus go | [Flickr](https://www.flickr.com/photos/60849758@N05/8189908598) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | Re-encoded |
 | work-8 | Altdorf, Industrial Building, Metal Cladding | Detlef Schobert | [Flickr](https://www.flickr.com/photos/26673055@N06/2505035494) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | Re-encoded |
 | contact-bg | fruit museum 45p.jpg | scarletgreen | [Flickr](https://www.flickr.com/photos/9160678@N06/3142161005) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | Cropped, re-encoded |
+| services-bg (same photo as work-1) | Fudge Kitchen | James Bowe | [Flickr](https://www.flickr.com/photos/29848680@N08/4136557568) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | Re-encoded |
+| infrastructure-bg (same photo as svc-fabrication-customization) | Welding | Flavio~ | [Flickr](https://www.flickr.com/photos/37873897@N06/5168158783) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | Cropped, re-encoded |
+| our-work-bg (same photo as svc-signage-solutions) | Racer at night | ben.hollis | [Flickr](https://www.flickr.com/photos/13456343@N00/28118850) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | Cropped, re-encoded |
+| about-bg (same photo as intro) | Old Neon Workshop | trekkie313 | [Flickr](https://www.flickr.com/photos/25348772@N03/42278013150) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | Re-encoded |

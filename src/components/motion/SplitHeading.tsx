@@ -27,11 +27,11 @@ export function SplitHeading({ lines, as = 'h2', className, delay = 0, stagger =
     <Tag className={className} id={id}>
       <motion.span style={{ display: 'block' }} initial="hidden" {...animateProps}>
         {lines.map((line, i) => (
-          <span key={i} style={{ display: 'block', overflow: 'hidden', paddingBottom: '0.08em', marginBottom: '-0.08em' }}>
+          <span key={i} style={{ display: 'block', overflow: 'hidden', paddingBottom: '0.24em', marginBottom: '-0.24em' }}>
             <motion.span
               style={{ display: 'block', willChange: 'transform' }}
               variants={{
-                hidden: { y: '110%' },
+                hidden: { y: '135%' },
                 show: { y: '0%', transition: { duration: 1.1, ease: EASE, delay: delay + i * stagger } },
               }}
             >

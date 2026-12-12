@@ -253,5 +253,29 @@
     "src": "/demo/contact-bg.jpg",
     "credit": "scarletgreen / Flickr (CC BY 2.0)",
     "href": "https://www.flickr.com/photos/9160678@N06/3142161005"
+  },
+  "services-bg": {
+    "query": "building signage facade",
+    "src": "/demo/work-1.jpg",
+    "credit": "James Bowe / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/29848680@N08/4136557568"
+  },
+  "infrastructure-bg": {
+    "query": "welding sparks workshop",
+    "src": "/demo/svc-fabrication-customization.jpg",
+    "credit": "Flavio~ / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/37873897@N06/5168158783"
+  },
+  "our-work-bg": {
+    "query": "storefront illuminated sign night",
+    "src": "/demo/svc-signage-solutions.jpg",
+    "credit": "ben.hollis / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/13456343@N00/28118850"
+  },
+  "about-bg": {
+    "query": "sign fabrication workshop",
+    "src": "/demo/intro.jpg",
+    "credit": "trekkie313 / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/25348772@N03/42278013150"
   }
 }

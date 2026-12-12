@@ -20,6 +20,7 @@ export default function OurWorkPage() {
         lines={['Identity,', <em key="m">made physical.</em>]}
         lede="Architectural signage, retail branding, illuminated signage, large-format printing, fabrication and corporate branding."
         index="(W)"
+        photo={{ slot: 'our-work-bg', brief: 'A completed MORAFY illuminated sign at night. Wide landscape, subject to the right, darker on the left.' }}
       />
       <section className="section theme-ivory" aria-labelledby="work-grid-title">
         <div className="container">
