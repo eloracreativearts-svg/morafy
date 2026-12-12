@@ -1,131 +1,257 @@
 {
   "hero": {
-    "query": "illuminated building facade signage night"
+    "query": "illuminated building facade signage night",
+    "src": "/demo/hero.jpg",
+    "credit": "líquen / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/37094156@N07/4228538495"
   },
   "intro": {
-    "query": "sign fabrication workshop"
+    "query": "sign fabrication workshop",
+    "src": "/demo/intro.jpg",
+    "credit": "trekkie313 / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/25348772@N03/42278013150"
   },
   "mfg-1": {
-    "query": "large format printer printing"
+    "query": "large format printer printing",
+    "src": "/demo/mfg-1.jpg",
+    "credit": "Unknown / Rawpixel (CC0 1.0)",
+    "href": "https://www.rawpixel.com/image/5946872/free-public-domain-cc0-photo"
   },
   "mfg-2": {
-    "query": "cnc router machine"
+    "query": "cnc router machine",
+    "src": "/demo/mfg-2.jpg",
+    "credit": "tamperehacklab / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/134399148@N03/25271383410"
   },
   "mfg-3": {
-    "query": "laser cutting machine"
+    "query": "laser cutting machine",
+    "src": "/demo/mfg-3.jpg",
+    "credit": "comedy_nose / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/23408922@N07/52281857914"
   },
   "mfg-4": {
-    "query": "channel letters fabrication"
+    "query": "channel letters fabrication",
+    "src": "/demo/mfg-4.jpg",
+    "credit": "Creative Tools / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/33907867@N02/6981296223"
   },
   "mfg-5": {
-    "query": "metal fabrication workshop"
+    "query": "metal fabrication workshop",
+    "src": "/demo/mfg-5.jpg",
+    "credit": "MTAPhotos / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/61135621@N03/15556750495"
   },
   "mfg-6": {
-    "query": "craftsman hands workshop"
+    "query": "craftsman hands workshop",
+    "src": "/demo/mfg-6.jpg",
+    "credit": "MTAPhotos / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/61135621@N03/15370615508"
   },
   "svc-signage-solutions": {
-    "query": "storefront illuminated sign night"
+    "query": "storefront illuminated sign night",
+    "src": "/demo/svc-signage-solutions.jpg",
+    "credit": "ben.hollis / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/13456343@N00/28118850"
   },
   "svc-signage-solutions-1": {
-    "query": "3d channel letters close up"
+    "query": "3d channel letters close up",
+    "src": "/demo/svc-signage-solutions-1.jpg",
+    "credit": "russelljsmith / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/48889087714@N01/258733188"
   },
   "svc-signage-solutions-2": {
-    "query": "aluminum composite panel facade"
+    "query": "aluminum composite panel facade",
+    "src": "/demo/svc-signage-solutions-2.jpg",
+    "credit": "Paul Stevenson / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/53496815@N00/4083476381"
   },
   "svc-indoor-retail-branding": {
-    "query": "luxury retail store interior"
+    "query": "luxury retail store interior",
+    "src": "/demo/svc-indoor-retail-branding.jpg",
+    "credit": "Peter Alfred Hess / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/22799676@N03/8246566956"
   },
   "svc-indoor-retail-branding-1": {
-    "query": "storefront window graphics"
+    "query": "storefront window graphics",
+    "src": "/demo/svc-indoor-retail-branding-1.jpg",
+    "credit": "frankieleon / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/23307937@N04/16575235975"
   },
   "svc-indoor-retail-branding-2": {
-    "query": "retail display"
+    "query": "retail display",
+    "src": "/demo/svc-indoor-retail-branding-2.jpg",
+    "credit": "Peter Alfred Hess / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/22799676@N03/8246565488"
   },
   "svc-printing-solutions": {
-    "query": "wide format printer"
+    "query": "wide format printer",
+    "src": "/demo/svc-printing-solutions.jpg",
+    "credit": "U.S. Department of Agriculture / Rawpixel (CC0 1.0)",
+    "href": "https://www.rawpixel.com/image/3262141/free-photo-image-printing-machines-press-print-machine"
   },
   "svc-printing-solutions-1": {
-    "query": "billboard"
+    "query": "billboard",
+    "src": "/demo/svc-printing-solutions-1.jpg",
+    "credit": "Coastal Creative Printing / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/154212452@N04/36948265701"
   },
   "svc-printing-solutions-2": {
-    "query": "backlit lightbox sign"
+    "query": "backlit lightbox sign",
+    "src": "/demo/svc-printing-solutions-2.jpg",
+    "credit": "Prayitno / Thank you for (12 millions +) view / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/34128007@N04/11261595135"
   },
   "svc-fabrication-customization": {
-    "query": "welding sparks workshop"
+    "query": "welding sparks workshop",
+    "src": "/demo/svc-fabrication-customization.jpg",
+    "credit": "Flavio~ / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/37873897@N06/5168158783"
   },
   "svc-fabrication-customization-1": {
-    "query": "aluminium panel cutting"
+    "query": "aluminium panel cutting",
+    "src": "/demo/svc-fabrication-customization-1.jpg",
+    "credit": "oskay / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/17425845@N00/6634493063"
   },
   "svc-fabrication-customization-2": {
-    "query": "acrylic fabrication"
+    "query": "acrylic fabrication",
+    "src": "/demo/svc-fabrication-customization-2.jpg",
+    "credit": "emily @ go haus go / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/60849758@N05/8189895850"
   },
   "machine-hp-latex-365-printer": {
-    "query": "large format printer"
+    "query": "large format printer",
+    "src": "/demo/machine-hp-latex-365-printer.jpg",
+    "credit": "juhansonin / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/38869431@N00/330378431"
   },
   "machine-epson-s60670": {
-    "query": "wide format printer"
+    "query": "wide format printer",
+    "src": "/demo/machine-epson-s60670.jpg",
+    "credit": "Elevate Printing / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/32791698@N08/3123470876"
   },
   "machine-spectra-starfire-10-feet-solvent-printer": {
     "query": "industrial printing machine"
   },
   "machine-cnc-router": {
-    "query": "cnc router"
+    "query": "cnc router",
+    "src": "/demo/machine-cnc-router.jpg",
+    "credit": "tamperehacklab / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/134399148@N03/25190137235"
   },
   "machine-laser-machine": {
-    "query": "laser cutter"
+    "query": "laser cutter",
+    "src": "/demo/machine-laser-machine.jpg",
+    "credit": "tamperehacklab / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/134399148@N03/24559466414"
   },
   "machine-plotter-vinyl-cutter-4-feet": {
-    "query": "vinyl cutter plotter"
+    "query": "vinyl cutter plotter",
+    "src": "/demo/machine-plotter-vinyl-cutter-4-feet.jpg",
+    "credit": "oskay / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/17425845@N00/8306325256"
   },
   "machine-acp-cutting-grooving-machine": {
-    "query": "panel saw machine"
+    "query": "panel saw machine",
+    "src": "/demo/machine-acp-cutting-grooving-machine.jpg",
+    "credit": "nenad53 / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/202780880@N02/54526068915"
   },
   "machine-electric-welding-machine": {
-    "query": "arc welding sparks"
+    "query": "arc welding sparks",
+    "src": "/demo/machine-electric-welding-machine.jpg",
+    "credit": "Eneas / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/99479626@N00/2718318943"
   },
   "machine-gas-welding-machine": {
-    "query": "gas welding torch"
+    "query": "gas welding torch",
+    "src": "/demo/machine-gas-welding-machine.jpg",
+    "credit": "U.S. Naval Forces Central Command/U.S. Fifth Fleet / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/48776503@N05/15981864965"
   },
   "machine-iron-pipe-cutter": {
-    "query": "metal pipe cutting"
+    "query": "metal pipe cutting",
+    "src": "/demo/machine-iron-pipe-cutter.jpg",
+    "credit": "toolstop / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/42408834@N06/4071721998"
   },
   "machine-vinyl-lamination-sunboard-pasting-machine": {
-    "query": "lamination machine"
+    "query": "lamination machine",
+    "src": "/demo/machine-vinyl-lamination-sunboard-pasting-machine.jpg",
+    "credit": "christopher88872 / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/183824935@N04/48685657633"
   },
   "about-company": {
-    "query": "workers factory workshop team"
+    "query": "workers factory workshop team",
+    "src": "/demo/about-company.jpg",
+    "credit": "MTAPhotos / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/61135621@N03/15533041096"
   },
   "about-story": {
-    "query": "craftsman hands tools"
+    "query": "craftsman hands tools",
+    "src": "/demo/about-story.jpg",
+    "credit": "OXLAEY.com / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/97185651@N08/21160523738"
   },
   "about-quality": {
-    "query": "illuminated letters close up"
+    "query": "illuminated letters close up",
+    "src": "/demo/about-quality.jpg",
+    "credit": "JD Hancock / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/83346641@N00/3807136392"
   },
   "work-1": {
-    "query": "building signage facade"
+    "query": "building signage facade",
+    "src": "/demo/work-1.jpg",
+    "credit": "James Bowe / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/29848680@N08/4136557568"
   },
   "work-2": {
-    "query": "illuminated sign night street"
+    "query": "illuminated sign night street",
+    "src": "/demo/work-2.jpg",
+    "credit": "Coastal Creative Printing / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/154212452@N04/36712682952"
   },
   "work-3": {
-    "query": "store interior branding"
+    "query": "store interior branding",
+    "src": "/demo/work-3.jpg",
+    "credit": "nattu / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/33345813@N00/3122879823"
   },
   "work-4": {
-    "query": "large billboard"
+    "query": "large billboard",
+    "src": "/demo/work-4.jpg",
+    "credit": "Matt Jackson Matt / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/160527667@N06/41996320182"
   },
   "work-5": {
-    "query": "steel structure fabrication"
+    "query": "steel structure fabrication",
+    "src": "/demo/work-5.jpg",
+    "credit": "Jeremy Levine Design / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/25186605@N04/35759550554"
   },
   "work-6": {
-    "query": "reception logo wall"
+    "query": "reception logo wall",
+    "src": "/demo/work-6.jpg",
+    "credit": "Foto Miki Digital / Flickr (Public Domain Mark 1.0)",
+    "href": "https://www.flickr.com/photos/96511847@N04/10798118844"
   },
   "work-7": {
-    "query": "led channel letters"
+    "query": "led channel letters",
+    "src": "/demo/work-7.jpg",
+    "credit": "emily @ go haus go / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/60849758@N05/8189908598"
   },
   "work-8": {
-    "query": "modern facade cladding signage"
+    "query": "modern facade cladding signage",
+    "src": "/demo/work-8.jpg",
+    "credit": "Detlef Schobert / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/26673055@N06/2505035494"
   },
   "contact-bg": {
-    "query": "architecture facade dusk"
+    "query": "architecture facade dusk",
+    "src": "/demo/contact-bg.jpg",
+    "credit": "scarletgreen / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/9160678@N06/3142161005"
   }
 }
