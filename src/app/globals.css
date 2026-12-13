@@ -629,3 +629,20 @@ button {
   border: 1px dashed currentColor;
   opacity: 0.55;
 }
+
+/* Small tag marking invented demo content (see src/content/sample.ts). */
+.sample-tag {
+  display: inline-block;
+  margin-left: 0.6em;
+  padding: 0.15em 0.5em;
+  border: 1px solid currentColor;
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  vertical-align: middle;
+  opacity: 0.6;
+}

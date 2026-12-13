@@ -2,7 +2,8 @@ import { Suspense } from 'react'
 import { PageHero } from '@/components/layout/PageHero'
 import { Reveal } from '@/components/motion/Reveal'
 import { Pending } from '@/components/ui/Pending'
-import { company, contact, socials } from '@/content/site'
+import { company, socials } from '@/content/site'
+import { contact, contactIsSample } from '@/content/display'
 import { pageMetadata } from '@/lib/seo'
 import { ContactForm } from './ContactForm'
 import styles from './contact.module.css'
@@ -46,7 +47,10 @@ export default function ContactPage() {
                   <dt>Phone</dt>
                   <dd>
                     {contact.phone ? (
-                      <a href={`tel:${contact.phone.replace(/\s+/g, '')}`}>{contact.phone}</a>
+                      <a href={`tel:${contact.phone.replace(/\s+/g, '')}`}>
+                        {contact.phone}
+                        {contactIsSample.phone && <span className="sample-tag">Sample</span>}
+                      </a>
                     ) : (
                       <Pending>Awaiting details</Pending>
                     )}
@@ -55,7 +59,10 @@ export default function ContactPage() {
                 <div>
                   <dt>Email</dt>
                   <dd>
-                    {contact.email ? <a href={`mailto:${contact.email}`}>{contact.email}</a> : <Pending>Awaiting details</Pending>}
+                    {contact.email ? <a href={`mailto:${contact.email}`}>
+                        {contact.email}
+                        {contactIsSample.email && <span className="sample-tag">Sample</span>}
+                      </a> : <Pending>Awaiting details</Pending>}
                   </dd>
                 </div>
                 {contact.hours && (

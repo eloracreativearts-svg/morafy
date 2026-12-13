@@ -1,7 +1,7 @@
 import { Reveal } from '@/components/motion/Reveal'
 import { Photo } from '@/components/ui/Photo'
 import { Pending } from '@/components/ui/Pending'
-import { caseStudies } from '@/content/site'
+import { caseStudies } from '@/content/display'
 import styles from './CaseStudies.module.css'
 
 /** Full-width signature projects: one large image, then brief, materials and outcome. */
@@ -28,6 +28,7 @@ export function CaseStudies() {
             </p>
             <h3 id={`case-${i + 1}-title`} className={`display display-2 ${styles.title}`}>
               {c.title ?? <em>Signature project</em>}
+              {c.isSample && <span className="sample-tag">Sample</span>}
             </h3>
             {c.location && <p className={styles.location}>{c.location}</p>}
             <dl className={styles.facts}>

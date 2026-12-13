@@ -2,7 +2,8 @@
 
 import { AnimatePresence, motion } from 'framer-motion'
 import { useMemo, useState } from 'react'
-import { portfolio, portfolioCategories } from '@/content/site'
+import { portfolioCategories } from '@/content/site'
+import { portfolio } from '@/content/display'
 import { Photo } from '@/components/ui/Photo'
 import styles from './PortfolioGrid.module.css'
 
@@ -65,7 +66,10 @@ export function PortfolioGrid({ filterable = false, limit }: { filterable?: bool
                 </div>
                 <figcaption className={styles.caption}>
                   <span className={styles.cat}>{p.category}</span>
-                  <span className={styles.title}>{p.title ?? 'Verified project details to be added'}</span>
+                  <span className={styles.title}>
+                    {p.title ?? 'Verified project details to be added'}
+                    {p.isSample && <span className="sample-tag">Sample</span>}
+                  </span>
                   {p.location && <span className={styles.loc}>{p.location}</span>}
                 </figcaption>
               </figure>

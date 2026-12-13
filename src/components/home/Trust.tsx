@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal'
-import { trust } from '@/content/site'
+import { trust } from '@/content/display'
 import styles from './Trust.module.css'
 
 const LOGO_SLOTS = 6
@@ -21,15 +21,29 @@ export function Trust() {
           <h2 id="trust-title" className="sr-only">
             Clients and results
           </h2>
-          {trust.clientLogos.length === 0 && (
+          {trust.isSample ? (
             <Reveal delay={0.05}>
-              <p className={styles.note}>Placeholder section — client logos, a testimonial and figures to be supplied by MORAFY.</p>
+              <p className={styles.note}>
+                Sample content for presentation <span className="sample-tag">Sample</span>
+              </p>
             </Reveal>
+          ) : (
+            trust.clientLogos.length === 0 && (
+              <Reveal delay={0.05}>
+                <p className={styles.note}>Placeholder section — client logos, a testimonial and figures to be supplied by MORAFY.</p>
+              </Reveal>
+            )
           )}
         </div>
 
         <Stagger as="ul" className={styles.logos} role="list">
-          {(trust.clientLogos.length ? trust.clientLogos : Array.from({ length: LOGO_SLOTS }, () => null)).map((logo, i) => (
+          {trust.clientMarks.length > 0
+            ? trust.clientMarks.map((m) => (
+                <StaggerItem as="li" key={m} className={`${styles.logo} ${styles.mark2}`}>
+                  <span>{m}</span>
+                </StaggerItem>
+              ))
+            : (trust.clientLogos.length ? trust.clientLogos : Array.from({ length: LOGO_SLOTS }, () => null)).map((logo, i) => (
             <StaggerItem as="li" key={logo?.name ?? i} className={`${styles.logo} ${logo ? '' : 'placeholder-slot'}`}>
               {logo ? (
                 <Image src={logo.src} alt={logo.name} fill sizes="200px" className={styles.logoImg} />

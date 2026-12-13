@@ -83,3 +83,18 @@ Every image slot renders a labelled placeholder until you set `src` (put files i
 - The cursor follower appears only on fine-pointer devices, and the native cursor is never hidden.
 - The page-transition curtain plays only on client-side navigation, never on first load.
 - Skip link, visible focus states, keyboard-operable dropdown and accordion, Escape closes the menus, accessible form errors with an error summary.
+
+## Sample content to replace before launch
+
+With `NEXT_PUBLIC_DEMO_IMAGES=true`, the demo fills empty fields with invented sample content from `src/content/sample.ts`. Each item is tagged "Sample" on the page. Search engines never see it, because SEO and structured data read `src/content/site.ts` directly. Before launch, put verified information into `site.ts` and set the flag to `false`:
+
+| What | Where it shows | Replace in `site.ts` |
+|---|---|---|
+| Phone and WhatsApp (`+91 00000 00000`) | Contact page, footer, WhatsApp and call buttons | `contact.phone`, `contact.whatsapp` |
+| Email (`hello@example.com`) | Contact page, footer | `contact.email` |
+| Six client wordmarks (fictional brands) | Home, "Trusted by" | `trust.clientLogos` (logo files you have permission to use) |
+| Testimonial ("R. Mehta") | Home, "Trusted by" | `trust.testimonials` |
+| Figures: 150+ projects, 10+ years, 20+ cities | Home, "Trusted by" | `trust.stats[].value` |
+| Two signature projects (title, brief, materials, outcome) | Our Work | `caseStudies` |
+| Eight gallery project titles | Our Work, Home | `portfolio[].title` |
+| Reference photos | Every page | `photo.src` fields, then remove `public/demo` |

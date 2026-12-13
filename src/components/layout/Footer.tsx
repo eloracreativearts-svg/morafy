@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { company, contact, nav, services, socials } from '@/content/site'
+import { company, nav, services, socials } from '@/content/site'
+import { contact, contactIsSample } from '@/content/display'
 import { Logo } from '@/components/ui/Logo'
 import { wordPath, wordViewBox } from '@/components/ui/logoPaths'
 import { Pending } from '@/components/ui/Pending'
@@ -55,6 +56,7 @@ export function Footer() {
               {contact.phone ? (
                 <a href={`tel:${contact.phone.replace(/\s+/g, '')}`} className={styles.fLink}>
                   {contact.phone}
+                  {contactIsSample.phone && <span className="sample-tag">Sample</span>}
                 </a>
               ) : (
                 <Pending>Phone — awaiting details</Pending>
@@ -62,6 +64,7 @@ export function Footer() {
               {contact.email ? (
                 <a href={`mailto:${contact.email}`} className={styles.fLink}>
                   {contact.email}
+                  {contactIsSample.email && <span className="sample-tag">Sample</span>}
                 </a>
               ) : (
                 <Pending>Email — awaiting details</Pending>
