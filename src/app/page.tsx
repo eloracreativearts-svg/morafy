@@ -5,6 +5,7 @@ import { Manufacturing } from '@/components/home/Manufacturing'
 import { WhyMorafy } from '@/components/home/WhyMorafy'
 import { PortfolioPreview } from '@/components/home/PortfolioPreview'
 import { VisionMission } from '@/components/sections/VisionMission'
+import { Trust } from '@/components/home/Trust'
 import { ContactCTA } from '@/components/layout/ContactCTA'
 
 export default function HomePage() {
@@ -17,6 +18,7 @@ export default function HomePage() {
       <WhyMorafy />
       <PortfolioPreview />
       <VisionMission />
+      <Trust />
       <ContactCTA />
     </>
   )

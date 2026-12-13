@@ -195,3 +195,11 @@
     color: var(--c-ivory-muted);
   }
 }
+
+/* Cinematic, very slow drift on the hero photograph. */
+@media (prefers-reduced-motion: no-preference) {
+  .mediaInner :global(img) {
+    animation: kenburns 32s var(--ease-in-out) 1.2s infinite alternate both;
+    transform-origin: 60% 40%;
+  }
+}

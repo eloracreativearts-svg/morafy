@@ -227,3 +227,100 @@
     align-self: start;
   }
 }
+
+/* Guided enquiry: large selectable options in numbered steps. */
+.chipGroup {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.legend {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  padding: 0;
+  margin-bottom: var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.step {
+  font-style: italic;
+  font-weight: 300;
+  font-variant-numeric: lining-nums;
+  color: var(--c-accent);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--c-line-dark);
+  font-size: var(--fs-sm);
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast),
+    background-color var(--dur-fast),
+    color var(--dur-fast);
+}
+
+.chip input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--c-accent);
+}
+
+.chip:has(input:focus-visible) {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+.chipOn,
+.chipOn:hover {
+  background: var(--c-burgundy-royal);
+  border-color: var(--c-burgundy-royal);
+  color: var(--c-ivory);
+}
+
+.chipGroup.invalid .chip {
+  border-color: #a1173d;
+}
+
+/* Direct lines: WhatsApp and call. */
+.direct {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.directNote {
+  margin-top: var(--space-5);
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+}
+
+.legend .optional {
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+}

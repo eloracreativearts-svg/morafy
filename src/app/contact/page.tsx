@@ -78,6 +78,31 @@ export default function ContactPage() {
                 )}
               </dl>
             </Reveal>
+            <Reveal delay={0.15}>
+              {contact.whatsapp || contact.phone ? (
+                <div className={styles.direct}>
+                  {contact.whatsapp && (
+                    <a
+                      className="btn"
+                      href={`https://wa.me/${contact.whatsapp.replace(/\D/g, '')}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      WhatsApp us <span className="btn-arrow" aria-hidden="true">→</span>
+                    </a>
+                  )}
+                  {contact.phone && (
+                    <a className="btn btn-ghost-dark" href={`tel:${contact.phone.replace(/\s+/g, '')}`}>
+                      Call the studio
+                    </a>
+                  )}
+                </div>
+              ) : (
+                <p className={styles.directNote}>
+                  WhatsApp and call buttons appear here once MORAFY’s numbers are added.
+                </p>
+              )}
+            </Reveal>
           </aside>
 
           <Reveal delay={0.1} className={styles.formCol}>

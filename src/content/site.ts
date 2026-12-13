@@ -28,12 +28,15 @@ export const company = {
 /** Contact details — awaiting confirmation from MORAFY. Never invent these. */
 export const contact: {
   phone: string | null
+  /** WhatsApp number in international format, e.g. +91 98xxxxxxxx. */
+  whatsapp: string | null
   email: string | null
   address: string | null
   hours: string | null
   mapUrl: string | null
 } = {
   phone: null,
+  whatsapp: null,
   email: null,
   address: null,
   hours: null,
@@ -381,3 +384,60 @@ export const enquiryServices = [
   'Multiple services / complete branding project',
   'Other',
 ]
+
+/**
+ * Signature case studies for the Our Work page. Every field is a placeholder
+ * until MORAFY supplies verified project information. Do not invent details.
+ */
+export type CaseStudy = {
+  category: (typeof portfolioCategories)[number]
+  title: string | null
+  location: string | null
+  brief: string | null
+  materials: string | null
+  outcome: string | null
+  photo: { brief: string; src?: string }
+}
+
+export const caseStudies: CaseStudy[] = [
+  {
+    category: 'Illuminated Signage',
+    title: null,
+    location: null,
+    brief: null,
+    materials: null,
+    outcome: null,
+    photo: { brief: 'Signature MORAFY illuminated façade project at dusk — wide hero view of the finished installation.' },
+  },
+  {
+    category: 'Retail Branding',
+    title: null,
+    location: null,
+    brief: null,
+    materials: null,
+    outcome: null,
+    photo: { brief: 'Signature MORAFY retail interior — finished store branding, wide view.' },
+  },
+]
+
+/**
+ * Trust signals. All empty until MORAFY supplies verified material:
+ * client logos (with permission), genuine testimonials and confirmed figures.
+ * Empty entries render as clearly labelled placeholder slots.
+ */
+export const trust: {
+  clientLogos: { name: string; src: string }[]
+  testimonials: { quote: string; name: string; role: string }[]
+  stats: { label: string; value: string | null }[]
+} = {
+  clientLogos: [],
+  testimonials: [],
+  stats: [
+    { label: 'Projects delivered', value: null },
+    { label: 'Years of experience', value: null },
+    { label: 'Cities served', value: null },
+  ],
+}
+
+export const enquirySizes = ['Single sign or element', 'One site / store', 'Multiple sites', 'Not sure yet'] as const
+export const enquiryTimelines = ['As soon as possible', 'Within 1–3 months', '3+ months', 'Just exploring'] as const

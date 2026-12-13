@@ -47,7 +47,7 @@
   --lh-snug: 1.12;
   --lh-body: 1.7;
 
-  --tracking-label: 0.18em;
+  --tracking-label: 0.26em;
   --tracking-wide: 0.12em;
   --tracking-wider: 0.22em;
 
@@ -304,7 +304,7 @@ button {
 .display {
   font-family: var(--font-display);
   font-variant-numeric: lining-nums;
-  font-weight: 400;
+  font-weight: 300;
   line-height: var(--lh-tight);
   letter-spacing: -0.015em;
   text-wrap: balance;
@@ -570,4 +570,62 @@ button {
   .laser-cut {
     transition: none;
   }
+}
+
+/* ------------------------------------------------------------------
+   Material textures. Brushed metal and fine grain, kept very quiet so
+   they read as surface finish rather than decoration.
+------------------------------------------------------------------- */
+.texture-brushed,
+.texture-grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.texture-brushed::before,
+.texture-grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Fine horizontal streaks, like brushed aluminium. */
+.texture-brushed::before {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.022) 0 1px,
+      transparent 1px 3px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.05) 0 1px,
+      transparent 1px 7px
+    ),
+    linear-gradient(105deg, transparent 30%, rgba(216, 194, 160, 0.06) 48%, transparent 66%);
+  mix-blend-mode: overlay;
+}
+
+/* Paper-like grain for ivory sections. */
+.texture-grain::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.2 0 0 0 0 0.2 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.28;
+}
+
+/* Slow cinematic drift for hero photography. */
+@keyframes kenburns {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.14) translate3d(-2.5%, -1.5%, 0);
+  }
+}
+
+/* Placeholder blocks for content the client must supply (logos, quotes, figures). */
+.placeholder-slot {
+  border: 1px dashed currentColor;
+  opacity: 0.55;
 }

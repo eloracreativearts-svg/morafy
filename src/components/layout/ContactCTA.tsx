@@ -17,7 +17,7 @@ export function ContactCTA({
   cta = 'Start your project',
 }: Props) {
   return (
-    <section className={`theme-burgundy ${styles.cta}`} aria-labelledby="cta-heading">
+    <section className={`theme-burgundy texture-brushed ${styles.cta}`} aria-labelledby="cta-heading">
       <div className={styles.glow} aria-hidden="true" />
       <div className={`container ${styles.inner}`}>
         <Reveal>

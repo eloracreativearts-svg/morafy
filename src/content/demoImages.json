@@ -277,5 +277,17 @@
     "src": "/demo/intro.jpg",
     "credit": "trekkie313 / Flickr (CC BY 2.0)",
     "href": "https://www.flickr.com/photos/25348772@N03/42278013150"
+  },
+  "case-1": {
+    "query": "(reuses svc-signage-solutions-1)",
+    "src": "/demo/svc-signage-solutions-1.jpg",
+    "credit": "russelljsmith / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/48889087714@N01/258733188"
+  },
+  "case-2": {
+    "query": "(reuses svc-indoor-retail-branding)",
+    "src": "/demo/svc-indoor-retail-branding.jpg",
+    "credit": "Peter Alfred Hess / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/22799676@N03/8246566956"
   }
 }

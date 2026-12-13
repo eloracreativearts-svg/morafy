@@ -16,7 +16,7 @@ const shots = [
 
 export function Manufacturing() {
   return (
-    <section className={`section theme-ivory ${styles.section}`} aria-labelledby="mfg-title">
+    <section className={`section theme-ivory texture-grain ${styles.section}`} aria-labelledby="mfg-title">
       <div className="container">
         <div className={styles.head}>
           <Reveal>

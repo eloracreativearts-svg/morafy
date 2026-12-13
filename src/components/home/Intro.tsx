@@ -8,7 +8,7 @@ import styles from './Intro.module.css'
 
 export function Intro() {
   return (
-    <section className={`section theme-ivory ${styles.intro}`} aria-labelledby="intro-title">
+    <section className={`section theme-ivory texture-grain ${styles.intro}`} aria-labelledby="intro-title">
       <div className="container">
         <div className={styles.head}>
           <Reveal>

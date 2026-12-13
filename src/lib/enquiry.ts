@@ -1,4 +1,4 @@
-import { enquiryServices } from '@/content/site'
+import { enquiryServices, enquirySizes, enquiryTimelines } from '@/content/site'
 
 export type Enquiry = {
   name: string
@@ -6,6 +6,8 @@ export type Enquiry = {
   email: string
   phone: string
   service: string
+  size: string
+  timeline: string
   details: string
 }
 
@@ -23,6 +25,8 @@ export function validateEnquiry(input: Partial<Record<keyof Enquiry, unknown>>):
     email: str(input.email, 200),
     phone: str(input.phone, 30),
     service: str(input.service, 120),
+    size: str(input.size, 60),
+    timeline: str(input.timeline, 60),
     details: str(input.details, 5000),
   }
   const errors: EnquiryErrors = {}
@@ -31,6 +35,9 @@ export function validateEnquiry(input: Partial<Record<keyof Enquiry, unknown>>):
   if (!PHONE.test(data.phone) || data.phone.replace(/\D/g, '').length < 7)
     errors.phone = 'Please enter a valid phone number, including the country code if outside India.'
   if (!enquiryServices.includes(data.service)) errors.service = 'Please choose the service you require.'
+  if (data.size && !(enquirySizes as readonly string[]).includes(data.size)) errors.size = 'Please choose a project size from the list.'
+  if (data.timeline && !(enquiryTimelines as readonly string[]).includes(data.timeline))
+    errors.timeline = 'Please choose a timeline from the list.'
   if (data.details.length < 20) errors.details = 'Please tell us a little more about your project (at least 20 characters).'
   return { data, errors }
 }

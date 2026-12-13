@@ -5,7 +5,7 @@ import styles from './WhyMorafy.module.css'
 
 export function WhyMorafy() {
   return (
-    <section className={`section theme-burgundy ${styles.section}`} aria-labelledby="why-title">
+    <section className={`section theme-burgundy texture-brushed ${styles.section}`} aria-labelledby="why-title">
       <div className={`container ${styles.layout}`}>
         <div className={styles.aside}>
           <Reveal>

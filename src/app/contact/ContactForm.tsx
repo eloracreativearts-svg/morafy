@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useSearchParams } from 'next/navigation'
 import { useRef, useState, type FormEvent } from 'react'
-import { enquiryServices, services } from '@/content/site'
+import { enquiryServices, enquirySizes, enquiryTimelines, services } from '@/content/site'
 import { validateEnquiry, type Enquiry, type EnquiryErrors } from '@/lib/enquiry'
 import styles from './contact.module.css'
 
@@ -16,10 +16,61 @@ const fields: { name: keyof Enquiry; label: string; type?: string; autoComplete?
   { name: 'phone', label: 'Phone', type: 'tel', autoComplete: 'tel', required: true },
 ]
 
+const EMPTY: Enquiry = { name: '', company: '', email: '', phone: '', service: '', size: '', timeline: '', details: '' }
+
+/** A row of large selectable options (radio buttons styled as chips). */
+function ChipGroup({
+  name,
+  legend,
+  step,
+  options,
+  value,
+  onChange,
+  required,
+  error,
+}: {
+  name: keyof Enquiry
+  legend: string
+  step: string
+  options: readonly string[]
+  value: string
+  onChange: (v: string) => void
+  required?: boolean
+  error?: string
+}) {
+  return (
+    <fieldset
+      id={`f-${name}`}
+      className={`${styles.chipGroup} ${error ? styles.invalid : ''}`}
+      aria-invalid={Boolean(error)}
+      aria-describedby={error ? `e-${name}` : undefined}
+    >
+      <legend className={styles.legend}>
+        <span className={styles.step}>{step}</span>
+        {legend}
+        {required ? <span aria-hidden="true"> *</span> : <span className={styles.optional}> (optional)</span>}
+      </legend>
+      <div className={styles.chips}>
+        {options.map((o) => (
+          <label key={o} className={`${styles.chip} ${value === o ? styles.chipOn : ''}`}>
+            <input type="radio" name={name} value={o} checked={value === o} onChange={() => onChange(o)} required={required} />
+            <span>{o}</span>
+          </label>
+        ))}
+      </div>
+      {error && (
+        <p id={`e-${name}`} className={styles.error}>
+          {error}
+        </p>
+      )}
+    </fieldset>
+  )
+}
+
 export function ContactForm() {
   const params = useSearchParams()
   const preset = services.find((s) => s.slug === params.get('service'))?.title ?? ''
-  const [values, setValues] = useState<Enquiry>({ name: '', company: '', email: '', phone: '', service: preset, details: '' })
+  const [values, setValues] = useState<Enquiry>({ ...EMPTY, service: preset })
   const [errors, setErrors] = useState<EnquiryErrors>({})
   const [touched, setTouched] = useState<Partial<Record<keyof Enquiry, boolean>>>({})
   const [status, setStatus] = useState<Status>('idle')
@@ -42,7 +93,7 @@ export function ContactForm() {
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const { errors: errs } = validateEnquiry(values)
-    setTouched({ name: true, company: true, email: true, phone: true, service: true, details: true })
+    setTouched({ name: true, company: true, email: true, phone: true, service: true, size: true, timeline: true, details: true })
     setErrors(errs)
     if (Object.keys(errs).length) {
       setStatus('error')
@@ -97,17 +148,20 @@ export function ContactForm() {
               <path d="M15 24.5l6 6 12-13" fill="none" stroke="currentColor" strokeWidth="1.5" />
             </svg>
           </span>
-          <h2 className="display display-3">Thank you, {values.name.split(' ')[0]}.</h2>
+          <p className="eyebrow">Enquiry received</p>
+          <h2 className="display display-2">
+            Thank you, <em style={{ color: 'var(--c-accent)' }}>{values.name.split(' ')[0]}.</em>
+          </h2>
           <p className="body-muted">
-            Your enquiry about <strong>{values.service.toLowerCase()}</strong> has been received. Our team will review
-            your requirements and get back to you at {values.email}.
+            We’re glad you thought of MORAFY. Your enquiry about <strong>{values.service.toLowerCase()}</strong> is with
+            our team, who will study your requirements and reply personally at {values.email}.
           </p>
           <button
             type="button"
             className="link-underline"
             style={{ background: 'none', border: 0, justifySelf: 'start' }}
             onClick={() => {
-              setValues({ name: '', company: '', email: '', phone: '', service: '', details: '' })
+              setValues(EMPTY)
               setTouched({})
               setErrors({})
               setStatus('idle')
@@ -144,6 +198,41 @@ export function ContactForm() {
             )}
           </div>
 
+          <ChipGroup
+            name="service"
+            step="01"
+            legend="What are you planning?"
+            options={enquiryServices}
+            value={values.service}
+            onChange={(v) => {
+              update('service', v)
+              setTouched((t) => ({ ...t, service: true }))
+            }}
+            required
+            error={errors.service}
+          />
+          <ChipGroup
+            name="size"
+            step="02"
+            legend="Project scale"
+            options={enquirySizes}
+            value={values.size}
+            onChange={(v) => update('size', v)}
+            error={errors.size}
+          />
+          <ChipGroup
+            name="timeline"
+            step="03"
+            legend="Timeline"
+            options={enquiryTimelines}
+            value={values.timeline}
+            onChange={(v) => update('timeline', v)}
+            error={errors.timeline}
+          />
+
+          <p className={styles.legend}>
+            <span className={styles.step}>04</span>Your details
+          </p>
           <div className={styles.row}>
             {fields.map((f) => (
               <div key={f.name} className={`${styles.field} ${errors[f.name] ? styles.invalid : ''}`}>
@@ -173,40 +262,6 @@ export function ContactForm() {
                 )}
               </div>
             ))}
-          </div>
-
-          <div className={`${styles.field} ${errors.service ? styles.invalid : ''}`}>
-            <label htmlFor="f-service" className={styles.label}>
-              Service required<span aria-hidden="true"> *</span>
-            </label>
-            <div className={styles.selectWrap}>
-              <select
-                id="f-service"
-                name="service"
-                required
-                aria-required
-                aria-invalid={Boolean(errors.service)}
-                aria-describedby={errors.service ? 'e-service' : undefined}
-                value={values.service}
-                onChange={(e) => update('service', e.target.value)}
-                onBlur={() => blur('service')}
-                className={styles.input}
-              >
-                <option value="" disabled>
-                  Select a service
-                </option>
-                {enquiryServices.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
-            </div>
-            {errors.service && (
-              <p id="e-service" className={styles.error}>
-                {errors.service}
-              </p>
-            )}
           </div>
 
           <div className={`${styles.field} ${errors.details ? styles.invalid : ''}`}>

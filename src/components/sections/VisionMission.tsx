@@ -4,7 +4,7 @@ import styles from './VisionMission.module.css'
 
 export function VisionMission({ eyebrow = '06 — Purpose' }: { eyebrow?: string }) {
   return (
-    <section className={`section theme-wine ${styles.section}`} aria-labelledby="vm-title">
+    <section className={`section theme-wine texture-brushed ${styles.section}`} aria-labelledby="vm-title">
       <div className="container">
         <Reveal>
           <p className="eyebrow">{eyebrow}</p>
