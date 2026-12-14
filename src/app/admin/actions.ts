@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation'
 import { ObjectId } from 'mongodb'
 import type { CmsDoc } from '@/content/cms'
 import { portfolioCategories } from '@/content/site'
-import { addUser, changePassword, createSession, deleteUser, destroySession, requireAdmin, resetPassword, sessionWith, updateUser, verifyCredentials } from '@/lib/server/auth'
+import { missingAdminSettings, addUser, changePassword, createSession, deleteUser, destroySession, requireAdmin, resetPassword, sessionWith, updateUser, verifyCredentials } from '@/lib/server/auth'
 import { isRole, type Permission, type Role } from '@/lib/roles'
 import { describeErrors, hasRules, validateSection } from '@/lib/cmsRules'
 import { CMS_TAG, readCmsDoc, resetCmsSection, saveCmsSection } from '@/lib/server/cms'
@@ -22,6 +22,8 @@ export async function loginAction(_: ActionResult | null, form: FormData): Promi
   const email = String(form.get('email') ?? '').trim().slice(0, 200)
   const password = String(form.get('password') ?? '').slice(0, 200)
   if (!email || !password) return { ok: false, message: 'Enter your email and password.' }
+  const missing = missingAdminSettings()
+  if (missing.length) return { ok: false, message: `The admin portal is not set up yet. Missing in Vercel: ${missing.join(', ')}.` }
   const key = email.toLowerCase()
   const a = attempts.get(key)
   if (a && a.n >= 5 && a.until > Date.now()) return { ok: false, message: 'Too many attempts. Please wait 10 minutes and try again.' }
@@ -38,7 +40,12 @@ export async function loginAction(_: ActionResult | null, form: FormData): Promi
     return { ok: false, message: 'Email or password is incorrect.' }
   }
   attempts.delete(key)
-  await createSession(user)
+  try {
+    await createSession(user)
+  } catch (err) {
+    console.error('[admin] could not create session', err)
+    return { ok: false, message: 'Signed in, but the session could not be created. Check ADMIN_JWT_SECRET in Vercel.' }
+  }
   redirect('/admin')
 }
 

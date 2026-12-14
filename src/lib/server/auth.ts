@@ -11,6 +11,15 @@ import { dbConfigured, getDb } from './db'
 const COOKIE = 'morafy_admin'
 const MAX_AGE = 60 * 60 * 24 * 7
 
+/** Names of the settings the admin still needs (names only, never values). */
+export function missingAdminSettings(): string[] {
+  const missing: string[] = []
+  if (!dbConfigured()) missing.push('MONGODB_URI')
+  const s = process.env.ADMIN_JWT_SECRET
+  if (!s || s.length < 32) missing.push('ADMIN_JWT_SECRET (32+ characters)')
+  return missing
+}
+
 function secret() {
   const s = process.env.ADMIN_JWT_SECRET
   if (!s || s.length < 32) throw new Error('ADMIN_JWT_SECRET must be set (at least 32 characters).')
@@ -97,16 +106,19 @@ export async function destroySession() {
 export const getSession = cache(async (): Promise<AdminSession | null> => {
   const token = (await cookies()).get(COOKIE)?.value
   if (!token || !dbConfigured()) return null
+  let payload: Awaited<ReturnType<typeof jwtVerify>>['payload']
   try {
-    const { payload } = await jwtVerify(token, secret())
-    if (typeof payload.sub !== 'string' || !ObjectId.isValid(payload.sub)) return null
-    const user = await (await usersCol()).findOne({ _id: new ObjectId(payload.sub) })
-    if (!user || !isActive(user) || (user.sessionVersion ?? 0) !== payload.sv) return null
-    const roles = rolesOf(user)
-    return { id: String(user._id), email: user.email, name: user.name, roles, permissions: permissionsFor(roles) }
+    payload = (await jwtVerify(token, secret())).payload
   } catch {
-    return null
+    return null // expired, tampered with, or signed with another secret: sign in again
   }
+  if (typeof payload.sub !== 'string' || !ObjectId.isValid(payload.sub)) return null
+  // A database failure is thrown (and shown on the admin error page) rather than
+  // silently sending a signed-in user back to the login page.
+  const user = await (await usersCol()).findOne({ _id: new ObjectId(payload.sub) })
+  if (!user || !isActive(user) || (user.sessionVersion ?? 0) !== payload.sv) return null
+  const roles = rolesOf(user)
+  return { id: String(user._id), email: user.email, name: user.name, roles, permissions: permissionsFor(roles) }
 })
 
 /** Use at the top of every admin page and server action. */
