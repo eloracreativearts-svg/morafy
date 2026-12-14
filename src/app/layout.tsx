@@ -1,11 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Cormorant_Garamond, Manrope } from 'next/font/google'
-import { Navbar } from '@/components/layout/Navbar'
-import { Footer } from '@/components/layout/Footer'
-import { MotionProvider } from '@/components/motion/MotionProvider'
-import { Cursor } from '@/components/motion/Cursor'
 import { company } from '@/content/site'
-import { JsonLd, localBusinessJsonLd, organizationJsonLd, siteUrl } from '@/lib/seo'
+import { siteUrl } from '@/lib/seo'
 import './globals.css'
 
 const display = Cormorant_Garamond({
@@ -63,21 +59,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-IN" className={`${display.variable} ${sans.variable}`}>
-      <body>
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
-        <MotionProvider>
-          <Navbar />
-          <main id="main" tabIndex={-1}>
-            {children}
-          </main>
-          <Footer />
-          <Cursor />
-        </MotionProvider>
-        <JsonLd data={organizationJsonLd()} />
-        <JsonLd data={localBusinessJsonLd()} />
-      </body>
+      <body>{children}</body>
     </html>
   )
 }

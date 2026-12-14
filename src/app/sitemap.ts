@@ -7,6 +7,7 @@ const routes = [
   { path: '/services', priority: 0.9 },
   { path: '/infrastructure', priority: 0.7 },
   { path: '/our-work', priority: 0.7 },
+  { path: '/careers', priority: 0.6 },
   { path: '/contact', priority: 0.8 },
 ]
 

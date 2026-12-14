@@ -3,7 +3,7 @@ import { PageHero } from '@/components/layout/PageHero'
 import { Reveal } from '@/components/motion/Reveal'
 import { Pending } from '@/components/ui/Pending'
 import { company, socials } from '@/content/site'
-import { contact, contactIsSample } from '@/content/display'
+import { getContent } from '@/lib/server/cms'
 import { pageMetadata } from '@/lib/seo'
 import { ContactForm } from './ContactForm'
 import styles from './contact.module.css'
@@ -15,7 +15,8 @@ export const metadata = pageMetadata({
   path: '/contact',
 })
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { contact, contactIsSample } = await getContent()
   return (
     <>
       <PageHero
@@ -41,7 +42,17 @@ export default function ContactPage() {
               <dl className={styles.details}>
                 <div>
                   <dt>Location</dt>
-                  <dd>{contact.address ?? company.location.display}</dd>
+                  <dd>
+                    {contact.address && (
+                      <>
+                        Morafy Private Limited
+                        <br />
+                        {contact.address}
+                        <br />
+                      </>
+                    )}
+                    {company.location.city}, {company.location.region} {company.location.postalCode}, {company.location.country}
+                  </dd>
                 </div>
                 <div>
                   <dt>Phone</dt>

@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import { Reveal, Stagger, StaggerItem } from '@/components/motion/Reveal'
-import { trust } from '@/content/display'
+import { getContent } from '@/lib/server/cms'
 import styles from './Trust.module.css'
 
 const LOGO_SLOTS = 6
@@ -9,7 +9,8 @@ const LOGO_SLOTS = 6
  * Quiet trust signals. Until MORAFY supplies verified material, every slot renders
  * as a clearly labelled placeholder; nothing here is invented.
  */
-export function Trust() {
+export async function Trust() {
+  const { trust } = await getContent()
   const testimonial = trust.testimonials[0]
   return (
     <section className={`section theme-ivory texture-grain ${styles.section}`} aria-labelledby="trust-title">

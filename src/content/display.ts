@@ -47,3 +47,6 @@ export const portfolio = site.portfolio.map((p, i) => ({
   title: p.title ?? (DEMO ? sample.samplePortfolioTitles[i] ?? null : null),
   isSample: !p.title && DEMO,
 }))
+
+export const jobs = site.jobs.length ? site.jobs : DEMO ? sample.sampleJobs : []
+export const jobsAreSample = site.jobs.length === 0 && DEMO

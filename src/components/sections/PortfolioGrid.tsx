@@ -3,18 +3,19 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useMemo, useState } from 'react'
 import { portfolioCategories } from '@/content/site'
-import { portfolio } from '@/content/display'
+import { useContent } from '@/content/ContentProvider'
 import { Photo } from '@/components/ui/Photo'
 import styles from './PortfolioGrid.module.css'
 
 const EASE = [0.16, 1, 0.3, 1] as const
 
 export function PortfolioGrid({ filterable = false, limit }: { filterable?: boolean; limit?: number }) {
+  const { portfolio } = useContent()
   const [filter, setFilter] = useState<string>('All')
   const items = useMemo(() => {
     const list = filter === 'All' ? portfolio : portfolio.filter((p) => p.category === filter)
     return limit ? list.slice(0, limit) : list
-  }, [filter, limit])
+  }, [filter, limit, portfolio])
 
   return (
     <div>

@@ -19,6 +19,7 @@ export const company = {
     region: 'Rajasthan',
     country: 'India',
     countryCode: 'IN',
+    postalCode: '342013',
     display: 'Jodhpur, Rajasthan, India',
   },
   description:
@@ -35,10 +36,10 @@ export const contact: {
   hours: string | null
   mapUrl: string | null
 } = {
-  phone: null,
-  whatsapp: null,
-  email: null,
-  address: null,
+  phone: '+91 97993 33000',
+  whatsapp: '+91 97993 33000',
+  email: 'shadab@morafy.in',
+  address: 'Plot No. 121, Khasra No. 33/6, Tanawra Phata, Salawas Road',
   hours: null,
   mapUrl: null,
 }
@@ -52,6 +53,7 @@ export const nav = [
   { label: 'Services', href: '/services', children: true },
   { label: 'Infrastructure', href: '/infrastructure' },
   { label: 'Our Work', href: '/our-work' },
+  { label: 'Careers', href: '/careers' },
   { label: 'Contact', href: '/contact' },
 ] as const
 
@@ -441,3 +443,17 @@ export const trust: {
 
 export const enquirySizes = ['Single sign or element', 'One site / store', 'Multiple sites', 'Not sure yet'] as const
 export const enquiryTimelines = ['As soon as possible', 'Within 1–3 months', '3+ months', 'Just exploring'] as const
+
+/** Job openings for the Careers page. Managed from the admin portal once it is connected. */
+export type Job = {
+  slug: string
+  title: string
+  department: string
+  location: string
+  type: string
+  experience: string
+  summary: string
+  responsibilities: string[]
+}
+
+export const jobs: Job[] = []

@@ -1,4 +1,5 @@
 import { validateEnquiry } from '@/lib/enquiry'
+import { dbConfigured, getDb } from '@/lib/server/db'
 
 /**
  * Project enquiry endpoint.
@@ -51,6 +52,18 @@ export async function POST(request: Request) {
 
   const payload = { ...data, submittedAt: new Date().toISOString(), source: 'morafy-website' }
 
+  // Store every enquiry in the admin inbox when the database is connected.
+  let stored = false
+  if (dbConfigured()) {
+    try {
+      const db = await getDb()
+      await db.collection('enquiries').insertOne({ ...payload, status: 'new', createdAt: new Date() })
+      stored = true
+    } catch (err) {
+      console.error('[contact] Could not store enquiry:', err)
+    }
+  }
+
   try {
     const webhook = process.env.CONTACT_WEBHOOK_URL
     const resendKey = process.env.RESEND_API_KEY
@@ -81,7 +94,7 @@ export async function POST(request: Request) {
       if (!res.ok) throw new Error(`Resend responded ${res.status}`)
     } else if (process.env.NODE_ENV !== 'production') {
       console.info('[contact] Enquiry received (no delivery configured):', payload)
-    } else {
+    } else if (!stored) {
       console.error('[contact] No delivery method configured — set CONTACT_WEBHOOK_URL or RESEND_API_KEY + CONTACT_TO_EMAIL.')
       return Response.json(
         { ok: false, message: 'Our enquiry form is temporarily unavailable. Please try again later.' },

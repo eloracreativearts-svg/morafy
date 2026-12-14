@@ -1,0 +1,18 @@
+import 'server-only'
+import type { CmsDoc } from '@/content/cms'
+import { readCmsDoc } from '@/lib/server/cms'
+import { requireAdmin } from '@/lib/server/auth'
+
+/** Reads the saved admin content straight from MongoDB (never cached in the admin). */
+export async function loadCms(): Promise<{ doc: CmsDoc; error: string | null }> {
+  // Check the session here too: layouts are not re-run on client navigation.
+  await requireAdmin()
+  try {
+    return { doc: (await readCmsDoc()) ?? {}, error: null }
+  } catch (err) {
+    console.error('[admin] could not read content', err)
+    return { doc: {}, error: 'Could not reach the database. Changes cannot be saved right now.' }
+  }
+}
+
+export const DEMO = process.env.NEXT_PUBLIC_DEMO_IMAGES === 'true'

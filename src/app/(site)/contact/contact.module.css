@@ -324,3 +324,29 @@
   font-family: var(--font-sans);
   font-size: var(--fs-xs);
 }
+
+.file {
+  padding-block: var(--space-3);
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+  cursor: pointer;
+}
+.file::file-selector-button {
+  font: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  margin-right: var(--space-4);
+  padding: 0.7em 1.4em;
+  border: 1px solid var(--c-burgundy-royal);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--c-burgundy-royal);
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.file:hover::file-selector-button {
+  background: var(--c-burgundy-royal);
+  color: var(--c-ivory);
+}

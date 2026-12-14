@@ -289,5 +289,11 @@
     "src": "/demo/svc-indoor-retail-branding.jpg",
     "credit": "Peter Alfred Hess / Flickr (CC BY 2.0)",
     "href": "https://www.flickr.com/photos/22799676@N03/8246566956"
+  },
+  "careers-bg": {
+    "query": "(reuses mfg-6)",
+    "src": "/demo/mfg-6.jpg",
+    "credit": "MTAPhotos / Flickr (CC BY 2.0)",
+    "href": "https://www.flickr.com/photos/61135621@N03/15370615508"
   }
 }

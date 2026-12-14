@@ -98,3 +98,31 @@ With `NEXT_PUBLIC_DEMO_IMAGES=true`, the demo fills empty fields with invented s
 | Two signature projects (title, brief, materials, outcome) | Our Work | `caseStudies` |
 | Eight gallery project titles | Our Work, Home | `portfolio[].title` |
 | Reference photos | Every page | `photo.src` fields, then remove `public/demo` |
+
+## Admin portal (`/admin`)
+
+MORAFY's team manages the website from `/admin`: photos for every image position,
+projects, signature project stories, clients and logos, testimonials, figures,
+job openings and contact details. Enquiries and job applications (with CVs) also land
+in the admin inbox.
+
+It reuses the Elora setup: the same MongoDB server (separate `morafy` database) and the
+same FTP storage account (separate `/morafy` folder). Saved content overrides the
+defaults in `src/content/site.ts` and replaces any demo samples for that section.
+
+Set these in **Vercel → Project → Settings → Environment Variables** (never in code;
+see `.env.example`):
+
+| Variable | Purpose |
+| --- | --- |
+| `MONGODB_URI` | MongoDB connection string (same server as Elora) |
+| `MONGODB_DB` | Database name, default `morafy` |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | First sign-in creates the admin account; change the password afterwards in Account |
+| `ADMIN_JWT_SECRET` | Random string, 32+ characters, signs the admin session |
+| `FTP_HOST`, `FTP_USER`, `FTP_PASSWORD`, `FTP_PORT`, `FTP_SECURE` | FTP storage (same account as Elora) |
+| `FTP_BASE_DIR` | Folder for MORAFY files, default `/morafy` |
+| `FTP_PUBLIC_URL` | Public HTTPS address of that folder (used for image URLs; redeploy after changing it) |
+| `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CAREERS_TO_EMAIL` | Optional: also email enquiries and applications |
+
+Image uploads are limited to 4 MB (Vercel's request limit is 4.5 MB). CVs up to 5 MB go
+through `/api/careers`, and their file names include a random token.

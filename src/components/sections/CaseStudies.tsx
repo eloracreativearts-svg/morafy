@@ -1,11 +1,12 @@
 import { Reveal } from '@/components/motion/Reveal'
 import { Photo } from '@/components/ui/Photo'
 import { Pending } from '@/components/ui/Pending'
-import { caseStudies } from '@/content/display'
+import { getContent } from '@/lib/server/cms'
 import styles from './CaseStudies.module.css'
 
 /** Full-width signature projects: one large image, then brief, materials and outcome. */
-export function CaseStudies() {
+export async function CaseStudies() {
+  const { caseStudies } = await getContent()
   return (
     <div className={styles.list}>
       {caseStudies.map((c, i) => (

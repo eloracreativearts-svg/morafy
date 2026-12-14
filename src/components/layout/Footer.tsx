@@ -1,12 +1,13 @@
 import Link from 'next/link'
 import { company, nav, services, socials } from '@/content/site'
-import { contact, contactIsSample } from '@/content/display'
+import { getContent } from '@/lib/server/cms'
 import { Logo } from '@/components/ui/Logo'
 import { wordPath, wordViewBox } from '@/components/ui/logoPaths'
 import { Pending } from '@/components/ui/Pending'
 import styles from './Footer.module.css'
 
-export function Footer() {
+export async function Footer() {
+  const { contact, contactIsSample } = await getContent()
   const year = new Date().getFullYear()
   return (
     <footer className={`theme-wine ${styles.footer}`}>
@@ -51,8 +52,10 @@ export function Footer() {
           <div className={styles.col}>
             <h2 className={styles.colTitle}>Contact</h2>
             <address className={styles.address}>
-              <span>{company.location.display}</span>
               {contact.address ? <span>{contact.address}</span> : null}
+              <span>
+                {company.location.city}, {company.location.region} {company.location.postalCode}, {company.location.country}
+              </span>
               {contact.phone ? (
                 <a href={`tel:${contact.phone.replace(/\s+/g, '')}`} className={styles.fLink}>
                   {contact.phone}

@@ -18,6 +18,35 @@ a:focus-visible > .logo .mark {
   transform: translateY(-2px) scale(1.06);
 }
 
+.lockup {
+  display: inline-grid;
+  justify-items: stretch;
+  row-gap: 0.32em;
+}
+
+.suffix {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  column-gap: 0.55em;
+  font-size: 7.5px;
+}
+
+.rule {
+  height: 1px;
+  background: currentColor;
+  opacity: 0.85;
+}
+
+.suffixText {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  margin-right: -0.24em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
 .word {
   flex-shrink: 0;
   height: 15px;
@@ -32,11 +61,18 @@ a:focus-visible > .logo .mark {
   height: 22px;
 }
 
+.lg .suffix {
+  font-size: 10px;
+}
+
 @media (min-width: 1024px) {
   .md .mark {
     height: 30px;
   }
   .md .word {
     height: 17px;
+  }
+  .md .suffix {
+    font-size: 8.5px;
   }
 }

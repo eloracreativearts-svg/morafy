@@ -1,5 +1,8 @@
+'use client'
+
 import Image from 'next/image'
 import demoImages from '@/content/demoImages.json'
+import { useContent } from '@/content/ContentProvider'
 import styles from './Photo.module.css'
 
 type DemoImage = { query: string; src?: string; credit?: string }
@@ -47,6 +50,9 @@ export function Photo({
   slot,
   cut = true,
 }: PhotoProps) {
+  // Photos uploaded in the admin portal take precedence over demo reference images.
+  const { photos } = useContent()
+  src = src || (slot ? photos[slot] : undefined) || undefined
   // Demo mode: fill empty slots with clearly tagged reference photography for client presentations.
   const ref = !src && DEMO && slot ? demo[slot] : undefined
   const demoSrc = ref?.src
