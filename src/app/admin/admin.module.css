@@ -11,66 +11,124 @@
 .loginWrap {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
   background: var(--c-ivory);
 }
 .loginBrand {
   position: relative;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 3rem;
-  padding: clamp(2rem, 5vw, 4rem);
-  /* room for the outlined wordmark along the bottom edge */
-  padding-bottom: calc(clamp(2rem, 5vw, 4rem) + 5vw);
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 2rem;
+  min-height: 100vh;
+  padding: clamp(2.5rem, 4.5vw, 4.5rem) clamp(2.5rem, 5vw, 5.5rem);
   color: var(--c-ivory);
-  background: radial-gradient(130% 90% at 0% 0%, var(--c-burgundy-royal), var(--c-wine) 72%);
+  background: var(--c-wine);
 }
-.loginBrand::after {
-  /* gold hairline where the two panels meet */
-  content: '';
+.loginPhoto {
   position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 1px;
-  background: linear-gradient(transparent, var(--c-gold) 30%, var(--c-gold) 70%, transparent);
-  opacity: 0.6;
+  inset: 0;
+  z-index: -3;
+}
+.loginPhotoImg {
+  object-fit: cover;
+  filter: saturate(0.75) contrast(1.05);
+  animation: loginDrift 28s var(--ease-soft) infinite alternate;
+}
+@keyframes loginDrift {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1.14) translate3d(-2%, -1.5%, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loginPhotoImg {
+    animation: none;
+  }
+}
+.loginShade {
+  /* burgundy grade: lighter at the top, deep at the bottom where the text sits */
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(180deg, rgba(42, 11, 23, 0.55) 0%, rgba(58, 14, 32, 0.68) 38%, rgba(42, 11, 23, 0.9) 72%, rgba(30, 8, 17, 0.96) 100%),
+    radial-gradient(90% 60% at 0% 0%, rgba(100, 21, 47, 0.55), transparent 70%);
+}
+.loginFrame {
+  /* fine champagne hairline inset from the edges */
+  position: absolute;
+  inset: 24px;
+  z-index: -1;
+  border: 1px solid rgba(216, 194, 160, 0.32);
+  pointer-events: none;
 }
 .loginBrandLogo {
   color: var(--c-ivory);
 }
 .loginBrandCopy {
-  max-width: 26rem;
+  align-self: end;
+  max-width: 34rem;
+  padding-bottom: clamp(1rem, 4vh, 3rem);
 }
 .loginEyebrow {
-  margin: 0 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 1.1rem;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.32em;
   text-transform: uppercase;
   color: var(--c-champagne);
 }
+.loginEyebrow::before {
+  content: '';
+  width: 2.25rem;
+  height: 1px;
+  background: currentColor;
+}
 .loginLine {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: clamp(1.9rem, 3.2vw, 2.9rem);
-  line-height: 1.15;
+  font-size: clamp(2.1rem, 3vw, 3.25rem);
+  line-height: 1.12;
   color: var(--c-ivory);
 }
-.loginWord {
-  position: absolute;
-  left: -2%;
-  right: -2%;
-  bottom: -3%;
-  width: 104%;
-  height: auto;
-  fill: none;
-  stroke: rgba(216, 194, 160, 0.22);
-  stroke-width: 1;
-  pointer-events: none;
+.loginManages {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 2.25rem 0 0;
+  padding: 1.25rem 0 0;
+  list-style: none;
+  border-top: 1px solid rgba(216, 194, 160, 0.3);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--c-champagne);
+}
+.loginManages li + li::before {
+  content: '·';
+  margin: 0 0.9em;
+  opacity: 0.6;
+}
+.loginBrandFoot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--c-ivory-muted);
+}
+.loginRef {
+  opacity: 0.75;
 }
 .loginMain {
   display: grid;
@@ -79,7 +137,7 @@
 }
 .loginCard {
   width: 100%;
-  max-width: 380px;
+  max-width: 400px;
 }
 .loginKicker {
   margin: 0 0 0.5rem;
@@ -125,22 +183,26 @@
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
   }
+  /* compact top band: photo, logo and eyebrow only */
   .loginBrand {
-    gap: 1.5rem;
-    padding: 1.75rem 1.5rem calc(1.5rem + 11vw);
+    min-height: 200px;
+    grid-template-rows: auto 1fr;
+    gap: 1rem;
+    padding: 2.25rem 2rem 2rem;
   }
-  .loginBrand::after {
-    top: auto;
-    left: 0;
-    width: auto;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--c-gold) 30%, var(--c-gold) 70%, transparent);
+  .loginFrame {
+    inset: 12px;
   }
-  .loginLine {
-    font-size: 1.6rem;
+  .loginBrandCopy {
+    padding: 0;
+  }
+  .loginLine,
+  .loginManages,
+  .loginBrandFoot {
+    display: none;
   }
   .loginEyebrow {
-    margin-bottom: 0.6rem;
+    margin: 0;
   }
   .loginMain {
     place-items: start center;
