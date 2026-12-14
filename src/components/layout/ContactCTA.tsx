@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { ENQUIRY_HREF } from '@/lib/enquiryLink'
 import type { ReactNode } from 'react'
 import { SplitHeading } from '@/components/motion/SplitHeading'
 import { Reveal } from '@/components/motion/Reveal'
@@ -30,7 +31,7 @@ export function ContactCTA({
           </Reveal>
           <Reveal delay={0.3}>
             <Magnetic strength={0.3}>
-              <Link href="/contact" className={`btn btn-light ${styles.button}`} data-cursor="Begin">
+              <Link href={ENQUIRY_HREF} className={`btn btn-light ${styles.button}`} data-cursor="Begin">
                 {cta} <span className="btn-arrow" aria-hidden="true">→</span>
               </Link>
             </Magnetic>

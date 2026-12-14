@@ -95,7 +95,7 @@ export default async function CareersPage() {
             <h2 id="apply-title" className="display display-2">
               Send your <em style={{ color: 'var(--c-accent)' }}>application.</em>
             </h2>
-            <p className="body-muted">Attach your CV as a PDF or Word file (up to 5 MB). Our team reviews every application.</p>
+            <p className="body-muted">Attach your CV as a PDF or Word file (up to 4 MB). Our team reviews every application.</p>
           </div>
           <ApplyForm positions={[...jobs.map((j) => j.title), 'General application']} />
         </div>

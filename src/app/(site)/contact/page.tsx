@@ -27,14 +27,14 @@ export default async function ContactPage() {
         photo={{ slot: 'contact-bg', brief: 'Elegant architectural background: a MORAFY façade or signage installation at dusk. Wide landscape, calm composition.' }}
       />
 
-      <section className="section theme-ivory" aria-labelledby="enquiry-title">
+      <section id="enquiry" className="section theme-ivory" aria-labelledby="enquiry-title">
         <div className={`container ${styles.layout}`}>
           <aside className={styles.info}>
             <Reveal>
               <p className="eyebrow">Project enquiry</p>
             </Reveal>
             <Reveal delay={0.05}>
-              <h2 id="enquiry-title" className="display display-2">
+              <h2 id="enquiry-title" tabIndex={-1} className="display display-2">
                 Start <em style={{ color: 'var(--c-accent)' }}>here.</em>
               </h2>
             </Reveal>
@@ -125,7 +125,7 @@ export default async function ContactPage() {
 
           <Reveal delay={0.1} className={styles.formCol}>
             <Suspense fallback={null}>
-              <ContactForm />
+              <ContactForm fallback={{ phone: contact.phone, email: contact.email }} />
             </Suspense>
           </Reveal>
         </div>

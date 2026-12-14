@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { ENQUIRY_HREF } from '@/lib/enquiryLink'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 import { SplitHeading } from '@/components/motion/SplitHeading'
@@ -101,7 +102,7 @@ export function Hero() {
               </Link>
             </Magnetic>
             <Magnetic>
-              <Link href="/contact" className="btn btn-ghost-light">
+              <Link href={ENQUIRY_HREF} className="btn btn-ghost-light">
                 Discuss your project
               </Link>
             </Magnetic>

@@ -7,6 +7,7 @@ import type { CmsDoc } from '@/content/cms'
 import { portfolioCategories } from '@/content/site'
 import { addUser, changePassword, createSession, deleteUser, destroySession, requireAdmin, resetPassword, sessionWith, updateUser, verifyCredentials } from '@/lib/server/auth'
 import { isRole, type Permission, type Role } from '@/lib/roles'
+import { describeErrors, hasRules, validateSection } from '@/lib/cmsRules'
 import { CMS_TAG, readCmsDoc, resetCmsSection, saveCmsSection } from '@/lib/server/cms'
 import { getDb } from '@/lib/server/db'
 import { safeFileName, storageConfigured, storeFile } from '@/lib/storage'
@@ -18,8 +19,9 @@ export type ActionResult = { ok: boolean; message?: string; url?: string }
 const attempts = new Map<string, { n: number; until: number }>()
 
 export async function loginAction(_: ActionResult | null, form: FormData): Promise<ActionResult> {
-  const email = String(form.get('email') ?? '')
-  const password = String(form.get('password') ?? '')
+  const email = String(form.get('email') ?? '').trim().slice(0, 200)
+  const password = String(form.get('password') ?? '').slice(0, 200)
+  if (!email || !password) return { ok: false, message: 'Enter your email and password.' }
   const key = email.toLowerCase()
   const a = attempts.get(key)
   if (a && a.n >= 5 && a.until > Date.now()) return { ok: false, message: 'Too many attempts. Please wait 10 minutes and try again.' }
@@ -49,8 +51,17 @@ export async function changePasswordAction(_: ActionResult | null, form: FormDat
   const s = await requireAdmin()
   const current = String(form.get('current') ?? '')
   const next = String(form.get('next') ?? '')
-  if (next.length < 10) return { ok: false, message: 'The new password must be at least 10 characters.' }
+  const problem = passwordProblem(next)
+  if (problem) return { ok: false, message: problem }
+  if (next === current) return { ok: false, message: 'Choose a new password that is different from your current one.' }
   return (await changePassword(s.id, current, next)) ? { ok: true, message: 'Password changed.' } : { ok: false, message: 'Current password is incorrect.' }
+}
+
+/** Same rule everywhere: 10–72 characters (bcrypt only uses the first 72 bytes). */
+function passwordProblem(pw: string): string | null {
+  if (pw.length < 10) return 'The password must be at least 10 characters.'
+  if (Buffer.byteLength(pw) > 72) return 'The password can be at most 72 characters.'
+  return null
 }
 
 const NOT_ALLOWED: ActionResult = { ok: false, message: 'Your role does not allow this.' }
@@ -63,8 +74,9 @@ export async function addUserAction(_: ActionResult | null, form: FormData): Pro
   const name = String(form.get('name') ?? '').trim().slice(0, 80)
   const password = String(form.get('password') ?? '')
   const roles = rolesFrom(form)
-  if (!EMAIL_RE.test(email)) return { ok: false, message: 'Enter a valid email address.' }
-  if (password.length < 10) return { ok: false, message: 'The password must be at least 10 characters.' }
+  if (!EMAIL_RE.test(email) || email.length > 200) return { ok: false, message: 'Enter a valid email address.' }
+  const problem = passwordProblem(password)
+  if (problem) return { ok: false, message: problem }
   if (roles.length === 0) return { ok: false, message: 'Choose at least one role.' }
   if (!(await addUser(email, name || email, password, roles))) return { ok: false, message: 'That email already has an account.' }
   revalidatePath('/admin/users')
@@ -87,7 +99,8 @@ export async function updateUserAction(_: ActionResult | null, form: FormData): 
 export async function resetPasswordAction(_: ActionResult | null, form: FormData): Promise<ActionResult> {
   if (!(await sessionWith('users'))) return NOT_ALLOWED
   const password = String(form.get('password') ?? '')
-  if (password.length < 10) return { ok: false, message: 'The password must be at least 10 characters.' }
+  const problem = passwordProblem(password)
+  if (problem) return { ok: false, message: problem }
   const res = await resetPassword(String(form.get('id') ?? ''), password)
   return res.ok ? { ok: true, message: 'Password reset. The user has been signed out everywhere.' } : res
 }
@@ -108,6 +121,15 @@ export async function deleteUserAction(_: ActionResult | null, form: FormData): 
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif']
 const MAX_IMAGE = 4 * 1024 * 1024
 
+/** Checks the file's first bytes, since the browser-reported type can be anything. */
+function looksLikeImage(b: Buffer) {
+  if (b.length < 12) return false
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return true // JPEG
+  if (b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return true // PNG
+  if (b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP') return true // WebP
+  return b.toString('latin1', 4, 8) === 'ftyp' && /^avi[fs]$/.test(b.toString('latin1', 8, 12)) // AVIF
+}
+
 export async function uploadImageAction(form: FormData): Promise<ActionResult> {
   if (!(await sessionWith('content'))) return NOT_ALLOWED
   const file = form.get('file')
@@ -115,8 +137,10 @@ export async function uploadImageAction(form: FormData): Promise<ActionResult> {
   if (!IMAGE_TYPES.includes(file.type)) return { ok: false, message: 'Use a JPG, PNG, WebP or AVIF image.' }
   if (file.size > MAX_IMAGE) return { ok: false, message: 'Images must be 4 MB or smaller. Please compress it and try again.' }
   if (!storageConfigured()) return { ok: false, message: 'File storage (FTP) is not configured yet.' }
+  const bytes = Buffer.from(await file.arrayBuffer())
+  if (!looksLikeImage(bytes)) return { ok: false, message: 'That file is not a valid JPG, PNG, WebP or AVIF image.' }
   try {
-    const url = await storeFile(`images/${safeFileName(file.name, String(form.get('hint') ?? ''))}`, Buffer.from(await file.arrayBuffer()))
+    const url = await storeFile(`images/${safeFileName(file.name, String(form.get('hint') ?? ''))}`, bytes)
     return { ok: true, url }
   } catch (err) {
     console.error('[admin] upload failed', err)
@@ -216,6 +240,13 @@ export async function saveSectionAction(key: keyof CmsDoc, value: unknown): Prom
   if (!perm || !(await sessionWith(perm))) return NOT_ALLOWED
   const sanitize = sanitizers[key]
   if (!sanitize) return { ok: false, message: 'Unknown section.' }
+  // Reject instead of silently dropping items that break the rules (e.g. a job with no title).
+  if (hasRules(key)) {
+    const errors = validateSection(key, value)
+    if (errors.length) return { ok: false, message: describeErrors(key, errors) }
+    if (Array.isArray(value) && value.length > (key === 'stats' || key === 'caseStudies' ? 6 : key === 'testimonials' ? 12 : key === 'jobs' ? 30 : 60))
+      return { ok: false, message: 'Not saved: too many items in this section.' }
+  }
   try {
     await saveCmsSection(key, sanitize(value) as never)
     refresh()

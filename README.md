@@ -140,5 +140,5 @@ Roles are defined in `src/lib/roles.ts`. Every admin page and action checks the 
 the server, and changes apply at once. Disabling a user or resetting their password
 signs them out everywhere. There is always at least one active super admin.
 
-Image uploads are limited to 4 MB (Vercel's request limit is 4.5 MB). CVs up to 5 MB go
+Image uploads are limited to 4 MB (Vercel's request limit is 4.5 MB). CVs up to 4 MB go
 through `/api/careers`, and their file names include a random token.

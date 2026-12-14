@@ -1,6 +1,6 @@
 import { randomBytes } from 'node:crypto'
 import { getContent } from '@/lib/server/cms'
-import { validateApplication } from '@/lib/application'
+import { cvContentMatches, validateApplication } from '@/lib/application'
 import { storeFile, storageConfigured } from '@/lib/storage'
 import { dbConfigured, getDb } from '@/lib/server/db'
 
@@ -48,6 +48,11 @@ export async function POST(request: Request) {
   if (Object.keys(errors).length) return Response.json({ ok: false, errors, message: 'Please correct the highlighted fields.' }, { status: 422 })
 
   const bytes = Buffer.from(await cv!.arrayBuffer())
+  if (!cvContentMatches(bytes, cv!.name))
+    return Response.json(
+      { ok: false, errors: { cv: 'That file does not look like a real PDF or Word document. Please export your CV again and attach it.' }, message: 'Please correct the highlighted fields.' },
+      { status: 422 },
+    )
   // CVs are personal data: add an unguessable token so the public file URL can't be guessed.
   const safeName = `${Date.now()}-${randomBytes(9).toString('hex')}-${data.name.replace(/[^a-z0-9]+/gi, '-').toLowerCase().slice(0, 40)}${cv!.name.slice(cv!.name.lastIndexOf('.')).toLowerCase().replace(/[^.a-z0-9]/g, '')}`
 

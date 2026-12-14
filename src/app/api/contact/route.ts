@@ -97,7 +97,7 @@ export async function POST(request: Request) {
     } else if (!stored) {
       console.error('[contact] No delivery method configured — set CONTACT_WEBHOOK_URL or RESEND_API_KEY + CONTACT_TO_EMAIL.')
       return Response.json(
-        { ok: false, message: 'Our enquiry form is temporarily unavailable. Please try again later.' },
+        { ok: false, message: 'Our enquiry form is temporarily unavailable.' },
         { status: 503 },
       )
     }

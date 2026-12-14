@@ -3,6 +3,7 @@
 import { useRef, useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import type { CmsDoc } from '@/content/cms'
+import { SECTION_RULES, describeErrors, hasRules, validateSection, type FieldRule, type SectionError } from '@/lib/cmsRules'
 import { resetSectionAction, saveSectionAction, uploadImageAction, type ActionResult } from '../actions'
 import styles from '../admin.module.css'
 
@@ -29,12 +30,14 @@ export function ImageInput({ value, onChange, hint }: { value: string; onChange:
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
   async function upload(file: File) {
-    setBusy(true)
     setErr('')
+    if (!['image/jpeg', 'image/png', 'image/webp', 'image/avif'].includes(file.type)) return setErr('Use a JPG, PNG, WebP or AVIF image.')
+    if (file.size > 4 * 1024 * 1024) return setErr(`This image is ${(file.size / 1024 / 1024).toFixed(1)} MB. Images must be 4 MB or smaller; please compress it and try again.`)
+    setBusy(true)
     const fd = new FormData()
     fd.set('file', file)
     if (hint) fd.set('hint', hint)
-    const res = await uploadImageAction(fd)
+    const res = await uploadImageAction(fd).catch(() => ({ ok: false, message: 'Upload failed. Check your connection and try again.' }) as ActionResult)
     setBusy(false)
     if (res.ok && res.url) onChange(res.url)
     else setErr(res.message ?? 'Upload failed.')
@@ -67,37 +70,93 @@ export function ImageInput({ value, onChange, hint }: { value: string; onChange:
             e.target.value = ''
           }}
         />
-        {err ? <span className={styles.msgErr}>{err}</span> : <span className={styles.hint}>JPG, PNG or WebP, up to 4 MB.</span>}
+        {err ? (
+          <span className={styles.msgErr} role="alert">
+            {err}
+          </span>
+        ) : (
+          <span className={styles.hint}>JPG, PNG, WebP or AVIF, up to 4 MB.</span>
+        )}
       </div>
     </div>
   )
 }
 
-function Inputs({ fields, row, set, idPrefix }: { fields: Field[]; row: Row; set: (k: string, v: string) => void; idPrefix: string }) {
+function Inputs({
+  fields,
+  row,
+  set,
+  idPrefix,
+  rules,
+  errors,
+}: {
+  fields: Field[]
+  row: Row
+  set: (k: string, v: string) => void
+  idPrefix: string
+  rules?: Record<string, FieldRule>
+  errors?: Record<string, string>
+}) {
   return (
     <div className={styles.fields}>
       {fields.map((f) => {
         const id = `${idPrefix}-${f.key}`
         const wide = f.wide || f.type === 'textarea' || f.type === 'lines' || f.type === 'image'
+        const rule = rules?.[f.key]
+        const err = errors?.[f.key]
+        const describedBy = [f.hint && `${id}-hint`, err && `${id}-err`].filter(Boolean).join(' ') || undefined
+        const common = {
+          id,
+          'aria-invalid': err ? true : undefined,
+          'aria-required': rule?.required || undefined,
+          'aria-describedby': describedBy,
+        }
+        const maxLength = rule && !rule.maxLines && f.type !== 'image' ? rule.max : undefined
         return (
-          <div key={f.key} className={`${styles.field} ${wide ? styles.wide : ''}`}>
+          <div key={f.key} className={`${styles.field} ${wide ? styles.wide : ''} ${err ? styles.fieldInvalid : ''}`}>
             <label className={styles.label} htmlFor={id}>
               {f.label}
+              {rule?.required && (
+                <span className={styles.req} aria-hidden="true">
+                  {' '}
+                  *
+                </span>
+              )}
             </label>
             {f.type === 'textarea' || f.type === 'lines' ? (
-              <textarea id={id} className={styles.textarea} value={row[f.key]} placeholder={f.placeholder} onChange={(e) => set(f.key, e.target.value)} />
+              <textarea {...common} className={styles.textarea} value={row[f.key]} placeholder={f.placeholder} maxLength={maxLength} onChange={(e) => set(f.key, e.target.value)} />
             ) : f.type === 'select' ? (
-              <select id={id} className={styles.select} value={row[f.key]} onChange={(e) => set(f.key, e.target.value)}>
+              <select {...common} className={styles.select} value={row[f.key]} onChange={(e) => set(f.key, e.target.value)}>
                 {f.options?.map((o) => (
                   <option key={o}>{o}</option>
                 ))}
               </select>
             ) : f.type === 'image' ? (
-              <ImageInput value={row[f.key]} onChange={(v) => set(f.key, v)} hint={row.title || row.name || f.key} />
+              <div id={id} tabIndex={-1}>
+                <ImageInput value={row[f.key]} onChange={(v) => set(f.key, v)} hint={row.title || row.name || f.key} />
+              </div>
             ) : (
-              <input id={id} className={styles.input} value={row[f.key]} placeholder={f.placeholder} onChange={(e) => set(f.key, e.target.value)} />
+              <input
+                {...common}
+                className={styles.input}
+                type={rule?.format === 'email' ? 'email' : rule?.format === 'phone' ? 'tel' : 'text'}
+                inputMode={rule?.format === 'phone' ? 'tel' : undefined}
+                value={row[f.key]}
+                placeholder={f.placeholder}
+                maxLength={maxLength}
+                onChange={(e) => set(f.key, e.target.value)}
+              />
             )}
-            {f.hint && <span className={styles.hint}>{f.hint}</span>}
+            {f.hint && (
+              <span id={`${id}-hint`} className={styles.hint}>
+                {f.hint}
+              </span>
+            )}
+            {err && (
+              <span id={`${id}-err`} className={styles.fieldError}>
+                {err}
+              </span>
+            )}
           </div>
         )
       })}
@@ -105,13 +164,32 @@ function Inputs({ fields, row, set, idPrefix }: { fields: Field[]; row: Row; set
   )
 }
 
-function SaveBar({ section, dirty, customized, payload, onSaved }: { section: keyof CmsDoc; dirty: boolean; customized: boolean; payload: () => unknown; onSaved: () => void }) {
+/** Field errors for one item, keyed by field. */
+const errorsFor = (errors: SectionError[], index: number | null) =>
+  Object.fromEntries(errors.filter((e) => e.index === index).map((e) => [e.key, e.message]))
+
+function SaveBar({
+  section,
+  dirty,
+  customized,
+  payload,
+  onSaved,
+  check,
+}: {
+  section: keyof CmsDoc
+  dirty: boolean
+  customized: boolean
+  payload: () => unknown
+  onSaved: () => void
+  /** Runs before saving; returns an error message to stop the save. */
+  check?: () => string | null
+}) {
   const [pending, start] = useTransition()
   const [msg, setMsg] = useState<ActionResult | null>(null)
   const router = useRouter()
   const run = (fn: () => Promise<ActionResult>) =>
     start(async () => {
-      const res = await fn()
+      const res = await fn().catch(() => ({ ok: false, message: 'Could not reach the server. Check your connection and try again.' }) as ActionResult)
       setMsg(res)
       if (res.ok) {
         onSaved()
@@ -120,7 +198,16 @@ function SaveBar({ section, dirty, customized, payload, onSaved }: { section: ke
     })
   return (
     <div className={styles.bar}>
-      <button type="button" className={styles.btn} disabled={pending || !dirty} onClick={() => run(() => saveSectionAction(section, payload()))}>
+      <button
+        type="button"
+        className={styles.btn}
+        disabled={pending || !dirty}
+        onClick={() => {
+          const problem = check?.()
+          if (problem) return setMsg({ ok: false, message: problem })
+          run(() => saveSectionAction(section, payload()))
+        }}
+      >
         {pending ? 'Saving…' : 'Save and publish'}
       </button>
       {customized && (
@@ -136,21 +223,53 @@ function SaveBar({ section, dirty, customized, payload, onSaved }: { section: ke
         </button>
       )}
       {dirty && !pending && <span className={styles.hint}>Unsaved changes</span>}
-      {msg && <span className={msg.ok ? styles.msgOk : styles.msgErr}>{msg.message}</span>}
+      {msg && (
+        <span className={msg.ok ? styles.msgOk : styles.msgErr} role={msg.ok ? 'status' : 'alert'}>
+          {msg.message}
+        </span>
+      )}
     </div>
   )
+}
+
+/** Validation state for an editor: errors appear after the first save attempt and then update live. */
+function useChecks(section: keyof CmsDoc, value: () => unknown, firstErrorId: (e: SectionError) => string) {
+  const [show, setShow] = useState(false)
+  const errors = show && hasRules(section) ? validateSection(section, value()) : []
+  const check = () => {
+    if (!hasRules(section)) return null
+    const errs = validateSection(section, value())
+    if (!errs.length) return null
+    setShow(true)
+    requestAnimationFrame(() => {
+      const el = document.getElementById(firstErrorId(errs[0]))
+      el?.scrollIntoView({ block: 'center', behavior: 'smooth' })
+      el?.focus({ preventScroll: true })
+    })
+    return describeErrors(section, errs)
+  }
+  const rules = hasRules(section) ? (SECTION_RULES[section].fields as Record<string, FieldRule>) : undefined
+  return { errors, check, rules, reset: () => setShow(false) }
 }
 
 /** Edits one object (e.g. contact details). */
 export function SingleEditor({ section, fields, initial, customized }: { section: keyof CmsDoc; fields: Field[]; initial: Record<string, unknown>; customized: boolean }) {
   const [row, setRow] = useState(() => toRow(fields, initial))
   const [dirty, setDirty] = useState(false)
+  const v = useChecks(section, () => row, (e) => `${section}-${e.key}`)
   return (
     <>
       <div className={styles.card}>
-        <Inputs fields={fields} row={row} idPrefix={section} set={(k, v) => (setRow((r) => ({ ...r, [k]: v })), setDirty(true))} />
+        <Inputs
+          fields={fields}
+          row={row}
+          idPrefix={section}
+          rules={v.rules}
+          errors={errorsFor(v.errors, null)}
+          set={(k, val) => (setRow((r) => ({ ...r, [k]: val })), setDirty(true))}
+        />
       </div>
-      <SaveBar section={section} dirty={dirty} customized={customized} payload={() => row} onSaved={() => setDirty(false)} />
+      <SaveBar section={section} dirty={dirty} customized={customized} payload={() => row} check={v.check} onSaved={() => (setDirty(false), v.reset())} />
     </>
   )
 }
@@ -177,6 +296,7 @@ export function ListEditor({
   const [keys, setKeys] = useState(() => initial.map((_, i) => i))
   const [dirty, setDirty] = useState(false)
   const next = useRef(initial.length)
+  const v = useChecks(section, () => rows, (e) => (e.index == null ? '' : `${section}-${keys[e.index]}-${e.key}`))
   const change = (fn: (r: Row[], k: number[]) => [Row[], number[]]) => {
     const [r, k] = fn(rows, keys)
     setRows(r)
@@ -197,7 +317,11 @@ export function ListEditor({
     <>
       {rows.length === 0 && <div className={styles.empty}>No {itemLabel.toLowerCase()}s yet. Add the first one below.</div>}
       {rows.map((row, i) => (
-        <section key={keys[i]} className={styles.card} aria-label={`${itemLabel} ${i + 1}`}>
+        <section
+          key={keys[i]}
+          className={`${styles.card} ${v.errors.some((e) => e.index === i) ? styles.cardInvalid : ''}`}
+          aria-label={`${itemLabel} ${i + 1}`}
+        >
           <div className={styles.cardHead}>
             <h2 className={styles.cardTitle}>
               {i + 1}. {row[titleKey] || `New ${itemLabel.toLowerCase()}`}
@@ -218,6 +342,8 @@ export function ListEditor({
             fields={fields}
             row={row}
             idPrefix={`${section}-${keys[i]}`}
+            rules={v.rules}
+            errors={errorsFor(v.errors, i)}
             set={(key, v) => change((r, k) => [r.map((x, xi) => (xi === i ? { ...x, [key]: v } : x)), k])}
           />
         </section>
@@ -227,7 +353,7 @@ export function ListEditor({
           + Add {itemLabel.toLowerCase()}
         </button>
       )}
-      <SaveBar section={section} dirty={dirty} customized={customized} payload={() => rows} onSaved={() => setDirty(false)} />
+      <SaveBar section={section} dirty={dirty} customized={customized} payload={() => rows} check={v.check} onSaved={() => (setDirty(false), v.reset())} />
     </>
   )
 }

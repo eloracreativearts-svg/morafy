@@ -7,6 +7,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { nav, services, company } from '@/content/site'
 import { Logo } from '@/components/ui/Logo'
 import { Magnetic } from '@/components/motion/Magnetic'
+import { ENQUIRY_HREF, scrollToEnquiry } from '@/lib/enquiryLink'
 import styles from './Navbar.module.css'
 
 const EASE = [0.16, 1, 0.3, 1] as const
@@ -64,6 +65,15 @@ export function Navbar() {
       window.removeEventListener('keydown', onKey)
     }
   }, [dropdown])
+
+  // On the Contact page the button's URL is the current page, so scroll to the form instead
+  // (closing the mobile menu first so its scroll lock is released).
+  const toEnquiry = (e: React.MouseEvent) => {
+    if (pathname !== '/contact' || e.metaKey || e.ctrlKey || e.shiftKey) return
+    e.preventDefault()
+    setMenuOpen(false)
+    setTimeout(scrollToEnquiry, menuOpen ? 60 : 0)
+  }
 
   const isActive = useCallback(
     (href: string) => (href === '/' ? pathname === '/' : pathname.startsWith(href)),
@@ -140,7 +150,7 @@ export function Navbar() {
 
         <div className={styles.actions}>
           <Magnetic>
-            <Link href="/contact" className={`btn btn-ghost-light ${styles.cta}`}>
+            <Link href={ENQUIRY_HREF} onClick={toEnquiry} className={`btn btn-ghost-light ${styles.cta}`}>
               Let&rsquo;s discuss your project
             </Link>
           </Magnetic>
@@ -191,7 +201,7 @@ export function Navbar() {
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.6, duration: 0.6 }}
               >
-                <Link href="/contact" className="btn btn-light">
+                <Link href={ENQUIRY_HREF} onClick={toEnquiry} className="btn btn-light">
                   Let&rsquo;s discuss your project <span className="btn-arrow" aria-hidden="true">→</span>
                 </Link>
                 <p className={styles.mobileMeta}>{company.location.display}</p>

@@ -51,7 +51,7 @@ export default function OurWorkPage() {
             <p className="body-muted prose" style={{ marginBottom: 'var(--space-7)' }}>
               We are documenting our completed installations and will publish verified projects here. For project
               references, please{' '}
-              <Link href="/contact" className="link-underline" style={{ padding: 0, fontSize: 'inherit', letterSpacing: 'normal', textTransform: 'none', fontWeight: 600 }}>
+              <Link href="/contact#enquiry" className="link-underline" style={{ padding: 0, fontSize: 'inherit', letterSpacing: 'normal', textTransform: 'none', fontWeight: 600 }}>
                 get in touch
               </Link>
               .

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { Logo } from '@/components/ui/Logo'
+import { wordPath, wordViewBox } from '@/components/ui/logoPaths'
 import { getSession } from '@/lib/server/auth'
 import { LoginForm } from './LoginForm'
 import styles from '../admin.module.css'
@@ -17,14 +18,29 @@ export default async function LoginPage() {
   if (signedIn) redirect('/admin')
   return (
     <div className={styles.loginWrap}>
-      <div className={styles.loginCard}>
-        <div className={styles.loginLogo}>
+      <aside className={`${styles.loginBrand} texture-brushed`}>
+        <div className={styles.loginBrandLogo}>
           <Logo size="lg" />
         </div>
-        <h1 className={styles.loginTitle}>Admin portal</h1>
-        <p className={styles.loginSub}>Sign in to manage photos, clients, projects and careers.</p>
-        <LoginForm />
-      </div>
+        <div className={styles.loginBrandCopy}>
+          <p className={styles.loginEyebrow}>Admin portal</p>
+          <p className={styles.loginLine}>Branding, fabrication and display, crafted in Jodhpur.</p>
+        </div>
+        <svg className={styles.loginWord} viewBox={wordViewBox} aria-hidden="true" focusable="false">
+          <path d={wordPath} fillRule="evenodd" vectorEffect="non-scaling-stroke" />
+        </svg>
+      </aside>
+      <main className={styles.loginMain}>
+        <div className={styles.loginCard}>
+          <p className={styles.loginKicker}>Welcome back</p>
+          <h1 className={styles.loginTitle}>Sign in</h1>
+          <p className={styles.loginSub}>Manage photos, clients, projects, enquiries and careers.</p>
+          <LoginForm />
+          <p className={styles.loginFoot}>
+            Trouble signing in? Ask a super admin to reset your password.
+          </p>
+        </div>
+      </main>
     </div>
   )
 }

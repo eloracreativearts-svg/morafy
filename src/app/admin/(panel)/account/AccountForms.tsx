@@ -24,11 +24,14 @@ export function AccountForms() {
         <div className={styles.fields}>
           <label className={styles.field}>
             <span className={styles.label}>Current password</span>
-            <input className={styles.input} type="password" name="current" autoComplete="current-password" required />
+            <input className={styles.input} type="password" name="current" autoComplete="current-password" required maxLength={200} />
           </label>
           <label className={styles.field}>
-            <span className={styles.label}>New password (10+ characters)</span>
-            <input className={styles.input} type="password" name="next" autoComplete="new-password" minLength={10} required />
+            <span className={styles.label}>New password</span>
+            <input className={styles.input} type="password" name="next" autoComplete="new-password" minLength={10} maxLength={72} required aria-describedby="pw-rule" />
+            <span id="pw-rule" className={styles.hint}>
+              10 to 72 characters, different from your current one.
+            </span>
           </label>
         </div>
         <div className={styles.actions} style={{ marginTop: '1rem' }}>

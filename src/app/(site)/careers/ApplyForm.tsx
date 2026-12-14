@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { CV_EXTENSIONS, validateApplication, type Application, type ApplicationErrors } from '@/lib/application'
+import { APPLICATION_MAX, CV_EXTENSIONS, cvError, validateApplication, type Application, type ApplicationErrors } from '@/lib/application'
 import styles from '../contact/contact.module.css'
 
 type Status = 'idle' | 'submitting' | 'success' | 'error'
@@ -33,11 +33,23 @@ export function ApplyForm({ positions }: { positions: string[] }) {
   }, [positions])
 
   const cvMeta = cv ? { name: cv.name, size: cv.size, type: cv.type } : null
-  const update = (k: keyof Application, v: string) => setValues((s) => ({ ...s, [k]: v }))
+  const [submitted, setSubmitted] = useState(false)
+  // After the first submit, errors update as the user corrects each field.
+  const update = (k: keyof Application, v: string) => {
+    const next = { ...values, [k]: v }
+    setValues(next)
+    if (submitted) setErrors(validateApplication(next, cvMeta, positions).errors)
+  }
+  const pickCv = (file: File | null) => {
+    setCv(file)
+    // Check the file straight away rather than waiting for Submit.
+    setErrors((e) => ({ ...e, cv: file || submitted ? (cvError(file) ?? undefined) : undefined }))
+  }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const { errors: errs } = validateApplication(values, cvMeta, positions)
+    setSubmitted(true)
     setErrors(errs)
     if (Object.keys(errs).length) {
       setStatus('error')
@@ -53,6 +65,13 @@ export function ApplyForm({ positions }: { positions: string[] }) {
     try {
       const res = await fetch('/api/careers', { method: 'POST', body })
       const json = await res.json().catch(() => ({}))
+      if (res.status === 413) {
+        setErrors({ cv: 'This file is too large to upload. Please attach a CV of 4 MB or smaller.' })
+        setStatus('error')
+        setMessage('Please correct the highlighted fields.')
+        requestAnimationFrame(() => summaryRef.current?.focus())
+        return
+      }
       if (!res.ok || !json.ok) {
         if (json.errors) setErrors(json.errors)
         setStatus('error')
@@ -64,7 +83,8 @@ export function ApplyForm({ positions }: { positions: string[] }) {
       requestAnimationFrame(() => successRef.current?.focus())
     } catch {
       setStatus('error')
-      setMessage('We couldn’t reach the server. Please check your connection and try again.')
+      setMessage('We couldn’t reach our server. Please check your connection and try again; your details are still here.')
+      requestAnimationFrame(() => summaryRef.current?.focus())
     }
   }
 
@@ -147,6 +167,8 @@ export function ApplyForm({ positions }: { positions: string[] }) {
                   aria-invalid={Boolean(errors[f.name])}
                   aria-describedby={errors[f.name] ? `ae-${f.name}` : undefined}
                   value={values[f.name]}
+                  maxLength={APPLICATION_MAX[f.name]}
+                  inputMode={f.type === 'tel' ? 'tel' : undefined}
                   onChange={(e) => update(f.name, e.target.value)}
                   className={styles.input}
                 />
@@ -167,13 +189,13 @@ export function ApplyForm({ positions }: { positions: string[] }) {
               id="a-cv"
               type="file"
               accept={CV_EXTENSIONS.join(',')}
-              onChange={(e) => setCv(e.target.files?.[0] ?? null)}
+              onChange={(e) => pickCv(e.target.files?.[0] ?? null)}
               aria-invalid={Boolean(errors.cv)}
               aria-describedby={`a-cv-hint${errors.cv ? ' ae-cv' : ''}`}
               className={`${styles.input} ${styles.file ?? ''}`}
             />
             <p id="a-cv-hint" className={styles.hint}>
-              PDF, DOC or DOCX, up to 5 MB.
+              PDF, DOC or DOCX, up to 4 MB.
             </p>
             {errors.cv && (
               <p id="ae-cv" className={styles.error}>
@@ -186,7 +208,7 @@ export function ApplyForm({ positions }: { positions: string[] }) {
             <label htmlFor="a-message" className={styles.label}>
               Cover note<span className={styles.optional}> (optional)</span>
             </label>
-            <textarea id="a-message" rows={4} value={values.message} onChange={(e) => update('message', e.target.value)} className={`${styles.input} ${styles.textarea}`} />
+            <textarea id="a-message" rows={4} maxLength={APPLICATION_MAX.message} value={values.message} onChange={(e) => update('message', e.target.value)} className={`${styles.input} ${styles.textarea}`} />
           </div>
 
           <div aria-hidden="true" className={styles.hp}>

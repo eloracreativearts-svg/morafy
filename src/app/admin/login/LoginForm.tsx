@@ -12,14 +12,14 @@ export function LoginForm() {
     <form action={action} style={{ display: 'grid', gap: '0.875rem' }}>
       <label className={styles.field}>
         <span className={styles.label}>Email</span>
-        <input className={styles.input} type="email" name="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />
+        <input className={styles.input} type="email" name="email" autoComplete="username" required maxLength={200} autoFocus value={email} onChange={(e) => setEmail(e.target.value)} />
       </label>
       <label className={styles.field}>
         <span className={styles.label}>Password</span>
-        <input className={styles.input} type="password" name="password" autoComplete="current-password" required />
+        <input className={styles.input} type="password" name="password" autoComplete="current-password" required maxLength={200} />
       </label>
       {state && !state.ok && (
-        <p className={styles.msgErr} role="alert">
+        <p className={styles.msgErr} role="alert" aria-live="assertive">
           {state.message}
         </p>
       )}

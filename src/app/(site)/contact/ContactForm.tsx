@@ -2,9 +2,10 @@
 
 import { AnimatePresence, motion } from 'framer-motion'
 import { useSearchParams } from 'next/navigation'
-import { useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { enquiryServices, enquirySizes, enquiryTimelines, services } from '@/content/site'
-import { validateEnquiry, type Enquiry, type EnquiryErrors } from '@/lib/enquiry'
+import { ENQUIRY_MAX, validateEnquiry, type Enquiry, type EnquiryErrors } from '@/lib/enquiry'
+import { scrollToEnquiry } from '@/lib/enquiryLink'
 import styles from './contact.module.css'
 
 type Status = 'idle' | 'submitting' | 'success' | 'error'
@@ -67,7 +68,9 @@ function ChipGroup({
   )
 }
 
-export function ContactForm() {
+type Fallback = { phone: string | null; email: string | null }
+
+export function ContactForm({ fallback }: { fallback?: Fallback }) {
   const params = useSearchParams()
   const preset = services.find((s) => s.slug === params.get('service'))?.title ?? ''
   const [values, setValues] = useState<Enquiry>({ ...EMPTY, service: preset })
@@ -78,6 +81,13 @@ export function ContactForm() {
   const [honeypot, setHoneypot] = useState('')
   const summaryRef = useRef<HTMLDivElement>(null)
   const successRef = useRef<HTMLDivElement>(null)
+  // Shown with the error when the enquiry could not be sent at all (not for field errors).
+  const [sendFailed, setSendFailed] = useState(false)
+
+  // Arriving from a "Discuss your project" button elsewhere: land on the form.
+  useEffect(() => {
+    if (location.hash === '#enquiry') requestAnimationFrame(() => scrollToEnquiry())
+  }, [])
 
   const update = (name: keyof Enquiry, value: string) => {
     const next = { ...values, [name]: value }
@@ -104,6 +114,7 @@ export function ContactForm() {
 
     setStatus('submitting')
     setMessage('')
+    setSendFailed(false)
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -113,8 +124,9 @@ export function ContactForm() {
       const json = await res.json().catch(() => ({}))
       if (!res.ok || !json.ok) {
         if (json.errors) setErrors(json.errors)
+        else setSendFailed(true)
         setStatus('error')
-        setMessage(json.message || 'Something went wrong. Please try again.')
+        setMessage(json.message || 'We couldn’t send your enquiry just now.')
         requestAnimationFrame(() => summaryRef.current?.focus())
         return
       }
@@ -122,7 +134,8 @@ export function ContactForm() {
       requestAnimationFrame(() => successRef.current?.focus())
     } catch {
       setStatus('error')
-      setMessage('We couldn’t reach the server. Please check your connection and try again.')
+      setSendFailed(true)
+      setMessage('We couldn’t reach our server. Please check your connection and try again.')
       requestAnimationFrame(() => summaryRef.current?.focus())
     }
   }
@@ -185,7 +198,29 @@ export function ContactForm() {
             {status === 'error' && (
               <div className={styles.summary} role="alert">
                 <p className={styles.summaryTitle}>{message}</p>
-                {errorList.length > 0 && (
+                {sendFailed && !fallback?.phone && !fallback?.email && (
+                  <p className={styles.summaryText}>Your details are still here. Please try again in a few minutes.</p>
+                )}
+                {sendFailed && (fallback?.phone || fallback?.email) && (
+                  <p className={styles.summaryText}>
+                    Your details are still here, so you can try again in a moment. Or reach us directly
+                    {fallback.phone && (
+                      <>
+                        {' '}
+                        on <a href={`tel:${fallback.phone.replace(/\s+/g, '')}`}>{fallback.phone}</a>
+                      </>
+                    )}
+                    {fallback.phone && fallback.email && ' or'}
+                    {fallback.email && (
+                      <>
+                        {' '}
+                        at <a href={`mailto:${fallback.email}`}>{fallback.email}</a>
+                      </>
+                    )}
+                    .
+                  </p>
+                )}
+                {!sendFailed && errorList.length > 0 && (
                   <ul>
                     {errorList.map(([k, v]) => (
                       <li key={k}>
@@ -254,6 +289,7 @@ export function ContactForm() {
                   onBlur={() => blur(f.name)}
                   className={styles.input}
                   inputMode={f.type === 'tel' ? 'tel' : undefined}
+                  maxLength={ENQUIRY_MAX[f.name]}
                 />
                 {errors[f.name] && (
                   <p id={`e-${f.name}`} className={styles.error}>
@@ -272,6 +308,7 @@ export function ContactForm() {
               id="f-details"
               name="details"
               rows={6}
+              maxLength={ENQUIRY_MAX.details}
               required
               aria-required
               aria-invalid={Boolean(errors.details)}
@@ -282,7 +319,8 @@ export function ContactForm() {
               className={`${styles.input} ${styles.textarea}`}
             />
             <p id="d-hint" className={styles.hint}>
-              Site location, sizes, quantities, materials and timelines all help us respond accurately.
+              Site location, sizes, quantities, materials and timelines all help us respond accurately. At least 20
+              characters{values.details.length > ENQUIRY_MAX.details - 300 && ` · ${ENQUIRY_MAX.details - values.details.length} characters left`}.
             </p>
             {errors.details && (
               <p id="e-details" className={styles.error}>

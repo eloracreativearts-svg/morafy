@@ -71,7 +71,7 @@ export default function ServicesPage() {
                   <p className={styles.lead}>{s.description}</p>
                 </Reveal>
                 <Reveal delay={0.1}>
-                  <Link href={`/contact?service=${s.slug}`} className="btn" data-cursor="Enquire">
+                  <Link href={`/contact?service=${s.slug}#enquiry`} className="btn" data-cursor="Enquire">
                     Enquire about {s.shortTitle.toLowerCase()} <span className="btn-arrow" aria-hidden="true">→</span>
                   </Link>
                 </Reveal>
