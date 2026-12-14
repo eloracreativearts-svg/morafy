@@ -8,7 +8,7 @@ import { PageHead } from '../PageHead'
 export const metadata: Metadata = { title: 'Projects' }
 
 export default async function Page() {
-  const { doc, error } = await loadCms()
+  const { doc, error } = await loadCms('content')
   const initial =
     doc.projects ?? portfolio.map((p) => ({ category: p.category, title: p.title ?? '', location: p.location ?? '', layout: p.layout, brief: '', photo: p.photo.src ?? '' }))
   return (

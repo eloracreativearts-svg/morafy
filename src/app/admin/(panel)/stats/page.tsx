@@ -8,7 +8,7 @@ import { PageHead } from '../PageHead'
 export const metadata: Metadata = { title: 'Figures' }
 
 export default async function Page() {
-  const { doc, error } = await loadCms()
+  const { doc, error } = await loadCms('content')
   return (
     <>
       <PageHead title="Figures" lead="Up to six confirmed figures on the home page, such as projects delivered. Leave a value empty to show it as “to be confirmed”." />

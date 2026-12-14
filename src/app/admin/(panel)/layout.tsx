@@ -15,9 +15,9 @@ export default async function PanelLayout({ children }: { children: React.ReactN
         <Link href="/admin" className={styles.sideLogo} aria-label="Admin dashboard">
           <Logo />
         </Link>
-        <AdminNav />
+        <AdminNav permissions={session.permissions} />
         <div className={styles.sideFoot}>
-          <span>{session.email}</span>
+          <span>{session.name !== session.email ? `${session.name} · ${session.email}` : session.email}</span>
           <a href="/" target="_blank" rel="noreferrer">
             View website ↗
           </a>

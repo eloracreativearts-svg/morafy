@@ -5,7 +5,8 @@ import { redirect } from 'next/navigation'
 import { ObjectId } from 'mongodb'
 import type { CmsDoc } from '@/content/cms'
 import { portfolioCategories } from '@/content/site'
-import { addAdmin, changePassword, createSession, destroySession, requireAdmin, verifyCredentials } from '@/lib/server/auth'
+import { addUser, changePassword, createSession, deleteUser, destroySession, requireAdmin, resetPassword, sessionWith, updateUser, verifyCredentials } from '@/lib/server/auth'
+import { isRole, type Permission, type Role } from '@/lib/roles'
 import { CMS_TAG, readCmsDoc, resetCmsSection, saveCmsSection } from '@/lib/server/cms'
 import { getDb } from '@/lib/server/db'
 import { safeFileName, storageConfigured, storeFile } from '@/lib/storage'
@@ -22,20 +23,20 @@ export async function loginAction(_: ActionResult | null, form: FormData): Promi
   const key = email.toLowerCase()
   const a = attempts.get(key)
   if (a && a.n >= 5 && a.until > Date.now()) return { ok: false, message: 'Too many attempts. Please wait 10 minutes and try again.' }
-  let session = null
+  let user = null
   try {
-    session = await verifyCredentials(email, password)
+    user = await verifyCredentials(email, password)
   } catch (err) {
     console.error('[admin] login error', err)
     return { ok: false, message: 'The admin portal is not connected yet. Check the database settings.' }
   }
-  if (!session) {
+  if (!user) {
     const n = (a && a.until > Date.now() ? a.n : 0) + 1
     attempts.set(key, { n, until: Date.now() + 10 * 60 * 1000 })
     return { ok: false, message: 'Email or password is incorrect.' }
   }
   attempts.delete(key)
-  await createSession(session)
+  await createSession(user)
   redirect('/admin')
 }
 
@@ -49,17 +50,57 @@ export async function changePasswordAction(_: ActionResult | null, form: FormDat
   const current = String(form.get('current') ?? '')
   const next = String(form.get('next') ?? '')
   if (next.length < 10) return { ok: false, message: 'The new password must be at least 10 characters.' }
-  return (await changePassword(s.email, current, next)) ? { ok: true, message: 'Password changed.' } : { ok: false, message: 'Current password is incorrect.' }
+  return (await changePassword(s.id, current, next)) ? { ok: true, message: 'Password changed.' } : { ok: false, message: 'Current password is incorrect.' }
 }
 
-export async function addAdminAction(_: ActionResult | null, form: FormData): Promise<ActionResult> {
-  await requireAdmin()
+const NOT_ALLOWED: ActionResult = { ok: false, message: 'Your role does not allow this.' }
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+const rolesFrom = (form: FormData): Role[] => [...new Set(form.getAll('roles').map(String))].filter(isRole)
+
+export async function addUserAction(_: ActionResult | null, form: FormData): Promise<ActionResult> {
+  if (!(await sessionWith('users'))) return NOT_ALLOWED
   const email = String(form.get('email') ?? '').trim()
-  const name = String(form.get('name') ?? '').trim()
+  const name = String(form.get('name') ?? '').trim().slice(0, 80)
   const password = String(form.get('password') ?? '')
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return { ok: false, message: 'Enter a valid email address.' }
+  const roles = rolesFrom(form)
+  if (!EMAIL_RE.test(email)) return { ok: false, message: 'Enter a valid email address.' }
   if (password.length < 10) return { ok: false, message: 'The password must be at least 10 characters.' }
-  return (await addAdmin(email, name || email, password)) ? { ok: true, message: `Admin ${email} added.` } : { ok: false, message: 'That email already has an admin account.' }
+  if (roles.length === 0) return { ok: false, message: 'Choose at least one role.' }
+  if (!(await addUser(email, name || email, password, roles))) return { ok: false, message: 'That email already has an account.' }
+  revalidatePath('/admin/users')
+  return { ok: true, message: `User ${email} added.` }
+}
+
+export async function updateUserAction(_: ActionResult | null, form: FormData): Promise<ActionResult> {
+  const me = await sessionWith('users')
+  if (!me) return NOT_ALLOWED
+  const id = String(form.get('id') ?? '')
+  const roles = rolesFrom(form)
+  const active = form.get('active') === 'on'
+  if (id === me.id && !active) return { ok: false, message: 'You cannot disable your own account.' }
+  const res = await updateUser(id, { name: String(form.get('name') ?? '').trim().slice(0, 80) || undefined, roles, active })
+  if (!res.ok) return res
+  revalidatePath('/admin/users')
+  return { ok: true, message: 'Saved.' }
+}
+
+export async function resetPasswordAction(_: ActionResult | null, form: FormData): Promise<ActionResult> {
+  if (!(await sessionWith('users'))) return NOT_ALLOWED
+  const password = String(form.get('password') ?? '')
+  if (password.length < 10) return { ok: false, message: 'The password must be at least 10 characters.' }
+  const res = await resetPassword(String(form.get('id') ?? ''), password)
+  return res.ok ? { ok: true, message: 'Password reset. The user has been signed out everywhere.' } : res
+}
+
+export async function deleteUserAction(_: ActionResult | null, form: FormData): Promise<ActionResult> {
+  const me = await sessionWith('users')
+  if (!me) return NOT_ALLOWED
+  const id = String(form.get('id') ?? '')
+  if (id === me.id) return { ok: false, message: 'You cannot delete your own account.' }
+  const res = await deleteUser(id)
+  if (!res.ok) return res
+  revalidatePath('/admin/users')
+  return { ok: true, message: 'User deleted.' }
 }
 
 /* --------------------------------- uploads -------------------------------- */
@@ -68,7 +109,7 @@ const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif']
 const MAX_IMAGE = 4 * 1024 * 1024
 
 export async function uploadImageAction(form: FormData): Promise<ActionResult> {
-  await requireAdmin()
+  if (!(await sessionWith('content'))) return NOT_ALLOWED
   const file = form.get('file')
   if (!(file instanceof File) || file.size === 0) return { ok: false, message: 'Choose an image to upload.' }
   if (!IMAGE_TYPES.includes(file.type)) return { ok: false, message: 'Use a JPG, PNG, WebP or AVIF image.' }
@@ -158,8 +199,21 @@ const sanitizers: { [K in keyof CmsDoc]?: (v: unknown) => CmsDoc[K] } = {
     ),
 }
 
+/** Which permission saving each content section needs. */
+const SECTION_PERMISSION: Partial<Record<keyof CmsDoc, Permission>> = {
+  contact: 'content',
+  clients: 'content',
+  testimonials: 'content',
+  stats: 'content',
+  caseStudies: 'content',
+  projects: 'content',
+  photos: 'content',
+  jobs: 'jobs',
+}
+
 export async function saveSectionAction(key: keyof CmsDoc, value: unknown): Promise<ActionResult> {
-  await requireAdmin()
+  const perm = SECTION_PERMISSION[key]
+  if (!perm || !(await sessionWith(perm))) return NOT_ALLOWED
   const sanitize = sanitizers[key]
   if (!sanitize) return { ok: false, message: 'Unknown section.' }
   try {
@@ -173,14 +227,15 @@ export async function saveSectionAction(key: keyof CmsDoc, value: unknown): Prom
 }
 
 export async function resetSectionAction(key: keyof CmsDoc): Promise<ActionResult> {
-  await requireAdmin()
+  const perm = SECTION_PERMISSION[key]
+  if (!perm || !(await sessionWith(perm))) return NOT_ALLOWED
   await resetCmsSection(key)
   refresh()
   return { ok: true, message: 'Reset to the website defaults.' }
 }
 
 export async function setPhotoAction(slot: string, photoUrl: string | null): Promise<ActionResult> {
-  await requireAdmin()
+  if (!(await sessionWith('content'))) return NOT_ALLOWED
   const doc = (await readCmsDoc()) ?? {}
   const photos = { ...(doc.photos ?? {}) }
   if (photoUrl) {
@@ -200,10 +255,10 @@ type Inbox = (typeof INBOXES)[number]
 
 /** Form action for the inbox lists: fields collection, id, op ("status" | "delete") and status. */
 export async function inboxAction(form: FormData) {
-  await requireAdmin()
   const collection = String(form.get('collection')) as Inbox
   const id = String(form.get('id') ?? '')
   if (!INBOXES.includes(collection) || !ObjectId.isValid(id)) return
+  if (!(await sessionWith(collection))) return
   const col = (await getDb()).collection(collection)
   if (form.get('op') === 'delete') {
     await col.deleteOne({ _id: new ObjectId(id) })

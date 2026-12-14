@@ -8,7 +8,7 @@ import { PageHead } from '../PageHead'
 export const metadata: Metadata = { title: 'Job openings' }
 
 export default async function Page() {
-  const { doc, error } = await loadCms()
+  const { doc, error } = await loadCms('jobs')
   return (
     <>
       <PageHead title="Job openings" lead="Roles listed on the Careers page. Applicants choose one of these (or a general application) when they apply." />

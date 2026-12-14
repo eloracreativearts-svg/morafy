@@ -8,7 +8,7 @@ import { PageHead } from '../PageHead'
 export const metadata: Metadata = { title: 'Testimonials' }
 
 export default async function Page() {
-  const { doc, error } = await loadCms()
+  const { doc, error } = await loadCms('content')
   return (
     <>
       <PageHead title="Testimonials" lead="Genuine client quotes only, with the client's approval. The first one is featured on the home page." />

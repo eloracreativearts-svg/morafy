@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { PAGE_PERMISSION, type Permission } from '@/lib/roles'
 import styles from '../admin.module.css'
 
 const groups = [
@@ -26,14 +27,23 @@ const groups = [
       { href: '/admin/applications', label: 'Job applications' },
     ],
   },
-  { label: 'Settings', links: [{ href: '/admin/account', label: 'Account & admins' }] },
+  {
+    label: 'Settings',
+    links: [
+      { href: '/admin/users', label: 'Users & roles' },
+      { href: '/admin/account', label: 'My account' },
+    ],
+  },
 ]
 
-export function AdminNav() {
+export function AdminNav({ permissions }: { permissions: Permission[] }) {
   const path = usePathname()
+  const visible = groups
+    .map((g) => ({ ...g, links: g.links.filter((l) => !PAGE_PERMISSION[l.href] || permissions.includes(PAGE_PERMISSION[l.href])) }))
+    .filter((g) => g.links.length > 0)
   return (
     <nav aria-label="Admin" style={{ display: 'contents' }}>
-      {groups.map((g) => (
+      {visible.map((g) => (
         <div key={g.label} className={styles.navGroup}>
           <span className={styles.navLabel}>{g.label}</span>
           {g.links.map((l) => {

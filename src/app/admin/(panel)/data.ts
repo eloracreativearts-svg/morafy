@@ -1,12 +1,14 @@
 import 'server-only'
 import type { CmsDoc } from '@/content/cms'
 import { readCmsDoc } from '@/lib/server/cms'
-import { requireAdmin } from '@/lib/server/auth'
+import { requireAdmin, requirePermission } from '@/lib/server/auth'
+import type { Permission } from '@/lib/roles'
 
 /** Reads the saved admin content straight from MongoDB (never cached in the admin). */
-export async function loadCms(): Promise<{ doc: CmsDoc; error: string | null }> {
-  // Check the session here too: layouts are not re-run on client navigation.
-  await requireAdmin()
+export async function loadCms(permission?: Permission): Promise<{ doc: CmsDoc; error: string | null }> {
+  // Check the session (and role) here too: layouts are not re-run on client navigation.
+  if (permission) await requirePermission(permission)
+  else await requireAdmin()
   try {
     return { doc: (await readCmsDoc()) ?? {}, error: null }
   } catch (err) {

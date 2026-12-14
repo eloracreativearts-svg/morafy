@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ObjectId } from 'mongodb'
 import { dbConfigured, getDb } from '@/lib/server/db'
-import { requireAdmin } from '@/lib/server/auth'
+import { requirePermission } from '@/lib/server/auth'
 import { inboxAction } from '../actions'
 import styles from '../admin.module.css'
 
@@ -26,8 +26,8 @@ export async function Inbox({
   filter?: string
   render: (row: InboxRow) => { title: string; meta: (string | React.ReactNode)[]; body?: string }
 }) {
-  // Check the session here too: layouts are not re-run on client navigation.
-  await requireAdmin()
+  // Check the session and role here too: layouts are not re-run on client navigation.
+  await requirePermission(collection)
   if (!dbConfigured()) return <p className={styles.notice}>The database is not connected yet, so submissions are only delivered by email or webhook.</p>
   let rows: InboxRow[] = []
   let counts: Record<string, number> = {}

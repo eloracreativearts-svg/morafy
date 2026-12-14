@@ -42,7 +42,7 @@ function describe(key: string): { group: string; name: string } {
 }
 
 export default async function Page() {
-  const { doc, error } = await loadCms()
+  const { doc, error } = await loadCms('content')
   const demo = demoImages as Record<string, { src?: string }>
   const slots: Slot[] = Object.keys(demo).map((key) => ({ key, ...describe(key), uploaded: doc.photos?.[key] ?? '', reference: DEMO ? (demo[key].src ?? '') : '' }))
   return (

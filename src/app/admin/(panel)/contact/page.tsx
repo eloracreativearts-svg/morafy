@@ -8,7 +8,7 @@ import { PageHead } from '../PageHead'
 export const metadata: Metadata = { title: 'Contact details' }
 
 export default async function Page() {
-  const { doc, error } = await loadCms()
+  const { doc, error } = await loadCms('content')
   const initial = doc.contact ?? { phone: contact.phone, whatsapp: contact.whatsapp, email: contact.email, address: contact.address }
   return (
     <>

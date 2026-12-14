@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { can, requireAdmin, type AdminSession } from '@/lib/server/auth'
+import { ROLES } from '@/lib/roles'
 import { getDb } from '@/lib/server/db'
 import { storageConfigured } from '@/lib/storage'
 import { DEMO, loadCms } from './data'
@@ -8,12 +10,12 @@ import styles from '../admin.module.css'
 
 export const metadata: Metadata = { title: 'Dashboard' }
 
-async function counts() {
+async function counts(s: AdminSession) {
   try {
     const db = await getDb()
     const [enq, app] = await Promise.all([
-      db.collection('enquiries').countDocuments({ status: 'new' }),
-      db.collection('applications').countDocuments({ status: 'new' }),
+      can(s, 'enquiries') ? db.collection('enquiries').countDocuments({ status: 'new' }) : 0,
+      can(s, 'applications') ? db.collection('applications').countDocuments({ status: 'new' }) : 0,
     ])
     return { enq, app, ok: true }
   } catch {
@@ -21,8 +23,10 @@ async function counts() {
   }
 }
 
-export default async function Dashboard() {
-  const [{ doc }, c] = await Promise.all([loadCms(), counts()])
+export default async function Dashboard({ searchParams }: { searchParams: Promise<{ denied?: string }> }) {
+  const session = await requireAdmin()
+  const { denied } = await searchParams
+  const [{ doc }, c] = await Promise.all([loadCms(), counts(session)])
   const photos = Object.keys(doc.photos ?? {}).length
   const email = Boolean(process.env.RESEND_API_KEY && (process.env.CONTACT_TO_EMAIL || process.env.CAREERS_TO_EMAIL)) || Boolean(process.env.CONTACT_WEBHOOK_URL)
   const checks = [
@@ -31,7 +35,7 @@ export default async function Dashboard() {
     { label: 'Email / webhook delivery', ok: email, note: email ? 'Enquiries and applications are also emailed' : 'Not set: submissions are only saved here' },
     { label: 'Demo content', ok: !DEMO, warn: DEMO, note: DEMO ? 'On: empty sections show tagged samples' : 'Off' },
   ]
-  const sections: [string, string, boolean][] = [
+  const allSections: [string, string, boolean][] = [
     ['Contact details', '/admin/contact', Boolean(doc.contact)],
     ['Projects', '/admin/projects', Boolean(doc.projects)],
     ['Signature projects', '/admin/case-studies', Boolean(doc.caseStudies)],
@@ -40,52 +44,72 @@ export default async function Dashboard() {
     ['Figures', '/admin/stats', Boolean(doc.stats)],
     ['Job openings', '/admin/jobs', Boolean(doc.jobs)],
   ]
+  const sections = allSections.filter(([, href]) => (href === '/admin/jobs' ? can(session, 'jobs') : can(session, 'content')))
+  const roleNames = session.roles.map((r) => ROLES[r].label).join(', ')
   return (
     <>
       <PageHead title="Dashboard" lead={doc.updatedAt ? `Content last updated ${new Date(doc.updatedAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })}.` : 'Welcome. Start by uploading photos and adding your projects.'} />
+      {denied && (
+        <p className={styles.notice} role="status">
+          Your role does not give access to that page. Ask a super admin if you need it.
+        </p>
+      )}
+      <p className={styles.hint} style={{ marginBottom: '1rem' }}>
+        Signed in as {session.name} · {roleNames}
+      </p>
       <div className={styles.grid} style={{ marginBottom: '1.5rem' }}>
-        <Link href="/admin/enquiries" className={styles.stat}>
-          <div className={styles.statNum}>{c.enq}</div>
-          <div className={styles.statLabel}>New enquiries</div>
-        </Link>
-        <Link href="/admin/applications" className={styles.stat}>
-          <div className={styles.statNum}>{c.app}</div>
-          <div className={styles.statLabel}>New job applications</div>
-        </Link>
-        <Link href="/admin/photos" className={styles.stat}>
-          <div className={styles.statNum}>{photos}</div>
-          <div className={styles.statLabel}>Photos uploaded</div>
-        </Link>
+        {can(session, 'enquiries') && (
+          <Link href="/admin/enquiries" className={styles.stat}>
+            <div className={styles.statNum}>{c.enq}</div>
+            <div className={styles.statLabel}>New enquiries</div>
+          </Link>
+        )}
+        {can(session, 'applications') && (
+          <Link href="/admin/applications" className={styles.stat}>
+            <div className={styles.statNum}>{c.app}</div>
+            <div className={styles.statLabel}>New job applications</div>
+          </Link>
+        )}
+        {can(session, 'content') && (
+          <Link href="/admin/photos" className={styles.stat}>
+            <div className={styles.statNum}>{photos}</div>
+            <div className={styles.statLabel}>Photos uploaded</div>
+          </Link>
+        )}
       </div>
       <div className={styles.grid} style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))' }}>
-        <section className={styles.card}>
-          <h2 className={styles.cardTitle} style={{ marginBottom: '1rem' }}>
-            Setup
-          </h2>
-          <ul className={styles.checks}>
-            {checks.map((k) => (
-              <li key={k.label}>
-                <span className={k.ok ? styles.ok : k.warn ? styles.warn : styles.bad}>{k.ok ? 'OK' : k.warn ? 'Note' : 'Action'}</span>
-                <span>
-                  <strong>{k.label}</strong> · {k.note}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-        <section className={styles.card}>
-          <h2 className={styles.cardTitle} style={{ marginBottom: '1rem' }}>
-            Website content
-          </h2>
-          <ul className={styles.checks}>
-            {sections.map(([label, href, done]) => (
-              <li key={href}>
-                <span className={done ? styles.ok : styles.warn}>{done ? 'Managed' : 'Default'}</span>
-                <Link href={href}>{label}</Link>
-              </li>
-            ))}
-          </ul>
-        </section>
+        {can(session, 'users') && (
+          <section className={styles.card}>
+            <h2 className={styles.cardTitle} style={{ marginBottom: '1rem' }}>
+              Setup
+            </h2>
+            <ul className={styles.checks}>
+              {checks.map((k) => (
+                <li key={k.label}>
+                  <span className={k.ok ? styles.ok : k.warn ? styles.warn : styles.bad}>{k.ok ? 'OK' : k.warn ? 'Note' : 'Action'}</span>
+                  <span>
+                    <strong>{k.label}</strong> · {k.note}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {sections.length > 0 && (
+          <section className={styles.card}>
+            <h2 className={styles.cardTitle} style={{ marginBottom: '1rem' }}>
+              Website content
+            </h2>
+            <ul className={styles.checks}>
+              {sections.map(([label, href, done]) => (
+                <li key={href}>
+                  <span className={done ? styles.ok : styles.warn}>{done ? 'Managed' : 'Default'}</span>
+                  <Link href={href}>{label}</Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
     </>
   )

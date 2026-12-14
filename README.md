@@ -117,12 +117,28 @@ see `.env.example`):
 | --- | --- |
 | `MONGODB_URI` | MongoDB connection string (same server as Elora) |
 | `MONGODB_DB` | Database name, default `morafy` |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | First sign-in creates the admin account; change the password afterwards in Account |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | First sign-in creates the first super admin; change the password afterwards in My account |
 | `ADMIN_JWT_SECRET` | Random string, 32+ characters, signs the admin session |
 | `FTP_HOST`, `FTP_USER`, `FTP_PASSWORD`, `FTP_PORT`, `FTP_SECURE` | FTP storage (same account as Elora) |
 | `FTP_BASE_DIR` | Folder for MORAFY files, default `/morafy` |
 | `FTP_PUBLIC_URL` | Public HTTPS address of that folder (used for image URLs; redeploy after changing it) |
 | `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CAREERS_TO_EMAIL` | Optional: also email enquiries and applications |
+
+### Users and roles
+
+Super admins add users under **Users & roles**. Each user gets one or more roles and can
+use everything those roles allow:
+
+| Role | Access |
+| --- | --- |
+| Super admin | Everything, including users and roles |
+| Content editor | Photos, projects, signature projects, clients, testimonials, figures, contact details |
+| HR / Recruitment | Job openings and job applications |
+| Sales | Project enquiries |
+
+Roles are defined in `src/lib/roles.ts`. Every admin page and action checks the role on
+the server, and changes apply at once. Disabling a user or resetting their password
+signs them out everywhere. There is always at least one active super admin.
 
 Image uploads are limited to 4 MB (Vercel's request limit is 4.5 MB). CVs up to 5 MB go
 through `/api/careers`, and their file names include a random token.

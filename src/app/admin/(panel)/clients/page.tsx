@@ -8,7 +8,7 @@ import { PageHead } from '../PageHead'
 export const metadata: Metadata = { title: 'Clients' }
 
 export default async function Page() {
-  const { doc, error } = await loadCms()
+  const { doc, error } = await loadCms('content')
   const initial = doc.clients ?? trust.clientLogos.map((c) => ({ name: c.name, logo: c.src }))
   return (
     <>
