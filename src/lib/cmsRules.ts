@@ -42,7 +42,7 @@ export const SECTION_RULES = {
   },
   stats: {
     item: 'Figure',
-    fields: { value: { label: 'Value', required: true, max: 20 }, label: { label: 'Label', required: true, max: 60 } },
+    fields: { value: { label: 'Value', max: 20 }, label: { label: 'Label', required: true, max: 60 } },
   },
   caseStudies: {
     item: 'Signature project',
