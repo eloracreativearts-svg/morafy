@@ -416,6 +416,15 @@ export function ListEditor({
   const [page, setPage] = useState(1)
   const toast = useToasts()
   const router = useRouter()
+  // Dashboard quick actions link here with ?new=1 to open the add form straight away.
+  useEffect(() => {
+    const url = new URL(window.location.href)
+    if (url.searchParams.get('new') !== '1') return
+    url.searchParams.delete('new')
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash)
+    if (initial.length < max) setEditing({ index: null, row: blank(fields) })
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, on arrival
+  }, [])
   const imageKey = fields.find((f) => f.type === 'image')?.key
   const label = itemLabel.toLowerCase()
   const PAGE = 10

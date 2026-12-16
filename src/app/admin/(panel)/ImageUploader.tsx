@@ -138,17 +138,17 @@ export function ImageUploader({
         )}
         {shown && !busy && (
           <div className={styles.upHover}>
-            {isFallback && <span className={styles.upTag}>Sample</span>}
-            <button type="button" id={id} className={styles.upChip} onClick={() => input.current?.click()} aria-label={`${isFallback ? 'Upload' : 'Replace'} ${label}`}>
-              {isFallback ? 'Upload' : 'Replace'}
+            <button type="button" id={id} className={styles.upChip} onClick={() => input.current?.click()} aria-label={`${isFallback ? 'Upload' : 'Replace'} ${label}`} title={isFallback ? 'Upload' : 'Replace'}>
+              {compact ? (isFallback ? '⤒' : '↻') : isFallback ? 'Upload' : 'Replace'}
             </button>
             {!isFallback && (
-              <button type="button" className={styles.upChip} onClick={() => setAskRemove(true)} aria-label={`Remove ${label}`}>
-                Remove
+              <button type="button" className={styles.upChip} onClick={() => setAskRemove(true)} aria-label={`Remove ${label}`} title="Remove">
+                {compact ? '×' : 'Remove'}
               </button>
             )}
           </div>
         )}
+        {isFallback && !busy && <span className={styles.upTag}>Sample</span>}
         {busy && (
           <div className={styles.upBusy} aria-hidden="true">
             <span className={styles.spinner} />

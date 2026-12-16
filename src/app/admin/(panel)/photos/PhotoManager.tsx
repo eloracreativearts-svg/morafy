@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { setPhotoAction } from '../../actions'
 import { ImageUploader } from '../ImageUploader'
 import styles from '../../admin.module.css'
@@ -51,7 +51,12 @@ export function PhotoManager({ slots }: { slots: Slot[] }) {
   const [urls, setUrls] = useState<Record<string, string>>(() => Object.fromEntries(slots.map((s) => [s.key, s.uploaded])))
   const [query, setQuery] = useState('')
   const [group, setGroup] = useState('')
-  const [status, setStatus] = useState<'' | Status>('')
+  const [status, setStatus] = useState<'' | 'missing' | Status>('')
+  // The dashboard links here with ?status=empty to list the photos still needed.
+  useEffect(() => {
+    const st = new URL(window.location.href).searchParams.get('status')
+    if (st === 'missing' || st === 'empty' || st === 'reference' || st === 'uploaded') setStatus(st)
+  }, [])
   const [size, setSize] = useState(10)
   const [page, setPage] = useState(1)
   const tableRef = useRef<HTMLDivElement>(null)
@@ -62,7 +67,7 @@ export function PhotoManager({ slots }: { slots: Slot[] }) {
     return slots.filter(
       (s) =>
         (!group || s.group === group) &&
-        (!status || statusOf(urls[s.key], s) === status) &&
+        (!status || (status === 'missing' ? statusOf(urls[s.key], s) !== 'uploaded' : statusOf(urls[s.key], s) === status)) &&
         (!q || s.name.toLowerCase().includes(q) || s.key.includes(q) || s.group.toLowerCase().includes(q)),
     )
   }, [slots, query, group, status, urls])
@@ -97,8 +102,9 @@ export function PhotoManager({ slots }: { slots: Slot[] }) {
         </label>
         <label>
           <span className={styles.srOnly}>Status</span>
-          <select className={styles.select} value={status} onChange={(e) => resetTo1(setStatus)(e.target.value as '' | Status)}>
+          <select className={styles.select} value={status} onChange={(e) => resetTo1(setStatus)(e.target.value as '' | 'missing' | Status)}>
             <option value="">All statuses</option>
+            <option value="missing">Not uploaded yet</option>
             {(Object.keys(STATUS_LABEL) as Status[]).map((k) => (
               <option key={k} value={k}>
                 {STATUS_LABEL[k]}
