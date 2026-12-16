@@ -19,9 +19,11 @@ export default async function Page() {
         titleKey="label"
         max={6}
         customized={Boolean(doc.stats)}
+        publicHref="/"
+        summaryKeys={['value']}
         initial={doc.stats ?? trust.stats.map((s) => ({ label: s.label, value: s.value ?? '' }))}
         fields={[
-          { key: 'value', label: 'Value', placeholder: '500+' },
+          { key: 'value', label: 'Value', placeholder: '500+', hint: 'Starts with a number. Leave empty to show “to be confirmed”.' },
           { key: 'label', label: 'Label', placeholder: 'Projects delivered' },
         ]}
       />

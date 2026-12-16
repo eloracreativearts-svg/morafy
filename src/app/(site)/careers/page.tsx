@@ -61,6 +61,7 @@ export default async function CareersPage() {
                           <span>{j.location}</span>
                           <span>{j.type}</span>
                           <span>{j.experience}</span>
+                          {j.closes && <span>Apply by {new Date(`${j.closes}T00:00:00+05:30`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })}</span>}
                         </span>
                         <span className={styles.toggle} aria-hidden="true" />
                       </summary>

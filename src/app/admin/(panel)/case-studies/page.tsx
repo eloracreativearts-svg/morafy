@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { caseStudies, portfolioCategories } from '@/content/site'
 import { ListEditor } from '../Editor'
-import { loadCms } from '../data'
+import { DEMO, loadCms } from '../data'
 import { Notices } from '../Notices'
 import { PageHead } from '../PageHead'
 
@@ -22,15 +22,18 @@ export default async function Page() {
         titleKey="title"
         max={6}
         customized={Boolean(doc.caseStudies)}
+        sample={DEMO}
+        publicHref="/our-work"
+        summaryKeys={['category', 'location']}
         initial={initial}
         fields={[
-          { key: 'title', label: 'Title' },
-          { key: 'location', label: 'Location' },
-          { key: 'category', label: 'Category', type: 'select', options: portfolioCategories },
-          { key: 'brief', label: 'The brief', type: 'textarea' },
-          { key: 'materials', label: 'Materials and process', type: 'textarea' },
-          { key: 'outcome', label: 'Outcome', type: 'textarea' },
-          { key: 'photo', label: 'Photo', type: 'image' },
+          { key: 'title', label: 'Title', group: 'Project', wide: true },
+          { key: 'location', label: 'Location', group: 'Project', placeholder: 'Jaipur, Rajasthan' },
+          { key: 'category', label: 'Category', type: 'select', options: portfolioCategories, group: 'Project' },
+          { key: 'brief', label: 'The brief', type: 'textarea', group: 'The story', hint: 'What the client needed.' },
+          { key: 'materials', label: 'Materials and process', type: 'textarea', group: 'The story', hint: 'How MORAFY made it: materials, machines, finishing.' },
+          { key: 'outcome', label: 'Outcome', type: 'textarea', group: 'The story', hint: 'The result for the client. Only facts the client has confirmed.' },
+          { key: 'photo', label: 'Photo', type: 'image', group: 'Photo' },
         ]}
       />
     </>

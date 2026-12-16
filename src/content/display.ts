@@ -11,6 +11,8 @@ export const DEMO = process.env.NEXT_PUBLIC_DEMO_IMAGES === 'true'
 
 export const contact = {
   ...site.contact,
+  city: site.company.location.city as string,
+  pin: site.company.location.postalCode as string,
   phone: site.contact.phone ?? (DEMO ? sample.sampleContact.phone : null),
   whatsapp: site.contact.whatsapp ?? (DEMO ? sample.sampleContact.whatsapp : null),
   email: site.contact.email ?? (DEMO ? sample.sampleContact.email : null),

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { portfolio, portfolioCategories } from '@/content/site'
 import { ListEditor } from '../Editor'
-import { loadCms } from '../data'
+import { DEMO, loadCms } from '../data'
 import { Notices } from '../Notices'
 import { PageHead } from '../PageHead'
 
@@ -20,14 +20,17 @@ export default async function Page() {
         itemLabel="Project"
         titleKey="title"
         customized={Boolean(doc.projects)}
+        sample={DEMO}
+        publicHref="/our-work"
+        summaryKeys={['category', 'location']}
         initial={initial}
         fields={[
-          { key: 'title', label: 'Project title' },
-          { key: 'location', label: 'Location', placeholder: 'Jodhpur, Rajasthan' },
-          { key: 'category', label: 'Category', type: 'select', options: portfolioCategories },
-          { key: 'layout', label: 'Tile shape', type: 'select', options: ['square', 'tall', 'wide'] },
-          { key: 'brief', label: 'Short description (also used as the photo’s alt text)', type: 'textarea' },
-          { key: 'photo', label: 'Photo', type: 'image' },
+          { key: 'title', label: 'Project title', group: 'Project', wide: true, placeholder: 'Illuminated fascia for a retail flagship' },
+          { key: 'location', label: 'Location', group: 'Project', placeholder: 'Jodhpur, Rajasthan' },
+          { key: 'category', label: 'Category', type: 'select', options: portfolioCategories, group: 'Project', hint: 'Used by the filter on Our Work.' },
+          { key: 'layout', label: 'Tile shape', type: 'select', options: ['square', 'tall', 'wide'], group: 'Gallery tile', hint: 'Shape of the photo tile in the gallery.' },
+          { key: 'brief', label: 'Short description', type: 'textarea', group: 'Gallery tile', hint: 'One or two sentences. Also read aloud to screen-reader users as the photo’s description.' },
+          { key: 'photo', label: 'Photo', type: 'image', group: 'Gallery tile' },
         ]}
       />
     </>

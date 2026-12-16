@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { trust } from '@/content/site'
 import { ListEditor } from '../Editor'
-import { loadCms } from '../data'
+import { DEMO, loadCms } from '../data'
 import { Notices } from '../Notices'
 import { PageHead } from '../PageHead'
 
@@ -19,11 +19,14 @@ export default async function Page() {
         titleKey="name"
         max={12}
         customized={Boolean(doc.testimonials)}
+        sample={DEMO}
+        publicHref="/"
+        summaryKeys={['role', 'quote']}
         initial={doc.testimonials ?? trust.testimonials}
         fields={[
-          { key: 'quote', label: 'Quote', type: 'textarea' },
-          { key: 'name', label: 'Name' },
-          { key: 'role', label: 'Role and company' },
+          { key: 'quote', label: 'Quote', type: 'textarea', hint: 'The client’s own words, approved by them. No quotation marks needed.' },
+          { key: 'name', label: 'Name', placeholder: 'Full name' },
+          { key: 'role', label: 'Role and company', placeholder: 'Marketing Head, Company' },
         ]}
       />
     </>

@@ -54,7 +54,7 @@ export async function Footer() {
             <address className={styles.address}>
               {contact.address ? <span>{contact.address}</span> : null}
               <span>
-                {company.location.city}, {company.location.region} {company.location.postalCode}, {company.location.country}
+                {contact.city}, {company.location.region} {contact.pin}, {company.location.country}
               </span>
               {contact.phone ? (
                 <a href={`tel:${contact.phone.replace(/\s+/g, '')}`} className={styles.fLink}>

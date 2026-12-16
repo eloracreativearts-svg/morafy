@@ -7,8 +7,15 @@
 export type FieldRule = {
   label: string
   required?: boolean
+  /** Minimum length once something is typed (empty is handled by `required`). */
+  min?: number
   max: number
-  format?: 'email' | 'phone' | 'url'
+  /**
+   * email · phone (Indian: 10 digits, optional +91 or 0) · pin (6 digits) ·
+   * url (uploaded file: https:// or a site path) · link (http:// or https://) ·
+   * number (starts with a number, e.g. 500+) · futureDate (YYYY-MM-DD, today or later)
+   */
+  format?: 'email' | 'phone' | 'pin' | 'url' | 'link' | 'number' | 'futureDate'
   /** Text with one entry per line: `max` applies to each line, `maxLines` to the count. */
   maxLines?: number
 }
@@ -16,63 +23,74 @@ export type FieldRule = {
 export type SectionRules = { item: string; fields: Record<string, FieldRule> }
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
-export const PHONE_RE = /^\+?[\d\s()-]{7,20}$/
+/** +91 98765 43210 · 9876543210 · 0291 2345678 (spaces and dashes are ignored). */
+export const PHONE_RE = /^(?:\+91|0)?\d{10}$/
+export const PIN_RE = /^[1-9]\d{5}$/
+
+/** Today's date in India as YYYY-MM-DD, so browser and server agree. */
+export const todayIST = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date())
 
 export const SECTION_RULES = {
   contact: {
     item: 'Contact details',
     fields: {
-      phone: { label: 'Phone', max: 40, format: 'phone' },
-      whatsapp: { label: 'WhatsApp number', max: 40, format: 'phone' },
+      address: { label: 'Address line 1', min: 5, max: 200 },
+      address2: { label: 'Address line 2', max: 150 },
+      city: { label: 'City', min: 2, max: 60 },
+      pin: { label: 'PIN code', max: 6, format: 'pin' },
+      phone: { label: 'Phone', max: 20, format: 'phone' },
+      whatsapp: { label: 'WhatsApp number', max: 20, format: 'phone' },
       email: { label: 'Email', max: 200, format: 'email' },
-      address: { label: 'Street address', max: 300 },
+      mapUrl: { label: 'Map link', max: 500, format: 'link' },
+      hours: { label: 'Opening hours', max: 120 },
     },
   },
   clients: {
     item: 'Client',
-    fields: { name: { label: 'Client name', required: true, max: 80 }, logo: { label: 'Logo', max: 1000, format: 'url' } },
+    fields: { name: { label: 'Client name', required: true, min: 2, max: 80 }, logo: { label: 'Logo', max: 1000, format: 'url' } },
   },
   testimonials: {
     item: 'Testimonial',
     fields: {
-      quote: { label: 'Quote', required: true, max: 600 },
-      name: { label: 'Name', required: true, max: 80 },
+      quote: { label: 'Quote', required: true, min: 20, max: 600 },
+      name: { label: 'Name', required: true, min: 2, max: 80 },
       role: { label: 'Role and company', max: 120 },
     },
   },
   stats: {
     item: 'Figure',
-    fields: { value: { label: 'Value', max: 20 }, label: { label: 'Label', required: true, max: 60 } },
+    fields: { value: { label: 'Value', max: 20, format: 'number' }, label: { label: 'Label', required: true, min: 2, max: 60 } },
   },
   caseStudies: {
     item: 'Signature project',
     fields: {
-      title: { label: 'Title', max: 120 },
-      location: { label: 'Location', max: 120 },
-      brief: { label: 'The brief', max: 600 },
-      materials: { label: 'Materials and process', max: 600 },
-      outcome: { label: 'Outcome', max: 600 },
+      title: { label: 'Title', min: 3, max: 120 },
+      location: { label: 'Location', min: 2, max: 120 },
+      brief: { label: 'The brief', min: 20, max: 600 },
+      materials: { label: 'Materials and process', min: 20, max: 600 },
+      outcome: { label: 'Outcome', min: 20, max: 600 },
       photo: { label: 'Photo', max: 1000, format: 'url' },
     },
   },
   projects: {
     item: 'Project',
     fields: {
-      title: { label: 'Project title', max: 120 },
-      location: { label: 'Location', max: 120 },
-      brief: { label: 'Short description', max: 300 },
+      title: { label: 'Project title', min: 3, max: 120 },
+      location: { label: 'Location', min: 2, max: 120 },
+      brief: { label: 'Short description', min: 10, max: 300 },
       photo: { label: 'Photo', max: 1000, format: 'url' },
     },
   },
   jobs: {
     item: 'Job',
     fields: {
-      title: { label: 'Job title', required: true, max: 120 },
+      title: { label: 'Job title', required: true, min: 3, max: 120 },
       department: { label: 'Department', max: 80 },
-      location: { label: 'Location', max: 120 },
-      type: { label: 'Type', max: 60 },
+      location: { label: 'Location', required: true, min: 2, max: 120 },
+      type: { label: 'Type', required: true, min: 2, max: 60 },
       experience: { label: 'Experience', max: 60 },
-      summary: { label: 'About the role', required: true, max: 1000 },
+      closes: { label: 'Closing date', max: 10, format: 'futureDate' },
+      summary: { label: 'About the role', required: true, min: 30, max: 1000 },
       responsibilities: { label: 'Responsibilities', max: 200, maxLines: 12 },
     },
   },
@@ -93,11 +111,39 @@ export function fieldError(rule: FieldRule, raw: unknown): string | null {
     return null
   }
   if (v.length > rule.max) return `${rule.label} can be at most ${rule.max} characters (now ${v.length}).`
-  if (rule.format === 'email' && !EMAIL_RE.test(v)) return `${rule.label} must be a valid email address, e.g. name@morafy.in.`
-  if (rule.format === 'phone' && (!PHONE_RE.test(v) || v.replace(/\D/g, '').length < 7))
-    return `${rule.label} must be a valid phone number, e.g. +91 97993 33000.`
-  if (rule.format === 'url' && !/^https:\/\//.test(v) && !v.startsWith('/')) return `${rule.label} must be an https:// address.`
+  if (rule.min && v.length < rule.min) return `${rule.label} needs at least ${rule.min} characters.`
+  switch (rule.format) {
+    case 'email':
+      return EMAIL_RE.test(v) ? null : `${rule.label} must be a valid email address, e.g. name@morafy.in.`
+    case 'phone':
+      return PHONE_RE.test(v.replace(/[\s()-]/g, '')) ? null : `${rule.label} must be a 10-digit Indian number, e.g. +91 97993 33000.`
+    case 'pin':
+      return PIN_RE.test(v) ? null : `${rule.label} must be 6 digits, e.g. 342013.`
+    case 'url':
+      return /^https:\/\/\S+$/.test(v) || v.startsWith('/') ? null : `${rule.label} must be an https:// address.`
+    case 'link':
+      return /^https?:\/\/[^\s/]+\.[^\s]+$/.test(v) ? null : `${rule.label} must be a web address starting with http:// or https://.`
+    case 'number':
+      return /^\d/.test(v) ? null : `${rule.label} must start with a number, e.g. 500+ or 12.`
+    case 'futureDate':
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || Number.isNaN(Date.parse(v))) return `${rule.label} must be a date.`
+      if (v < todayIST()) return `${rule.label} can't be in the past.`
+      if (v > `${Number(todayIST().slice(0, 4)) + 2}-12-31`) return `${rule.label} must be within the next two years.`
+      return null
+  }
   return null
+}
+
+/** Errors for one item of a list section (or the single contact object), keyed by field. */
+export function itemErrors(section: RuledSection, row: unknown): Record<string, string> {
+  const rules = SECTION_RULES[section] as SectionRules
+  const o = row && typeof row === 'object' ? (row as Record<string, unknown>) : {}
+  const out: Record<string, string> = {}
+  for (const [key, rule] of Object.entries(rules.fields)) {
+    const m = fieldError(rule, o[key])
+    if (m) out[key] = m
+  }
+  return out
 }
 
 export type SectionError = { index: number | null; key: string; message: string }

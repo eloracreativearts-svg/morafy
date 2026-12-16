@@ -454,6 +454,8 @@ export type Job = {
   experience: string
   summary: string
   responsibilities: string[]
+  /** Last day to apply (YYYY-MM-DD). The role is hidden on the site after this date. */
+  closes?: string
 }
 
 export const jobs: Job[] = []

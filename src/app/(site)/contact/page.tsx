@@ -51,7 +51,15 @@ export default async function ContactPage() {
                         <br />
                       </>
                     )}
-                    {company.location.city}, {company.location.region} {company.location.postalCode}, {company.location.country}
+                    {contact.city}, {company.location.region} {contact.pin}, {company.location.country}
+                    {contact.mapUrl && (
+                      <>
+                        <br />
+                        <a href={contact.mapUrl} target="_blank" rel="noopener noreferrer">
+                          Open in Maps
+                        </a>
+                      </>
+                    )}
                   </dd>
                 </div>
                 <div>

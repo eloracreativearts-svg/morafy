@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { trust } from '@/content/site'
 import { ListEditor } from '../Editor'
-import { loadCms } from '../data'
+import { DEMO, loadCms } from '../data'
 import { Notices } from '../Notices'
 import { PageHead } from '../PageHead'
 
@@ -19,10 +19,12 @@ export default async function Page() {
         itemLabel="Client"
         titleKey="name"
         customized={Boolean(doc.clients)}
+        sample={DEMO}
+        publicHref="/"
         initial={initial}
         fields={[
-          { key: 'name', label: 'Client name' },
-          { key: 'logo', label: 'Logo (optional)', type: 'image' },
+          { key: 'name', label: 'Client name', wide: true, placeholder: 'Company name as the client writes it' },
+          { key: 'logo', label: 'Logo (optional)', type: 'image', hint: 'Only with the client’s permission. A transparent PNG works best.' },
         ]}
       />
     </>

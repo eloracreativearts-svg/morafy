@@ -179,7 +179,17 @@ const layout = (v: unknown) => (['tall', 'wide', 'square'].includes(String(v)) ?
 const sanitizers: { [K in keyof CmsDoc]?: (v: unknown) => CmsDoc[K] } = {
   contact: (v) => {
     const o = (v ?? {}) as Record<string, unknown>
-    return { phone: s(o.phone, 40), whatsapp: s(o.whatsapp, 40), email: s(o.email, 200), address: s(o.address, 300) }
+    return {
+      phone: s(o.phone, 40),
+      whatsapp: s(o.whatsapp, 40),
+      email: s(o.email, 200),
+      address: s(o.address, 300),
+      address2: s(o.address2, 150),
+      city: s(o.city, 60),
+      pin: s(o.pin, 6),
+      hours: s(o.hours, 120),
+      mapUrl: /^https?:\/\//.test(s(o.mapUrl, 500)) ? s(o.mapUrl, 500) : '',
+    }
   },
   clients: (v) => list(v, (x) => (s(x.name) ? { name: s(x.name, 80), logo: url(x.logo) || undefined } : null)),
   testimonials: (v) => list(v, (x) => (s(x.quote) ? { quote: s(x.quote, 600), name: s(x.name, 80), role: s(x.role, 120) } : null), 12),
@@ -220,6 +230,7 @@ const sanitizers: { [K in keyof CmsDoc]?: (v: unknown) => CmsDoc[K] } = {
               type: s(x.type, 60),
               experience: s(x.experience, 60),
               summary: s(x.summary, 1000),
+              ...(/^\d{4}-\d{2}-\d{2}$/.test(s(x.closes, 10)) ? { closes: s(x.closes, 10) } : {}),
               responsibilities: (Array.isArray(x.responsibilities) ? x.responsibilities : String(x.responsibilities ?? '').split('\n'))
                 .map((r) => s(r, 200))
                 .filter(Boolean)

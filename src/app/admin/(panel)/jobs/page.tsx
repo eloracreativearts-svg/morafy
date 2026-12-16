@@ -19,15 +19,18 @@ export default async function Page() {
         titleKey="title"
         max={30}
         customized={Boolean(doc.jobs)}
+        publicHref="/careers"
+        summaryKeys={['department', 'location', 'type', 'closes']}
         initial={doc.jobs ?? jobs}
         fields={[
-          { key: 'title', label: 'Job title' },
-          { key: 'department', label: 'Department', placeholder: 'Production' },
-          { key: 'location', label: 'Location', placeholder: 'Jodhpur (on-site)' },
-          { key: 'type', label: 'Type', placeholder: 'Full-time' },
-          { key: 'experience', label: 'Experience', placeholder: '2+ years' },
-          { key: 'summary', label: 'About the role', type: 'textarea' },
-          { key: 'responsibilities', label: 'Responsibilities', type: 'lines', hint: 'One per line.' },
+          { key: 'title', label: 'Job title', group: 'The role', wide: true, placeholder: 'CNC Router Operator' },
+          { key: 'department', label: 'Department', placeholder: 'Production', group: 'The role' },
+          { key: 'location', label: 'Location', placeholder: 'Jodhpur (on-site)', group: 'The role' },
+          { key: 'type', label: 'Type', placeholder: 'Full-time', group: 'The role', hint: 'Full-time, Part-time, Contract or Internship.' },
+          { key: 'experience', label: 'Experience', placeholder: '2+ years', group: 'The role' },
+          { key: 'closes', label: 'Closing date', type: 'date', group: 'The role', hint: 'Optional. The role is hidden from Careers after this day.' },
+          { key: 'summary', label: 'About the role', type: 'textarea', group: 'Description', hint: 'Two or three sentences on what the person will do.' },
+          { key: 'responsibilities', label: 'Responsibilities', type: 'lines', group: 'Description', hint: 'One per line, up to 12.' },
         ]}
       />
     </>
