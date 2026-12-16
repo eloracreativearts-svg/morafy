@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useId, useRef, useState, type DragEvent } from 'react'
+import { useCallback, useEffect, useId, useRef, useState, type DragEvent } from 'react'
 import { IMAGE_ACCEPT, imageFileError } from '@/lib/imageRules'
 import { Thumb } from './Thumb'
 import styles from '../admin.module.css'
@@ -54,6 +54,8 @@ export function ImageUploader({
   const input = useRef<HTMLInputElement>(null)
   const [preview, setPreview] = useState<string | null>(null)
   const [status, setStatus] = useState<Status>({ kind: 'idle' })
+  const [size, setSize] = useState('')
+  const showSize = useCallback((w: number, h: number) => setSize(w && h ? `${w} × ${h} px` : ''), [])
   const [over, setOver] = useState(false)
   const [viewing, setViewing] = useState(false)
   const [askRemove, setAskRemove] = useState(false)
@@ -128,7 +130,7 @@ export function ImageUploader({
             aria-label={`View ${isFallback ? 'sample ' : ''}${label} full size`}
             disabled={busy}
           >
-            <Thumb src={shown} alt="" className={styles.upThumb} />
+            <Thumb src={shown} alt="" className={styles.upThumb} onSize={showSize} />
           </button>
         ) : (
           <button type="button" id={id} className={styles.upEmpty} onClick={() => input.current?.click()} disabled={busy} aria-describedby={statusId}>
@@ -194,6 +196,7 @@ export function ImageUploader({
           e.target.value = ''
         }}
       />
+      {!compact && shown && size && !busy && <span className={styles.upSize}>{isFallback ? `Sample · ${size}` : size}</span>}
       <span
         id={statusId}
         className={status.kind === 'error' ? styles.upErr : status.kind === 'done' ? styles.upOk : styles.hint}
