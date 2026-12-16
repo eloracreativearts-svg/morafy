@@ -3,6 +3,7 @@
 import { useActionState, useState, type FormEvent } from 'react'
 import { ROLE_KEYS, ROLES, type Role } from '@/lib/roles'
 import { addUserAction, deleteUserAction, resetPasswordAction, updateUserAction, type ActionResult } from '../../actions'
+import { PasswordInput } from '../../PasswordInput'
 import styles from '../../admin.module.css'
 
 type UserRow = { id: string; email: string; name: string; roles: Role[]; active: boolean; createdAt: string | null; lastLoginAt: string | null }
@@ -100,7 +101,7 @@ function UserCard({ user, isMe }: { user: UserRow; isMe: boolean }) {
           <input type="hidden" name="id" value={user.id} />
           <label className={styles.field}>
             <span className={styles.label}>New password (10–72 characters)</span>
-            <input className={styles.input} type="password" name="password" autoComplete="new-password" minLength={10} maxLength={72} required />
+            <PasswordInput name="password" autoComplete="new-password" minLength={10} maxLength={72} required />
           </label>
           <button className={styles.btnSmall} disabled={resetting}>
             {resetting ? 'Resetting…' : 'Reset password'}
@@ -150,7 +151,7 @@ export function UsersManager({ users, meId }: { users: UserRow[]; meId: string }
             <span className={styles.label}>
               Temporary password<span className={styles.req}> *</span>
             </span>
-            <input className={styles.input} type="password" name="password" autoComplete="new-password" minLength={10} maxLength={72} required aria-describedby="new-pw-rule" />
+            <PasswordInput name="password" autoComplete="new-password" minLength={10} maxLength={72} required aria-describedby="new-pw-rule" />
             <span id="new-pw-rule" className={styles.hint}>
               10 to 72 characters.
             </span>

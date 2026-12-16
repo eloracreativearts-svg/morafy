@@ -2,6 +2,7 @@
 
 import { useActionState } from 'react'
 import { changePasswordAction } from '../../actions'
+import { PasswordInput } from '../../PasswordInput'
 import styles from '../../admin.module.css'
 
 function Msg({ state }: { state: { ok: boolean; message?: string } | null }) {
@@ -24,11 +25,11 @@ export function AccountForms() {
         <div className={styles.fields}>
           <label className={styles.field}>
             <span className={styles.label}>Current password</span>
-            <input className={styles.input} type="password" name="current" autoComplete="current-password" required maxLength={200} />
+            <PasswordInput name="current" autoComplete="current-password" required maxLength={200} />
           </label>
           <label className={styles.field}>
             <span className={styles.label}>New password</span>
-            <input className={styles.input} type="password" name="next" autoComplete="new-password" minLength={10} maxLength={72} required aria-describedby="pw-rule" />
+            <PasswordInput name="next" autoComplete="new-password" minLength={10} maxLength={72} required aria-describedby="pw-rule" />
             <span id="pw-rule" className={styles.hint}>
               10 to 72 characters, different from your current one.
             </span>

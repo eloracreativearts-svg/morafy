@@ -806,3 +806,54 @@
   border-top: 3px solid var(--c-burgundy-royal);
   box-shadow: 0 20px 60px rgba(42, 11, 23, 0.08);
 }
+
+/* ------------------------------ password field ------------------------------ */
+.pwWrap {
+  position: relative;
+  display: block;
+}
+.pwInput {
+  padding-right: 2.9rem !important;
+}
+.pwToggle {
+  position: absolute;
+  top: 50%;
+  right: 0.35rem;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--c-text-muted);
+  cursor: pointer;
+}
+.pwToggle:hover,
+.pwToggle[aria-pressed='true'] {
+  color: var(--c-burgundy-royal);
+}
+.pwToggle:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 1px;
+}
+.capsWarn {
+  font-size: 12px;
+  font-weight: 600;
+  color: #7a5410;
+}
+.loginAlert {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border-left: 3px solid #b4414f;
+  background: #f9e1e4;
+  color: #7d1130;
+  font-size: 13px;
+  font-weight: 600;
+}
+.loginCard .fieldInvalid .input {
+  border-color: #b4414f;
+  background: #fff8f8;
+}
