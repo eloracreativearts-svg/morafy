@@ -24,7 +24,7 @@ export default async function Page() {
         initial={initial}
         fields={[
           { key: 'name', label: 'Client name', wide: true, placeholder: 'Company name as the client writes it' },
-          { key: 'logo', label: 'Logo (optional)', type: 'image', hint: 'Only with the client’s permission.' },
+          { key: 'logo', label: 'Logo', type: 'image', hint: 'Only with the client’s permission.' },
         ]}
       />
     </>

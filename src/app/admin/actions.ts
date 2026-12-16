@@ -237,7 +237,14 @@ export async function saveSectionAction(key: keyof CmsDoc, value: unknown): Prom
   if (!sanitize) return { ok: false, message: 'Unknown section.' }
   // Reject instead of silently dropping items that break the rules (e.g. a job with no title).
   if (hasRules(key)) {
-    const errors = validateSection(key, value)
+    let saved: unknown[] | undefined
+    try {
+      const cur = (await readCmsDoc())?.[key]
+      saved = Array.isArray(cur) ? cur : undefined
+    } catch {
+      saved = undefined
+    }
+    const errors = validateSection(key, value, saved)
     if (errors.length) return { ok: false, message: describeErrors(key, errors) }
     if (Array.isArray(value) && value.length > (key === 'stats' || key === 'caseStudies' ? 6 : key === 'testimonials' ? 12 : key === 'jobs' ? 30 : 60))
       return { ok: false, message: 'Not saved: too many items in this section.' }

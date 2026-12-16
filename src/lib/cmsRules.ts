@@ -34,13 +34,13 @@ export const SECTION_RULES = {
   contact: {
     item: 'Contact details',
     fields: {
-      address: { label: 'Address line 1', min: 5, max: 200 },
+      address: { label: 'Address line 1', required: true, min: 5, max: 200 },
       address2: { label: 'Address line 2', max: 150 },
-      city: { label: 'City', min: 2, max: 60 },
-      pin: { label: 'PIN code', max: 6, format: 'pin' },
-      phone: { label: 'Phone', max: 20, format: 'phone' },
+      city: { label: 'City', required: true, min: 2, max: 60 },
+      pin: { label: 'PIN code', required: true, max: 6, format: 'pin' },
+      phone: { label: 'Phone', required: true, max: 20, format: 'phone' },
       whatsapp: { label: 'WhatsApp number', max: 20, format: 'phone' },
-      email: { label: 'Email', max: 200, format: 'email' },
+      email: { label: 'Email', required: true, max: 200, format: 'email' },
       mapUrl: { label: 'Map link', max: 500, format: 'link' },
       hours: { label: 'Opening hours', max: 120 },
     },
@@ -64,21 +64,23 @@ export const SECTION_RULES = {
   caseStudies: {
     item: 'Signature project',
     fields: {
-      title: { label: 'Title', min: 3, max: 120 },
-      location: { label: 'Location', min: 2, max: 120 },
-      brief: { label: 'The brief', min: 20, max: 600 },
+      title: { label: 'Title', required: true, min: 3, max: 120 },
+      location: { label: 'Location', required: true, min: 2, max: 120 },
+      category: { label: 'Category', required: true, max: 80 },
+      brief: { label: 'The brief', required: true, min: 20, max: 600 },
       materials: { label: 'Materials and process', min: 20, max: 600 },
       outcome: { label: 'Outcome', min: 20, max: 600 },
-      photo: { label: 'Photo', max: 1000, format: 'url' },
+      photo: { label: 'Photo', required: true, max: 1000, format: 'url' },
     },
   },
   projects: {
     item: 'Project',
     fields: {
-      title: { label: 'Project title', min: 3, max: 120 },
-      location: { label: 'Location', min: 2, max: 120 },
+      title: { label: 'Project title', required: true, min: 3, max: 120 },
+      location: { label: 'Location', required: true, min: 2, max: 120 },
+      category: { label: 'Category', required: true, max: 80 },
       brief: { label: 'Short description', min: 10, max: 300 },
-      photo: { label: 'Photo', max: 1000, format: 'url' },
+      photo: { label: 'Photo', required: true, max: 1000, format: 'url' },
     },
   },
   jobs: {
@@ -149,7 +151,11 @@ export function itemErrors(section: RuledSection, row: unknown): Record<string, 
 export type SectionError = { index: number | null; key: string; message: string }
 
 /** Every error in a section's value; `index` is the item's position (null for single objects). */
-export function validateSection(section: RuledSection, value: unknown): SectionError[] {
+const stableKey = (row: unknown) =>
+  JSON.stringify(row && typeof row === 'object' ? Object.fromEntries(Object.entries(row as Record<string, unknown>).filter(([, v]) => v !== '' && v != null).sort(([a], [b]) => a.localeCompare(b))) : row)
+
+/** `unchanged`: the items already saved; identical items are not re-checked. */
+export function validateSection(section: RuledSection, value: unknown, unchanged?: unknown[]): SectionError[] {
   const rules = SECTION_RULES[section] as SectionRules
   const check = (row: unknown, index: number | null): SectionError[] => {
     const o = row && typeof row === 'object' ? (row as Record<string, unknown>) : {}
@@ -160,7 +166,9 @@ export function validateSection(section: RuledSection, value: unknown): SectionE
   }
   if (section === 'contact') return check(value, null)
   if (!Array.isArray(value)) return [{ index: null, key: '', message: 'Invalid data.' }]
-  return value.flatMap((row, i) => check(row, i))
+  // Items saved before a field became required keep working: only new or changed items are checked.
+  const keep = new Set((unchanged ?? []).map(stableKey))
+  return value.flatMap((row, i) => (keep.has(stableKey(row)) ? [] : check(row, i)))
 }
 
 /** "Job 3: Job title is required." (plus how many more problems there are). */

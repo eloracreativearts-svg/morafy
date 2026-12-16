@@ -526,7 +526,7 @@ export function ListEditor({
                           {name}
                           {sample && !isCustom && <span className={styles.sampleTag}>Sample</span>}
                           {closed && <span className={styles.closedTag}>Closed</span>}
-                          {errs > 0 && <span className={styles.closedTag}>Needs fixing</span>}
+                          {errs > 0 && <span className={styles.closedTag}>Needs info</span>}
                         </strong>
                         {summaryKeys.length > 0 && (
                           <span className={styles.tSub}>
