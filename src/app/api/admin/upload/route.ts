@@ -2,6 +2,9 @@ import { can, getSession } from '@/lib/server/auth'
 import { handleImageUpload } from '@/lib/server/imageUpload'
 
 /** Image upload for the admin (multipart/form-data: file, hint). Used instead of a server action so the browser can show upload progress. */
+// FTP upload plus the web check can take a while on a slow connection.
+export const maxDuration = 60
+
 export async function POST(request: Request) {
   // Only accept uploads sent from this site's own admin pages.
   const origin = request.headers.get('origin')

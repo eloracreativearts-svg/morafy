@@ -1,5 +1,6 @@
 'use client'
 
+import { actionFailed } from '@/lib/client/actionError'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { setPhotoAction } from '../../actions'
 import { ImageUploader } from '../ImageUploader'
@@ -29,7 +30,7 @@ function Row({ slot, index, url, setUrl }: { slot: Slot; index: number; url: str
           value={url}
           fallback={slot.reference}
           onChange={async (u) => {
-            const res = await setPhotoAction(slot.key, u || null).catch(() => ({ ok: false, message: 'Could not save. Check your connection and try again.' }))
+            const res = await setPhotoAction(slot.key, u || null).catch(actionFailed)
             if (!res.ok) return res.message ?? 'Could not save.'
             setUrl(u)
             return null

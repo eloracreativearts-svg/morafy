@@ -255,21 +255,38 @@ export async function saveSectionAction(key: keyof CmsDoc, value: unknown): Prom
 export async function resetSectionAction(key: keyof CmsDoc): Promise<ActionResult> {
   const perm = SECTION_PERMISSION[key]
   if (!perm || !(await sessionWith(perm))) return NOT_ALLOWED
-  await resetCmsSection(key)
+  try {
+    await resetCmsSection(key)
+  } catch (err) {
+    console.error('[admin] reset failed', err)
+    return { ok: false, message: 'Could not reset. Please try again.' }
+  }
   refresh()
   return { ok: true, message: 'Reset to the website defaults.' }
 }
 
 export async function setPhotoAction(slot: string, photoUrl: string | null): Promise<ActionResult> {
   if (!(await sessionWith('content'))) return NOT_ALLOWED
-  const doc = (await readCmsDoc()) ?? {}
+  let doc
+  try {
+    doc = (await readCmsDoc()) ?? {}
+  } catch (err) {
+    // Never save on top of a failed read: that would wipe the other photos.
+    console.error('[admin] photo read failed', err)
+    return { ok: false, message: 'Could not save. Please try again.' }
+  }
   const photos = { ...(doc.photos ?? {}) }
   if (photoUrl) {
     const u = url(photoUrl)
     if (!u) return { ok: false, message: 'Invalid image address.' }
     photos[s(slot, 80)] = u
   } else delete photos[slot]
-  await saveCmsSection('photos', photos)
+  try {
+    await saveCmsSection('photos', photos)
+  } catch (err) {
+    console.error('[admin] photo save failed', err)
+    return { ok: false, message: 'Could not save. Please try again.' }
+  }
   refresh()
   return { ok: true, message: photoUrl ? 'Photo updated.' : 'Photo removed.' }
 }

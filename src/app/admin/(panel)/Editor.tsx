@@ -7,6 +7,7 @@ import { SECTION_RULES, hasRules, itemErrors, todayIST, type FieldRule } from '@
 import { resetSectionAction, saveSectionAction, type ActionResult } from '../actions'
 import { ImageUploader } from './ImageUploader'
 import { Thumb } from './Thumb'
+import { actionFailed } from '@/lib/client/actionError'
 import { pageList, rangeText } from './Pager'
 import styles from '../admin.module.css'
 
@@ -33,7 +34,6 @@ const trimRow = (row: Row): Row => Object.fromEntries(Object.entries(row).map(([
 
 const sameRow = (a: Row, b: Row) => Object.keys({ ...a, ...b }).every((k) => (a[k] ?? '') === (b[k] ?? ''))
 
-const SERVER_DOWN: ActionResult = { ok: false, message: 'Could not reach the server. Check your connection and try again.' }
 
 /* ------------------------------------------------------------------ toasts */
 
@@ -433,7 +433,7 @@ export function ListEditor({
   /** Publish a new list; on failure nothing changes on screen and the reason is shown. */
   async function publish(next: Row[], okText: string): Promise<ActionResult> {
     setBusy(true)
-    const res = await saveSectionAction(section, next).catch(() => SERVER_DOWN)
+    const res = await saveSectionAction(section, next).catch(actionFailed)
     setBusy(false)
     if (res.ok) {
       setRows(next)
@@ -662,7 +662,7 @@ export function ListEditor({
           onCancel={() => setAskReset(false)}
           onConfirm={async () => {
             setBusy(true)
-            const res = await resetSectionAction(section).catch(() => SERVER_DOWN)
+            const res = await resetSectionAction(section).catch(actionFailed)
             setBusy(false)
             setAskReset(false)
             toast.push(res.ok, res.message ?? (res.ok ? 'Reset.' : 'Could not reset.'))
@@ -714,7 +714,7 @@ export function SingleEditor({
     setRow(clean)
     if (!v.check(fields)) return setMsg(`Not saved. Fix the ${v.count === 1 ? 'highlighted field' : `${v.count} highlighted fields`} first.`)
     start(async () => {
-      const res = await saveSectionAction(section, clean).catch(() => SERVER_DOWN)
+      const res = await saveSectionAction(section, clean).catch(actionFailed)
       if (res.ok) {
         setSaved(clean)
         setIsCustom(true)
@@ -777,7 +777,7 @@ export function SingleEditor({
           onCancel={() => setAskReset(false)}
           onConfirm={() =>
             start(async () => {
-              const res = await resetSectionAction(section).catch(() => SERVER_DOWN)
+              const res = await resetSectionAction(section).catch(actionFailed)
               setAskReset(false)
               toast.push(res.ok, res.message ?? '')
               if (res.ok) setTimeout(() => window.location.reload(), 600)
