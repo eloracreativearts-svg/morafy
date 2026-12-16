@@ -1,7 +1,7 @@
 'use client'
 
 import { actionFailed } from '@/lib/client/actionError'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { setPhotoAction } from '../../actions'
 import { ImageUploader } from '../ImageUploader'
 import styles from '../../admin.module.css'
@@ -15,7 +15,66 @@ const STATUS_LABEL: Record<Status, string> = { uploaded: 'Uploaded', reference: 
 
 const statusOf = (url: string, s: Slot): Status => (url ? 'uploaded' : s.reference ? 'reference' : 'empty')
 
-function Row({ slot, index, url, setUrl }: { slot: Slot; index: number; url: string; setUrl: (u: string) => void }) {
+function savePhoto(slot: Slot, setUrl: (u: string) => void) {
+  return async (u: string) => {
+    const res = await setPhotoAction(slot.key, u || null).catch(actionFailed)
+    if (!res.ok) return res.message ?? 'Could not save.'
+    setUrl(u)
+    return null
+  }
+}
+
+/** Side panel for one photo: large preview, where it appears, upload/replace/remove. Changes save straight away. */
+function PhotoPanel({ slot, url, setUrl, onClose }: { slot: Slot; url: string; setUrl: (u: string) => void; onClose: () => void }) {
+  const panel = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const prev = document.activeElement as HTMLElement | null
+    panel.current?.querySelector<HTMLElement>('button')?.focus()
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    document.addEventListener('keydown', onKey)
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = ''
+      prev?.focus()
+    }
+  }, [onClose])
+  return (
+    <div className={styles.overlay} onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div ref={panel} className={styles.drawer} role="dialog" aria-modal="true" aria-labelledby="photo-title">
+        <header className={styles.drawerHead}>
+          <div>
+            <span className={styles.eyebrow}>Edit photo</span>
+            <h2 id="photo-title" className={styles.drawerTitle}>
+              {slot.name}
+            </h2>
+          </div>
+          <button type="button" className={styles.iconBtn} onClick={onClose} aria-label="Close">
+            ×
+          </button>
+        </header>
+        <div className={styles.drawerBody}>
+          <p className={styles.hint} style={{ margin: 0 }}>
+            Appears on the website in: <strong>{slot.group}</strong>
+          </p>
+          <ImageUploader label={`photo for ${slot.name}`} hint={slot.key} value={url} fallback={slot.reference} onChange={savePhoto(slot, setUrl)} />
+          <p className={styles.hint} style={{ margin: 0 }}>
+            Changes are saved and published as soon as the upload finishes.
+          </p>
+        </div>
+        <footer className={styles.drawerFoot}>
+          <div className={styles.actions}>
+            <button type="button" className={styles.btn} onClick={onClose}>
+              Done
+            </button>
+          </div>
+        </footer>
+      </div>
+    </div>
+  )
+}
+
+function Row({ slot, index, url, setUrl, onEdit }: { slot: Slot; index: number; url: string; setUrl: (u: string) => void; onEdit: () => void }) {
   const status = statusOf(url, slot)
   return (
     <tr>
@@ -29,12 +88,7 @@ function Row({ slot, index, url, setUrl }: { slot: Slot; index: number; url: str
           hint={slot.key}
           value={url}
           fallback={slot.reference}
-          onChange={async (u) => {
-            const res = await setPhotoAction(slot.key, u || null).catch(actionFailed)
-            if (!res.ok) return res.message ?? 'Could not save.'
-            setUrl(u)
-            return null
-          }}
+          onChange={savePhoto(slot, setUrl)}
         />
       </td>
       <td data-label="Position">
@@ -43,6 +97,11 @@ function Row({ slot, index, url, setUrl }: { slot: Slot; index: number; url: str
       <td data-label="Section">{slot.group}</td>
       <td data-label="Status">
         <span className={status === 'uploaded' ? styles.ok : status === 'reference' ? styles.warn : styles.bad}>{STATUS_LABEL[status]}</span>
+      </td>
+      <td data-label="Actions">
+        <button type="button" className={styles.btnSmall} onClick={onEdit} aria-label={`Edit photo for ${slot.name}`}>
+          Edit
+        </button>
       </td>
     </tr>
   )
@@ -61,6 +120,8 @@ export function PhotoManager({ slots }: { slots: Slot[] }) {
   const [size, setSize] = useState(10)
   const [page, setPage] = useState(1)
   const tableRef = useRef<HTMLDivElement>(null)
+  const [editing, setEditing] = useState<string | null>(null)
+  const closeEdit = useCallback(() => setEditing(null), [])
 
   const groups = useMemo(() => [...new Set(slots.map((s) => s.group))], [slots])
   const filtered = useMemo(() => {
@@ -87,6 +148,7 @@ export function PhotoManager({ slots }: { slots: Slot[] }) {
 
   return (
     <div ref={tableRef} className={styles.tWrap}>
+      <p className={styles.photoHint}>Click Upload photo, Replace or Edit on any photo to change it.</p>
       <div className={styles.tToolbar}>
         <label className={styles.tSearch}>
           <span className={styles.srOnly}>Search photos</span>
@@ -127,15 +189,25 @@ export function PhotoManager({ slots }: { slots: Slot[] }) {
               <th scope="col">Position</th>
               <th scope="col">Section</th>
               <th scope="col">Status</th>
+              <th scope="col">
+                <span className={styles.srOnly}>Actions</span>
+              </th>
             </tr>
           </thead>
           <tbody>
             {rows.map((s, i) => (
-              <Row key={s.key} slot={s} index={start + i + 1} url={urls[s.key]} setUrl={(u) => setUrls((m) => ({ ...m, [s.key]: u }))} />
+              <Row
+                key={s.key}
+                slot={s}
+                index={start + i + 1}
+                url={urls[s.key]}
+                setUrl={(u) => setUrls((m) => ({ ...m, [s.key]: u }))}
+                onEdit={() => setEditing(s.key)}
+              />
             ))}
             {rows.length === 0 && (
               <tr>
-                <td colSpan={5} className={styles.tEmpty}>
+                <td colSpan={6} className={styles.tEmpty}>
                   No photos match. Clear the search or filters.
                 </td>
               </tr>
@@ -183,6 +255,13 @@ export function PhotoManager({ slots }: { slots: Slot[] }) {
           </select>
         </label>
       </nav>
+      {editing &&
+        (() => {
+          const slot = slots.find((x) => x.key === editing)
+          return slot ? (
+            <PhotoPanel slot={slot} url={urls[slot.key]} setUrl={(u) => setUrls((m) => ({ ...m, [slot.key]: u }))} onClose={closeEdit} />
+          ) : null
+        })()}
     </div>
   )
 }

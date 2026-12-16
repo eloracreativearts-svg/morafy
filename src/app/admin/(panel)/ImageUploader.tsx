@@ -138,7 +138,7 @@ export function ImageUploader({
             <span>{compact ? 'Add' : 'Choose image'}</span>
           </button>
         )}
-        {shown && !busy && (
+        {shown && !busy && !compact && (
           <div className={styles.upHover}>
             <button type="button" id={id} className={styles.upChip} onClick={() => input.current?.click()} aria-label={`${isFallback ? 'Upload' : 'Replace'} ${label}`} title={isFallback ? 'Upload' : 'Replace'}>
               {compact ? (isFallback ? '⤒' : '↻') : isFallback ? 'Upload' : 'Replace'}
@@ -160,6 +160,28 @@ export function ImageUploader({
           </div>
         )}
       </div>
+      {compact && (
+        <div className={styles.upActions}>
+          <button
+            type="button"
+            id={shown ? id : undefined}
+            className={styles.upAction}
+            onClick={() => input.current?.click()}
+            disabled={busy}
+            aria-label={`${own ? 'Replace' : 'Upload'} ${label}`}
+          >
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
+            </svg>
+            {own ? 'Replace' : 'Upload photo'}
+          </button>
+          {own && (
+            <button type="button" className={`${styles.upAction} ${styles.upActionQuiet}`} onClick={() => setAskRemove(true)} disabled={busy} aria-label={`Remove ${label}`}>
+              Remove
+            </button>
+          )}
+        </div>
+      )}
       <input
         ref={input}
         className={styles.hiddenInput}

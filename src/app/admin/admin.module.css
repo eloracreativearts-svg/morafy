@@ -2133,3 +2133,47 @@
   height: 72px;
   border: 1px solid #e4ddd3;
 }
+
+/* Photos table: always-visible upload buttons under each image */
+.upActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+.upAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--c-burgundy-royal);
+  background: var(--c-burgundy-royal);
+  color: #fff;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.upAction:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+.upAction:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.upAction:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+.upActionQuiet {
+  background: #fff;
+  color: #8a1c2b;
+  border-color: #e4c9ce;
+}
+.photoHint {
+  margin: 0;
+  padding: 0.9rem 1.25rem 0;
+  font-size: 13.5px;
+  color: var(--c-text-muted);
+}
