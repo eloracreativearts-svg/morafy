@@ -4,14 +4,15 @@ import { PageHead } from '../PageHead'
 
 export const metadata: Metadata = { title: 'Job applications' }
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
-  const { status } = await searchParams
+export default async function Page({ searchParams }: { searchParams: Promise<{ status?: string; page?: string }> }) {
+  const { status, page } = await searchParams
   return (
     <>
       <PageHead title="Job applications" lead="Applications from the Careers page, with the CV stored in your file storage." />
       <Inbox
         collection="applications"
         filter={status}
+        page={page}
         render={(r) => ({
           title: `${r.name ?? 'Unknown'} · ${r.position ?? 'General application'}`,
           meta: [

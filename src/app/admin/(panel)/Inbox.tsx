@@ -4,6 +4,7 @@ import { dbConfigured, getDb } from '@/lib/server/db'
 import { requirePermission } from '@/lib/server/auth'
 import { inboxAction } from '../actions'
 import styles from '../admin.module.css'
+import { PagerLinks } from './Pager'
 
 const STATUSES = [
   { value: 'new', label: 'New', cls: 'bad' },
@@ -14,16 +15,20 @@ const STATUSES = [
 
 export type InboxRow = { _id: ObjectId; status?: string; createdAt?: Date; [k: string]: unknown }
 
+const PAGE_SIZE = 20
+
 const fmt = new Intl.DateTimeFormat('en-IN', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Kolkata' })
 
 /** Shared list for enquiries and job applications, with status filter and actions. */
 export async function Inbox({
   collection,
   filter,
+  page: pageParam,
   render,
 }: {
   collection: 'enquiries' | 'applications'
   filter?: string
+  page?: string
   render: (row: InboxRow) => { title: string; meta: (string | React.ReactNode)[]; body?: string }
 }) {
   // Check the session and role here too: layouts are not re-run on client navigation.
@@ -31,13 +36,20 @@ export async function Inbox({
   if (!dbConfigured()) return <p className={styles.notice}>The database is not connected yet, so submissions are only delivered by email or webhook.</p>
   let rows: InboxRow[] = []
   let counts: Record<string, number> = {}
+  let total = 0
+  const size = PAGE_SIZE
+  let page = Math.max(1, Math.floor(Number(pageParam)) || 1)
   try {
     const col = (await getDb()).collection<InboxRow>(collection)
     const active = STATUSES.some((s) => s.value === filter) ? filter : undefined
+    const query = active ? { status: active } : { status: { $ne: 'archived' } }
+    total = await col.countDocuments(query)
+    page = Math.min(page, Math.max(1, Math.ceil(total / size)))
     rows = await col
-      .find(active ? { status: active } : { status: { $ne: 'archived' } })
+      .find(query)
       .sort({ createdAt: -1 })
-      .limit(200)
+      .skip((page - 1) * size)
+      .limit(size)
       .toArray()
     const agg = await col.aggregate<{ _id: string; n: number }>([{ $group: { _id: '$status', n: { $sum: 1 } } }]).toArray()
     counts = Object.fromEntries(agg.map((a) => [a._id, a.n]))
@@ -46,6 +58,13 @@ export async function Inbox({
     return <p className={styles.notice}>Could not reach the database. Please try again shortly.</p>
   }
   const base = `/admin/${collection}`
+  const pageHref = (p: number) => {
+    const q = new URLSearchParams()
+    if (filter) q.set('status', filter)
+    if (p > 1) q.set('page', String(p))
+    const qs = q.toString()
+    return qs ? `${base}?${qs}` : base
+  }
   return (
     <>
       <nav className={styles.filters} aria-label="Filter by status">
@@ -104,6 +123,7 @@ export async function Inbox({
           })}
         </div>
       )}
+      <PagerLinks page={page} pages={Math.max(1, Math.ceil(total / size))} total={total} size={size} href={pageHref} label={collection === 'enquiries' ? 'Enquiry pages' : 'Application pages'} />
     </>
   )
 }

@@ -4,14 +4,15 @@ import { PageHead } from '../PageHead'
 
 export const metadata: Metadata = { title: 'Enquiries' }
 
-export default async function Page({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
-  const { status } = await searchParams
+export default async function Page({ searchParams }: { searchParams: Promise<{ status?: string; page?: string }> }) {
+  const { status, page } = await searchParams
   return (
     <>
       <PageHead title="Enquiries" lead="Project enquiries from the Contact page. They are also sent to the enquiry email or webhook if one is set up." />
       <Inbox
         collection="enquiries"
         filter={status}
+        page={page}
         render={(r) => ({
           title: `${r.name ?? 'Unknown'}${r.company ? ` · ${r.company}` : ''}`,
           meta: [

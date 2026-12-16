@@ -857,3 +857,215 @@
   border-color: #b4414f;
   background: #fff8f8;
 }
+
+/* ------------------------------ data table ------------------------------ */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.tWrap {
+  background: var(--c-white);
+  border: 1px solid var(--c-line-dark);
+  scroll-margin-top: 1rem;
+}
+.tToolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--c-line-dark);
+}
+.tSearch {
+  flex: 1 1 260px;
+}
+.tToolbar .select {
+  width: auto;
+  min-width: 170px;
+}
+.tCount {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--c-text-muted);
+}
+.tScroll {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--c-text-muted);
+  background: #faf7f2;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--c-line-dark);
+  white-space: nowrap;
+}
+.table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #eee6dc;
+  vertical-align: middle;
+}
+.table tbody tr:hover {
+  background: #fcfaf6;
+}
+.tdNum {
+  width: 3rem;
+  color: var(--c-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.tThumb {
+  display: grid;
+  place-items: center;
+  width: 96px;
+  aspect-ratio: 4 / 3;
+  background: #efe8de center / cover no-repeat;
+  border: 1px solid #e4ddd3;
+}
+.tThumbEmpty {
+  font-size: 11px;
+  color: var(--c-text-muted);
+}
+.tName {
+  display: block;
+  font-weight: 600;
+}
+.tKey {
+  display: block;
+  font-size: 11px;
+  color: var(--c-text-muted);
+  font-family: ui-monospace, Menlo, monospace;
+}
+.tActions {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.tMsgOk,
+.tMsgErr {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 12px;
+  font-weight: 600;
+}
+.tMsgOk {
+  color: #1f6b34;
+}
+.tMsgErr {
+  color: #8a1c2b;
+}
+.tEmpty {
+  text-align: center;
+  padding: 2.5rem 1rem !important;
+  color: var(--c-text-muted);
+}
+.tPager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.25rem;
+}
+.tRange {
+  font-size: 13px;
+  color: var(--c-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.tPages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  align-items: center;
+}
+.tPages .btnSmall {
+  min-width: 2.2rem;
+}
+.tPages .btnSmall:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.tPageOn {
+  background: var(--c-burgundy-royal) !important;
+  border-color: var(--c-burgundy-royal) !important;
+  color: var(--c-ivory) !important;
+}
+.tGap {
+  padding: 0 0.25rem;
+  color: var(--c-text-muted);
+}
+.tSize {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  font-size: 13px;
+  color: var(--c-text-muted);
+}
+.tSize .select {
+  width: auto;
+  padding: 0.35rem 0.5rem;
+}
+/* Phones: each row becomes a compact card. */
+@media (max-width: 720px) {
+  .table thead {
+    display: none;
+  }
+  .table,
+  .table tbody,
+  .table tr,
+  .table td {
+    display: block;
+    width: 100%;
+  }
+  .table tr {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 0.35rem 0.9rem;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid #eee6dc;
+  }
+  .table td {
+    padding: 0;
+    border: 0;
+  }
+  .table td[data-label='#'] {
+    display: none;
+  }
+  .table td[data-label='Preview'] {
+    grid-row: span 4;
+  }
+  .table td[data-label='Section'] {
+    font-size: 12px;
+    color: var(--c-text-muted);
+  }
+  .tCount {
+    margin-left: 0;
+  }
+  .tToolbar > label {
+    flex: 1 1 100%;
+  }
+  .tToolbar .select {
+    width: 100%;
+  }
+}
+.tOff {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.inbox + .tPager {
+  margin-top: 1rem;
+  background: var(--c-white);
+  border: 1px solid var(--c-line-dark);
+}
