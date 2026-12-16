@@ -1,6 +1,7 @@
 import 'server-only'
 import { Readable } from 'node:stream'
 import { Client } from 'basic-ftp'
+import { cleanBaseUrl, cleanSetting } from './envUrl'
 
 /**
  * File storage over FTP, mirroring the Elora setup (basic-ftp, secure FTP).
@@ -9,13 +10,14 @@ import { Client } from 'basic-ftp'
  * Credentials come only from environment variables, never from code.
  */
 const env = () => ({
-  host: process.env.FTP_HOST,
-  user: process.env.FTP_USER,
-  password: process.env.FTP_PASSWORD,
-  port: process.env.FTP_PORT ? Number(process.env.FTP_PORT) : 21,
-  secure: process.env.FTP_SECURE !== 'false',
-  baseDir: (process.env.FTP_BASE_DIR || '/morafy').replace(/\/+$/, ''),
-  publicUrl: (process.env.FTP_PUBLIC_URL || '').replace(/\/+$/, ''),
+  host: cleanSetting(process.env.FTP_HOST).replace(/^s?ftps?:\/\//, '').replace(/\/+$/, ''),
+  user: cleanSetting(process.env.FTP_USER),
+  // The password is used exactly as set (only surrounding spaces and line breaks removed).
+  password: process.env.FTP_PASSWORD?.trim(),
+  port: Number(cleanSetting(process.env.FTP_PORT)) || 21,
+  secure: cleanSetting(process.env.FTP_SECURE).toLowerCase() !== 'false',
+  baseDir: `/${(cleanSetting(process.env.FTP_BASE_DIR) || '/morafy').replace(/^\/+|[,;/]+$/g, '')}`,
+  publicUrl: cleanBaseUrl(process.env.FTP_PUBLIC_URL),
 })
 
 export function storageConfigured() {

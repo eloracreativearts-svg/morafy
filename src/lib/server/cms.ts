@@ -1,4 +1,5 @@
 import 'server-only'
+import { repairStoredUrl } from '@/lib/envUrl'
 import { unstable_cache } from 'next/cache'
 import { resolveContent, type CmsDoc } from '@/content/cms'
 import { dbConfigured, getDb } from './db'
@@ -12,7 +13,8 @@ export async function readCmsDoc(): Promise<CmsDoc | null> {
   if (!doc) return null
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { _id, ...rest } = doc
-  return JSON.parse(JSON.stringify(rest)) as CmsDoc
+  // Repair image addresses saved while FTP_PUBLIC_URL had a stray trailing comma.
+  return JSON.parse(JSON.stringify(rest), (_k, v) => (typeof v === 'string' ? repairStoredUrl(v) : v)) as CmsDoc
 }
 
 const cachedDoc = unstable_cache(

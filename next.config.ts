@@ -3,7 +3,8 @@ import type { NextConfig } from 'next'
 // Photos uploaded in the admin portal are served from the FTP storage's public URL.
 const storageHost = (() => {
   try {
-    return process.env.FTP_PUBLIC_URL ? new URL(process.env.FTP_PUBLIC_URL).hostname : null
+    const raw = (process.env.FTP_PUBLIC_URL ?? '').trim().replace(/^['"]+|['"]+$/g, '').replace(/[\s,;/]+$/g, '')
+    return raw ? new URL(raw).hostname : null
   } catch {
     return null
   }
