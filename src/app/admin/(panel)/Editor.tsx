@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, useTransition, type 
 import { useRouter } from 'next/navigation'
 import type { CmsDoc } from '@/content/cms'
 import { SECTION_RULES, hasRules, itemErrors, todayIST, type FieldRule } from '@/lib/cmsRules'
-import { resetSectionAction, saveSectionAction, uploadImageAction, type ActionResult } from '../actions'
+import { resetSectionAction, saveSectionAction, type ActionResult } from '../actions'
+import { ImageUploader } from './ImageUploader'
 import { pageList, rangeText } from './Pager'
 import styles from '../admin.module.css'
 
@@ -56,67 +57,6 @@ function useToasts() {
     </div>
   )
   return { push, view }
-}
-
-/* ------------------------------------------------------------------ image */
-
-/** Image picker: uploads to the FTP storage and keeps the returned public URL. */
-export function ImageInput({ value, onChange, hint, id }: { value: string; onChange: (url: string) => void; hint?: string; id?: string }) {
-  const ref = useRef<HTMLInputElement>(null)
-  const [busy, setBusy] = useState(false)
-  const [err, setErr] = useState('')
-  async function upload(file: File) {
-    setErr('')
-    if (!['image/jpeg', 'image/png', 'image/webp', 'image/avif'].includes(file.type)) return setErr('Use a JPG, PNG, WebP or AVIF image.')
-    if (file.size > 4 * 1024 * 1024) return setErr(`This image is ${(file.size / 1024 / 1024).toFixed(1)} MB. Images must be 4 MB or smaller; please compress it and try again.`)
-    setBusy(true)
-    const fd = new FormData()
-    fd.set('file', file)
-    if (hint) fd.set('hint', hint)
-    const res = await uploadImageAction(fd).catch(() => ({ ok: false, message: 'Upload failed. Check your connection and try again.' }) as ActionResult)
-    setBusy(false)
-    if (res.ok && res.url) onChange(res.url)
-    else setErr(res.message ?? 'Upload failed.')
-  }
-  return (
-    <div className={styles.imageField}>
-      <div className={styles.thumb} style={value ? { backgroundImage: `url("${value}")` } : undefined}>
-        {!value && 'No image'}
-      </div>
-      <div style={{ display: 'grid', gap: '0.4rem', minWidth: 0, flex: 1 }}>
-        <div className={styles.actions}>
-          <button id={id} type="button" className={styles.btnSmall} onClick={() => ref.current?.click()} disabled={busy}>
-            {busy ? 'Uploading…' : value ? 'Replace image' : 'Upload image'}
-          </button>
-          {value && (
-            <button type="button" className={styles.btnSmall} onClick={() => onChange('')}>
-              Remove
-            </button>
-          )}
-        </div>
-        <input
-          ref={ref}
-          className={styles.hiddenInput}
-          type="file"
-          accept="image/jpeg,image/png,image/webp,image/avif"
-          tabIndex={-1}
-          aria-label="Choose image file"
-          onChange={(e) => {
-            const f = e.target.files?.[0]
-            if (f) upload(f)
-            e.target.value = ''
-          }}
-        />
-        {err ? (
-          <span className={styles.msgErr} role="alert">
-            {err}
-          </span>
-        ) : (
-          <span className={styles.hint}>JPG, PNG, WebP or AVIF, up to 4 MB.</span>
-        )}
-      </div>
-    </div>
-  )
 }
 
 /* ------------------------------------------------------------------ fields */
@@ -195,7 +135,7 @@ export function Inputs({
             ))}
           </select>
         ) : f.type === 'image' ? (
-          <ImageInput id={id} value={value} onChange={(v) => set(f.key, v)} hint={row.title || row.name || f.key} />
+          <ImageUploader id={id} value={value} onChange={(v) => set(f.key, v)} hint={row.title || row.name || f.key} label={f.label.replace(/ \(optional\)$/i, '')} />
         ) : f.type === 'date' ? (
           <input {...common} className={styles.input} type="date" min={todayIST()} value={value} onChange={(e) => set(f.key, e.target.value)} />
         ) : (
@@ -800,7 +740,6 @@ export function SingleEditor({
           <aside className={styles.previewCol} aria-label="Live preview">
             <span className={styles.eyebrow}>Live preview</span>
             {preview(row)}
-            <span className={styles.hint}>How it appears in the footer and on the Contact page.</span>
           </aside>
         )}
       </div>

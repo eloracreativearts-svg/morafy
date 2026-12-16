@@ -14,7 +14,7 @@ export default async function Page() {
     caseStudies.map((c) => ({ ...c, title: c.title ?? '', location: c.location ?? '', brief: c.brief ?? '', materials: c.materials ?? '', outcome: c.outcome ?? '', photo: c.photo.src ?? '' }))
   return (
     <>
-      <PageHead title="Signature projects" lead="The detailed project stories (brief, materials and outcome) on the Our Work page." />
+      <PageHead title="Signature projects" lead="Detailed project stories on the Our Work page." />
       <Notices error={error} customized={Boolean(doc.caseStudies)} />
       <ListEditor
         section="caseStudies"
@@ -31,8 +31,8 @@ export default async function Page() {
           { key: 'location', label: 'Location', group: 'Project', placeholder: 'Jaipur, Rajasthan' },
           { key: 'category', label: 'Category', type: 'select', options: portfolioCategories, group: 'Project' },
           { key: 'brief', label: 'The brief', type: 'textarea', group: 'The story', hint: 'What the client needed.' },
-          { key: 'materials', label: 'Materials and process', type: 'textarea', group: 'The story', hint: 'How MORAFY made it: materials, machines, finishing.' },
-          { key: 'outcome', label: 'Outcome', type: 'textarea', group: 'The story', hint: 'The result for the client. Only facts the client has confirmed.' },
+          { key: 'materials', label: 'Materials and process', type: 'textarea', group: 'The story', hint: 'Materials, machines and finishing.' },
+          { key: 'outcome', label: 'Outcome', type: 'textarea', group: 'The story', hint: 'Only facts the client has confirmed.' },
           { key: 'photo', label: 'Photo', type: 'image', group: 'Photo' },
         ]}
       />

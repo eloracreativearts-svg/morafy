@@ -5,13 +5,13 @@ import styles from '../../admin.module.css'
 
 const FIELDS: Field[] = [
   { key: 'address', label: 'Address line 1', group: 'Address', wide: true, placeholder: 'Plot No. 121, Khasra No. 33/6' },
-  { key: 'address2', label: 'Address line 2', group: 'Address', wide: true, placeholder: 'Tanawra Phata, Salawas Road', hint: 'Optional: area, landmark or road.' },
+  { key: 'address2', label: 'Address line 2', group: 'Address', wide: true, placeholder: 'Tanawra Phata, Salawas Road', hint: 'Optional.' },
   { key: 'city', label: 'City', group: 'Address', placeholder: 'Jodhpur' },
-  { key: 'pin', label: 'PIN code', group: 'Address', placeholder: '342013', hint: '6 digits.' },
-  { key: 'phone', label: 'Phone', group: 'How to reach you', placeholder: '+91 97993 33000', hint: '10-digit number; +91 is optional.' },
+  { key: 'pin', label: 'PIN code', group: 'Address', placeholder: '342013' },
+  { key: 'phone', label: 'Phone', group: 'How to reach you', placeholder: '+91 97993 33000', hint: '+91 is optional.' },
   { key: 'whatsapp', label: 'WhatsApp number', group: 'How to reach you', placeholder: '+91 97993 33000', hint: 'Leave empty to hide the WhatsApp button.' },
   { key: 'email', label: 'Email', group: 'How to reach you', wide: true, placeholder: 'name@morafy.in' },
-  { key: 'mapUrl', label: 'Map link', group: 'Extras', wide: true, placeholder: 'https://maps.app.goo.gl/…', hint: 'Google Maps share link. Shown as “Open in Maps”.' },
+  { key: 'mapUrl', label: 'Map link', group: 'Extras', wide: true, placeholder: 'https://maps.app.goo.gl/…', hint: 'A Google Maps share link.' },
   { key: 'hours', label: 'Opening hours', group: 'Extras', wide: true, placeholder: 'Mon–Sat, 10 am – 7 pm' },
 ]
 

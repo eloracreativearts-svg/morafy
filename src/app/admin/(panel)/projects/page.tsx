@@ -13,7 +13,7 @@ export default async function Page() {
     doc.projects ?? portfolio.map((p) => ({ category: p.category, title: p.title ?? '', location: p.location ?? '', layout: p.layout, brief: '', photo: p.photo.src ?? '' }))
   return (
     <>
-      <PageHead title="Projects (Our Work)" lead="The project gallery on the Our Work page and the home page. Visitors can filter by category." />
+      <PageHead title="Projects" lead="The gallery on the Our Work and home pages." />
       <Notices error={error} customized={Boolean(doc.projects)} />
       <ListEditor
         section="projects"
@@ -27,9 +27,9 @@ export default async function Page() {
         fields={[
           { key: 'title', label: 'Project title', group: 'Project', wide: true, placeholder: 'Illuminated fascia for a retail flagship' },
           { key: 'location', label: 'Location', group: 'Project', placeholder: 'Jodhpur, Rajasthan' },
-          { key: 'category', label: 'Category', type: 'select', options: portfolioCategories, group: 'Project', hint: 'Used by the filter on Our Work.' },
-          { key: 'layout', label: 'Tile shape', type: 'select', options: ['square', 'tall', 'wide'], group: 'Gallery tile', hint: 'Shape of the photo tile in the gallery.' },
-          { key: 'brief', label: 'Short description', type: 'textarea', group: 'Gallery tile', hint: 'One or two sentences. Also read aloud to screen-reader users as the photo’s description.' },
+          { key: 'category', label: 'Category', type: 'select', options: portfolioCategories, group: 'Project' },
+          { key: 'layout', label: 'Tile shape', type: 'select', options: ['square', 'tall', 'wide'], group: 'Gallery tile' },
+          { key: 'brief', label: 'Short description', type: 'textarea', group: 'Gallery tile', hint: 'One or two sentences.' },
           { key: 'photo', label: 'Photo', type: 'image', group: 'Gallery tile' },
         ]}
       />

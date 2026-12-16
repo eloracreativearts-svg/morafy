@@ -30,10 +30,10 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const photos = Object.keys(doc.photos ?? {}).length
   const email = Boolean(process.env.RESEND_API_KEY && (process.env.CONTACT_TO_EMAIL || process.env.CAREERS_TO_EMAIL)) || Boolean(process.env.CONTACT_WEBHOOK_URL)
   const checks = [
-    { label: 'Database (MongoDB)', ok: c.ok, note: c.ok ? 'Connected' : 'Not connected: content cannot be saved' },
-    { label: 'File storage (FTP)', ok: storageConfigured(), note: storageConfigured() ? 'Ready for uploads' : 'Not configured: uploads are disabled' },
-    { label: 'Email / webhook delivery', ok: email, note: email ? 'Enquiries and applications are also emailed' : 'Not set: submissions are only saved here' },
-    { label: 'Demo content', ok: !DEMO, warn: DEMO, note: DEMO ? 'On: empty sections show tagged samples' : 'Off' },
+    { label: 'Saving changes', ok: c.ok, note: c.ok ? 'Working' : 'Not working yet. Contact your website team.' },
+    { label: 'Photo uploads', ok: storageConfigured(), note: storageConfigured() ? 'Working' : 'Not switched on yet. Contact your website team.' },
+    { label: 'Email alerts', ok: email, warn: !email, note: email ? 'New enquiries and applications are also emailed' : 'Off. Check new enquiries here.' },
+    ...(DEMO ? [{ label: 'Sample content', ok: false, warn: true, note: 'Shown where you haven’t added your own yet' }] : []),
   ]
   const allSections: [string, string, boolean][] = [
     ['Contact details', '/admin/contact', Boolean(doc.contact)],
@@ -81,12 +81,12 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         {can(session, 'users') && (
           <section className={styles.card}>
             <h2 className={styles.cardTitle} style={{ marginBottom: '1rem' }}>
-              Setup
+              Website status
             </h2>
             <ul className={styles.checks}>
               {checks.map((k) => (
                 <li key={k.label}>
-                  <span className={k.ok ? styles.ok : k.warn ? styles.warn : styles.bad}>{k.ok ? 'OK' : k.warn ? 'Note' : 'Action'}</span>
+                  <span className={k.ok ? styles.ok : k.warn ? styles.warn : styles.bad}>{k.ok ? 'Ready' : k.warn ? 'Note' : 'Needs setup'}</span>
                   <span>
                     <strong>{k.label}</strong> · {k.note}
                   </span>
@@ -103,7 +103,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
             <ul className={styles.checks}>
               {sections.map(([label, href, done]) => (
                 <li key={href}>
-                  <span className={done ? styles.ok : styles.warn}>{done ? 'Managed' : 'Default'}</span>
+                  <span className={done ? styles.ok : styles.warn}>{done ? 'Edited' : 'Not edited yet'}</span>
                   <Link href={href}>{label}</Link>
                 </li>
               ))}

@@ -8,7 +8,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
   const { status, page } = await searchParams
   return (
     <>
-      <PageHead title="Job applications" lead="Applications from the Careers page, with the CV stored in your file storage." />
+      <PageHead title="Job applications" lead="Applications sent from the Careers page." />
       <Inbox
         collection="applications"
         filter={status}

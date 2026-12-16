@@ -7,7 +7,7 @@ export function Notices({ error, customized, sampleNote = true }: { error: strin
       {error && <p className={styles.notice}>{error}</p>}
       {!customized && DEMO && sampleNote && (
         <p className={styles.notice}>
-          The website is showing demo content tagged “Sample” for this section. When you save here, your real content replaces it.
+          Items tagged Sample are examples. Your own content replaces them when you save.
         </p>
       )}
     </>

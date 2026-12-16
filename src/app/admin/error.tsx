@@ -15,8 +15,8 @@ export default function AdminError({ error, retry }: { error: unknown; retry: ()
         <p className={styles.loginKicker}>Admin portal</p>
         <h1 className={styles.loginTitle}>This page couldn’t load</h1>
         <p className={styles.loginSub}>
-          The most common cause is that the database can’t be reached. Check MONGODB_URI in Vercel, and that MongoDB
-          Atlas allows connections from Vercel (Network Access: 0.0.0.0/0). Then try again.
+          Something went wrong while loading this page. Please try again in a moment. If it keeps happening, contact your
+          website team.
         </p>
         <div className={styles.actions}>
           <button type="button" className={styles.btn} onClick={() => retry()}>
@@ -26,7 +26,7 @@ export default function AdminError({ error, retry }: { error: unknown; retry: ()
             Back to sign in
           </a>
         </div>
-        {digest && <p className={styles.hint} style={{ marginTop: '1.25rem' }}>Reference for the Vercel logs: {digest}</p>}
+        {digest && <p className={styles.hint} style={{ marginTop: '1.25rem' }}>Reference: {digest}</p>}
       </div>
     </div>
   )

@@ -49,7 +49,7 @@ export default async function Page() {
     <>
       <PageHead
         title="Photos"
-        lead="Every photo position on the website. Upload MORAFY's own photography to replace the placeholder or demo reference image. Changes go live as soon as you upload."
+        lead="Every photo on the website. Drop an image on a photo, or tap it to choose one. Changes go live straight away."
       />
       <Notices error={error} customized sampleNote={false} />
       <PhotoManager slots={slots} />

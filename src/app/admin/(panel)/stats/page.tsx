@@ -11,7 +11,7 @@ export default async function Page() {
   const { doc, error } = await loadCms('content')
   return (
     <>
-      <PageHead title="Figures" lead="Up to six confirmed figures on the home page, such as projects delivered. Leave a value empty to show it as “to be confirmed”." />
+      <PageHead title="Figures" lead="Up to six figures on the home page." />
       <Notices error={error} customized={Boolean(doc.stats)} />
       <ListEditor
         section="stats"
@@ -23,7 +23,7 @@ export default async function Page() {
         summaryKeys={['value']}
         initial={doc.stats ?? trust.stats.map((s) => ({ label: s.label, value: s.value ?? '' }))}
         fields={[
-          { key: 'value', label: 'Value', placeholder: '500+', hint: 'Starts with a number. Leave empty to show “to be confirmed”.' },
+          { key: 'value', label: 'Value', placeholder: '500+', hint: 'Leave empty to show “to be confirmed”.' },
           { key: 'label', label: 'Label', placeholder: 'Projects delivered' },
         ]}
       />

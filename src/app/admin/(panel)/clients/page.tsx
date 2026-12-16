@@ -12,7 +12,7 @@ export default async function Page() {
   const initial = doc.clients ?? trust.clientLogos.map((c) => ({ name: c.name, logo: c.src }))
   return (
     <>
-      <PageHead title="Clients" lead="Client names and logos on the home page. Add a logo only with the client's permission; without one, the name is shown as a wordmark." />
+      <PageHead title="Clients" lead="Client names and logos on the home page." />
       <Notices error={error} customized={Boolean(doc.clients)} />
       <ListEditor
         section="clients"
@@ -24,7 +24,7 @@ export default async function Page() {
         initial={initial}
         fields={[
           { key: 'name', label: 'Client name', wide: true, placeholder: 'Company name as the client writes it' },
-          { key: 'logo', label: 'Logo (optional)', type: 'image', hint: 'Only with the client’s permission. A transparent PNG works best.' },
+          { key: 'logo', label: 'Logo (optional)', type: 'image', hint: 'Only with the client’s permission.' },
         ]}
       />
     </>

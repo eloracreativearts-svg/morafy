@@ -11,7 +11,7 @@ export default async function Page() {
   const { doc, error } = await loadCms('content')
   return (
     <>
-      <PageHead title="Testimonials" lead="Genuine client quotes only, with the client's approval. The first one is featured on the home page." />
+      <PageHead title="Testimonials" lead="Client quotes, with their approval. The first one is featured on the home page." />
       <Notices error={error} customized={Boolean(doc.testimonials)} />
       <ListEditor
         section="testimonials"
@@ -24,7 +24,7 @@ export default async function Page() {
         summaryKeys={['role', 'quote']}
         initial={doc.testimonials ?? trust.testimonials}
         fields={[
-          { key: 'quote', label: 'Quote', type: 'textarea', hint: 'The client’s own words, approved by them. No quotation marks needed.' },
+          { key: 'quote', label: 'Quote', type: 'textarea', hint: 'The client’s own words, approved by them.' },
           { key: 'name', label: 'Name', placeholder: 'Full name' },
           { key: 'role', label: 'Role and company', placeholder: 'Marketing Head, Company' },
         ]}

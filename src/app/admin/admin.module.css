@@ -1043,7 +1043,8 @@
   .table td[data-label='#'] {
     display: none;
   }
-  .table td[data-label='Preview'] {
+  .table td[data-label='Preview'],
+  .table td[data-label='Image'] {
     grid-row: span 4;
   }
   .table td[data-label='Section'] {
@@ -1486,4 +1487,221 @@
 }
 .fields > .field {
   align-content: start;
+}
+
+/* ------------------------------ image uploader ------------------------------ */
+.up {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+}
+.upZone {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  aspect-ratio: 16 / 10;
+  border: 1.5px dashed #cdbfae;
+  background: #faf6f0;
+  transition: border-color 0.15s, background 0.15s;
+  overflow: hidden;
+}
+.upCompact .upZone {
+  width: 120px;
+  aspect-ratio: 4 / 3;
+}
+.upHas {
+  border-style: solid;
+  border-color: #e4ddd3;
+}
+.upOver {
+  border-color: var(--c-burgundy-royal);
+  background: #f6e9ec;
+  box-shadow: 0 0 0 3px rgba(122, 22, 48, 0.12);
+}
+.upEmpty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.4rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-burgundy-royal);
+  cursor: pointer;
+}
+.upCompact .upEmpty {
+  font-size: 12px;
+}
+.upImg {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: #efe8de center / cover no-repeat;
+  cursor: zoom-in;
+}
+.upSample {
+  filter: saturate(0.55) opacity(0.75);
+}
+.upHover {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  align-items: center;
+  padding: 0.4rem;
+  background: linear-gradient(transparent, rgba(30, 10, 16, 0.72));
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.15s, transform 0.15s;
+}
+.upZone:hover .upHover,
+.upZone:focus-within .upHover {
+  opacity: 1;
+  transform: none;
+}
+/* Touch screens have no hover: keep the buttons visible. */
+@media (hover: none) {
+  .upHover {
+    opacity: 1;
+    transform: none;
+  }
+}
+.upChip {
+  border: 0;
+  padding: 0.3rem 0.6rem;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--c-burgundy-royal);
+  cursor: pointer;
+}
+.upChip:hover {
+  background: #fff;
+}
+.upTag {
+  margin-right: auto;
+  padding: 0.15rem 0.4rem;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: #fbf1dc;
+  color: #7a5410;
+}
+.upEmpty:focus-visible,
+.upImg:focus-visible,
+.upChip:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: -2px;
+}
+.upBusy {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.6rem;
+  background: rgba(250, 246, 240, 0.72);
+}
+.spinner {
+  width: 22px;
+  height: 22px;
+  border: 2.5px solid rgba(122, 22, 48, 0.2);
+  border-top-color: var(--c-burgundy-royal);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.upBar {
+  width: 70%;
+  min-width: 70px;
+  height: 4px;
+  background: rgba(122, 22, 48, 0.15);
+  overflow: hidden;
+}
+.upBar > span {
+  display: block;
+  height: 100%;
+  background: var(--c-burgundy-royal);
+  transition: width 0.2s;
+}
+.upErr,
+.upOk {
+  font-size: 12px;
+  font-weight: 600;
+}
+.upErr {
+  color: #8a1c2b;
+}
+.upOk {
+  color: #1f6b34;
+}
+.upCompact .hint:empty {
+  display: none;
+}
+.upConfirm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  background: rgba(20, 6, 10, 0.88);
+  animation: fadeIn 0.15s ease-out;
+}
+.lightbox img {
+  max-width: 100%;
+  max-height: calc(100vh - 4rem);
+  object-fit: contain;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.lightboxClose {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-size: 26px;
+  cursor: pointer;
+}
+.lightboxClose:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+@media (max-width: 720px) {
+  .upZone {
+    max-width: none;
+  }
+  .upCompact .upZone {
+    width: 96px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2s;
+  }
 }

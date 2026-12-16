@@ -63,7 +63,6 @@ export default async function LoginPage() {
           <span>MORAFY Private Limited · Jodhpur, Rajasthan</span>
           <span>
             © {new Date().getFullYear()}
-            {photo?.reference && <span className={styles.loginRef}> · Reference photo</span>}
           </span>
         </p>
       </aside>

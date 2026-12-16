@@ -33,7 +33,7 @@ export async function Inbox({
 }) {
   // Check the session and role here too: layouts are not re-run on client navigation.
   await requirePermission(collection)
-  if (!dbConfigured()) return <p className={styles.notice}>The database is not connected yet, so submissions are only delivered by email or webhook.</p>
+  if (!dbConfigured()) return <p className={styles.notice}>The inbox isn’t switched on yet. Please contact your website team.</p>
   let rows: InboxRow[] = []
   let counts: Record<string, number> = {}
   let total = 0
@@ -55,7 +55,7 @@ export async function Inbox({
     counts = Object.fromEntries(agg.map((a) => [a._id, a.n]))
   } catch (err) {
     console.error('[admin] inbox read failed', err)
-    return <p className={styles.notice}>Could not reach the database. Please try again shortly.</p>
+    return <p className={styles.notice}>This list couldn’t load right now. Please try again in a moment.</p>
   }
   const base = `/admin/${collection}`
   const pageHref = (p: number) => {

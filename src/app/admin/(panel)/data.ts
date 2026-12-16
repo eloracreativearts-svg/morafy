@@ -13,7 +13,7 @@ export async function loadCms(permission?: Permission): Promise<{ doc: CmsDoc; e
     return { doc: (await readCmsDoc()) ?? {}, error: null }
   } catch (err) {
     console.error('[admin] could not read content', err)
-    return { doc: {}, error: 'Could not reach the database. Changes cannot be saved right now.' }
+    return { doc: {}, error: 'This section couldn’t load right now, so changes can’t be saved. Please try again in a moment.' }
   }
 }
 

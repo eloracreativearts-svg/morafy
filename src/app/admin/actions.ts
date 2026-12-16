@@ -10,7 +10,7 @@ import { isRole, type Permission, type Role } from '@/lib/roles'
 import { describeErrors, hasRules, validateSection } from '@/lib/cmsRules'
 import { CMS_TAG, readCmsDoc, resetCmsSection, saveCmsSection } from '@/lib/server/cms'
 import { getDb } from '@/lib/server/db'
-import { safeFileName, storageConfigured, storeFile } from '@/lib/storage'
+import { handleImageUpload } from '@/lib/server/imageUpload'
 
 export type ActionResult = { ok: boolean; message?: string; url?: string }
 
@@ -23,7 +23,10 @@ export async function loginAction(_: ActionResult | null, form: FormData): Promi
   const password = String(form.get('password') ?? '').slice(0, 200)
   if (!email || !password) return { ok: false, message: 'Enter your email and password.' }
   const missing = missingAdminSettings()
-  if (missing.length) return { ok: false, message: `The admin portal is not set up yet. Missing in Vercel: ${missing.join(', ')}.` }
+  if (missing.length) {
+    console.error(`[admin] sign-in unavailable, missing settings: ${missing.join(', ')}`)
+    return { ok: false, message: 'Sign-in isn’t available right now. Please contact your website team.' }
+  }
   const key = email.toLowerCase()
   const a = attempts.get(key)
   if (a && a.n >= 5 && a.until > Date.now()) return { ok: false, message: 'Too many attempts. Please wait 10 minutes and try again.' }
@@ -32,7 +35,7 @@ export async function loginAction(_: ActionResult | null, form: FormData): Promi
     user = await verifyCredentials(email, password)
   } catch (err) {
     console.error('[admin] login error', err)
-    return { ok: false, message: 'The admin portal is not connected yet. Check the database settings.' }
+    return { ok: false, message: 'Sign-in isn’t available right now. Please contact your website team.' }
   }
   if (!user) {
     const n = (a && a.until > Date.now() ? a.n : 0) + 1
@@ -44,7 +47,7 @@ export async function loginAction(_: ActionResult | null, form: FormData): Promi
     await createSession(user)
   } catch (err) {
     console.error('[admin] could not create session', err)
-    return { ok: false, message: 'Signed in, but the session could not be created. Check ADMIN_JWT_SECRET in Vercel.' }
+    return { ok: false, message: 'Sign-in isn’t available right now. Please contact your website team.' }
   }
   redirect('/admin')
 }
@@ -125,34 +128,8 @@ export async function deleteUserAction(_: ActionResult | null, form: FormData): 
 
 /* --------------------------------- uploads -------------------------------- */
 
-const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif']
-const MAX_IMAGE = 4 * 1024 * 1024
-
-/** Checks the file's first bytes, since the browser-reported type can be anything. */
-function looksLikeImage(b: Buffer) {
-  if (b.length < 12) return false
-  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return true // JPEG
-  if (b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return true // PNG
-  if (b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP') return true // WebP
-  return b.toString('latin1', 4, 8) === 'ftyp' && /^avi[fs]$/.test(b.toString('latin1', 8, 12)) // AVIF
-}
-
 export async function uploadImageAction(form: FormData): Promise<ActionResult> {
-  if (!(await sessionWith('content'))) return NOT_ALLOWED
-  const file = form.get('file')
-  if (!(file instanceof File) || file.size === 0) return { ok: false, message: 'Choose an image to upload.' }
-  if (!IMAGE_TYPES.includes(file.type)) return { ok: false, message: 'Use a JPG, PNG, WebP or AVIF image.' }
-  if (file.size > MAX_IMAGE) return { ok: false, message: 'Images must be 4 MB or smaller. Please compress it and try again.' }
-  if (!storageConfigured()) return { ok: false, message: 'File storage (FTP) is not configured yet.' }
-  const bytes = Buffer.from(await file.arrayBuffer())
-  if (!looksLikeImage(bytes)) return { ok: false, message: 'That file is not a valid JPG, PNG, WebP or AVIF image.' }
-  try {
-    const url = await storeFile(`images/${safeFileName(file.name, String(form.get('hint') ?? ''))}`, bytes)
-    return { ok: true, url }
-  } catch (err) {
-    console.error('[admin] upload failed', err)
-    return { ok: false, message: 'Upload failed. Please try again.' }
-  }
+  return handleImageUpload(form)
 }
 
 /* --------------------------------- content -------------------------------- */

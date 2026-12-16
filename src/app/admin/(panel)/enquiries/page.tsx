@@ -8,7 +8,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
   const { status, page } = await searchParams
   return (
     <>
-      <PageHead title="Enquiries" lead="Project enquiries from the Contact page. They are also sent to the enquiry email or webhook if one is set up." />
+      <PageHead title="Enquiries" lead="Project enquiries sent from the Contact page." />
       <Inbox
         collection="enquiries"
         filter={status}

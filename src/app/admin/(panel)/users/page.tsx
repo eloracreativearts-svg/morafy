@@ -14,13 +14,13 @@ export default async function Page() {
     users = await listUsers()
   } catch (err) {
     console.error('[admin] could not list users', err)
-    error = 'Could not reach the database.'
+    error = 'Users couldn’t load right now. Please try again in a moment.'
   }
   return (
     <>
       <PageHead
         title="Users & roles"
-        lead="Give each person only the access they need. A user can hold several roles; they get everything those roles allow."
+        lead="Give each person only the access they need."
       />
       {error && <p className={styles.notice}>{error}</p>}
       <UsersManager
