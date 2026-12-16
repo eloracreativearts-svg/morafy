@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type DragEvent } from 'react'
 import { IMAGE_ACCEPT, imageFileError } from '@/lib/imageRules'
+import { Thumb } from './Thumb'
 import styles from '../admin.module.css'
 
 type Status = { kind: 'idle' } | { kind: 'uploading'; pct: number } | { kind: 'saving' } | { kind: 'error'; text: string } | { kind: 'done'; text: string }
@@ -123,11 +124,12 @@ export function ImageUploader({
           <button
             type="button"
             className={`${styles.upImg} ${isFallback ? styles.upSample : ''}`}
-            style={{ backgroundImage: `url("${shown}")` }}
             onClick={() => setViewing(true)}
             aria-label={`View ${isFallback ? 'sample ' : ''}${label} full size`}
             disabled={busy}
-          />
+          >
+            <Thumb src={shown} alt="" className={styles.upThumb} />
+          </button>
         ) : (
           <button type="button" id={id} className={styles.upEmpty} onClick={() => input.current?.click()} disabled={busy} aria-describedby={statusId}>
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">

@@ -17,7 +17,9 @@ const nextConfig: NextConfig = {
     // Demo-mode reference photography (NEXT_PUBLIC_DEMO_IMAGES=true) is served from Unsplash.
     remotePatterns: [
       { protocol: 'https', hostname: 'images.unsplash.com' },
-      ...(storageHost ? [{ protocol: 'https' as const, hostname: storageHost }] : []),
+      // The shared FTP storage (same as Elora), allowed even if FTP_PUBLIC_URL was added after this build.
+      { protocol: 'https', hostname: 'storage.enamorimpex.com' },
+      ...(storageHost && storageHost !== 'storage.enamorimpex.com' ? [{ protocol: 'https' as const, hostname: storageHost }] : []),
     ],
   },
   // Admin image uploads (4 MB max) go through server actions.

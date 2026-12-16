@@ -13,6 +13,20 @@ function looksLikeImage(b: Buffer) {
   return b.toString('latin1', 4, 8) === 'ftyp' && /^avi[fs]$/.test(b.toString('latin1', 8, 12)) // AVIF
 }
 
+/** Fetches the start of a stored file to confirm it is served as an image. */
+async function publiclyReachable(url: string): Promise<{ ok: boolean; why?: string }> {
+  try {
+    const res = await fetch(url, { headers: { Range: 'bytes=0-0' }, cache: 'no-store', signal: AbortSignal.timeout(8000) })
+    void res.body?.cancel()
+    const type = res.headers.get('content-type') ?? ''
+    if (!res.ok) return { ok: false, why: `HTTP ${res.status}` }
+    if (!type.startsWith('image/')) return { ok: false, why: `served as ${type || 'unknown type'}` }
+    return { ok: true }
+  } catch (err) {
+    return { ok: false, why: err instanceof Error ? err.message : 'request failed' }
+  }
+}
+
 /** Checks the signed-in user, the file type, size and content, then stores the image and returns its public URL. */
 export async function handleImageUpload(form: FormData): Promise<UploadResult> {
   if (!(await sessionWith('content'))) return { ok: false, message: 'Your role does not allow uploading images.' }
@@ -25,6 +39,12 @@ export async function handleImageUpload(form: FormData): Promise<UploadResult> {
   if (!looksLikeImage(bytes)) return { ok: false, message: 'That file isn’t a valid image.' }
   try {
     const url = await storeFile(`images/${safeFileName(file.name, String(form.get('hint') ?? ''))}`, bytes)
+    // Make sure the file really opens at its web address before it is used anywhere.
+    const reach = await publiclyReachable(url)
+    if (!reach.ok) {
+      console.error(`[admin] uploaded image is not reachable at ${url} (${reach.why}). Check FTP_PUBLIC_URL and FTP_BASE_DIR.`)
+      return { ok: false, message: 'The image was uploaded but can’t be opened on the web yet. Please contact your website team.' }
+    }
     return { ok: true, url }
   } catch (err) {
     console.error('[admin] upload failed', err)

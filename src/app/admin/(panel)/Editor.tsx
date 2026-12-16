@@ -6,6 +6,7 @@ import type { CmsDoc } from '@/content/cms'
 import { SECTION_RULES, hasRules, itemErrors, todayIST, type FieldRule } from '@/lib/cmsRules'
 import { resetSectionAction, saveSectionAction, type ActionResult } from '../actions'
 import { ImageUploader } from './ImageUploader'
+import { Thumb } from './Thumb'
 import { pageList, rangeText } from './Pager'
 import styles from '../admin.module.css'
 
@@ -517,11 +518,7 @@ export function ListEditor({
                       </td>
                       {imageKey && (
                         <td data-label="Image">
-                          {row[imageKey] ? (
-                            <span className={styles.tThumb} style={{ backgroundImage: `url("${row[imageKey]}")` }} role="img" aria-label={`${name} image`} />
-                          ) : (
-                            <span className={`${styles.tThumb} ${styles.tThumbEmpty}`}>No image</span>
-                          )}
+                          <Thumb src={row[imageKey]} alt={`${name} image`} className={styles.tThumbImg} />
                         </td>
                       )}
                       <td data-label="Item">
